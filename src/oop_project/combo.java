@@ -6,21 +6,22 @@
 package oop_project;
 
 import javax.swing.JOptionPane;
-import static oop_project.cart.activeCart;
-import oop_project.cart;
+
 /**
  *
  * @author povely
  */
 
 public class combo extends javax.swing.JFrame {
+static combo Combo;
 
-    public combo()
-{
- initComponents();
+    public combo() {
+        initComponents();
+        Combo = this;
         this.setLocale(null);
+    }
 
-}
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -141,19 +142,9 @@ public class combo extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-  private cart ensureActiveCart() {
-      
-      if (activeCart == null) {
-            cart.activeCart = new cart();
-        }
-        return cart.activeCart;
-    }
+
     private void homeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_homeActionPerformed
-         cart targetCart = ensureActiveCart();
-        if (targetCart==null){
-    targetCart = new cart();
-   }
-  targetCart.setVisible(true);
+    Main.Cart.setVisible(true);
         this.setVisible(false);
     }//GEN-LAST:event_homeActionPerformed
 
@@ -163,16 +154,17 @@ String c = JOptionPane.showInputDialog(this, "1: قصب ساده\n2: قصب عل
 if (c == null) {
         return;
     }
-if (activeCart ==null){
-    cart.activeCart = new cart();}
-    c=c.trim();
-if (c.equals("1")) {
-        cart.activeCart.setCombo("قصب ساده", 0);
-    } else if (c.equals("2")) {
-        cart.activeCart.setCombo("قصب على تمر", 5);
-    } else if (c.equals("3")) {
-        cart.activeCart.setCombo("قصب على صوبيا", 10);
-
+switch (c.trim()){
+    case"1":{Main.addOrder("قصب ساده", 1, "Combo", 0);
+            JOptionPane.showMessageDialog(this, "Added!"); 
+    break;}
+    case "2":{ Main.addOrder("قصب على تمر", 1, "Combo", 5);
+            JOptionPane.showMessageDialog(this, "Added!");
+    break;}
+      case "3":{ Main.addOrder("قصب على صوبيا", 1, "Combo", 10);
+            JOptionPane.showMessageDialog(this, "Added!");
+            break;
+    }default:{JOptionPane.showMessageDialog(this, "Invalid choice");}
 }
     }//GEN-LAST:event_add_comboActionPerformed
 
@@ -205,10 +197,8 @@ if (c.equals("1")) {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                new combo().setVisible(true);
-            }
+        java.awt.EventQueue.invokeLater(() -> {
+            new combo().setVisible(true);
         });
     }
 

@@ -5,95 +5,56 @@
  */
 package oop_project;
 
-import java.util.ArrayList;
 import javax.swing.JOptionPane;
-import javax.swing.JScrollPane;
-import javax.swing.JTable;
-import javax.swing.JTextArea;
 import javax.swing.table.DefaultTableModel;
+import static oop_project.Main.prices;
+
+
 
 /**
  *
  * @author povely
  */
-public class cart extends javax.swing.JFrame {
- static cart activeCart;
-
-    ArrayList<String> items = new ArrayList<>();
-    ArrayList<Integer> quantities = new ArrayList<>();
-    ArrayList<String> detailsList = new ArrayList<>();
-    ArrayList<Double> prices = new ArrayList<>();
-    ArrayList<Double> totals = new ArrayList<>();
+public final class cart extends javax.swing.JFrame {
 
     String comboName = "";
     double comboPrice = 0;
-    String promoCode = "";
-    double discount = 0;
-
+ 
        public cart() {
-      initComponents();
-        activeCart = this;
+        initComponents();
+        this.refreshCart();
         this.setLocale(null);
-        addOrder("Item 1", 1, "Details 1", 10.0);
-        addOrder("Item 2", 2, "Details 2", 5.0);
-        
-    }
-
- void addOrder(String item, int qty, String details, double price) {
-        items.add(item);
-        quantities.add(qty);
-        detailsList.add(details);
-        prices.add(price);
-        totals.add(qty * price);
-        refreshCart();
-    }
+                     
+            }
 
     public void add(String item, int quantity, String details, double price) {
-        addOrder(item, quantity, details, price);
+        Main.addOrder(item, quantity, details, price);
     }
 
     public void setCombo(String name, double price) {
         comboName = name;
         comboPrice = price;
-        addOrder(name, 1, "Combo", price);
+         Main.addOrder(name, 1, "Combo", price);
     }
+   public void refreshCart() {
+    DefaultTableModel model = (DefaultTableModel) jTable1.getModel();
+    model.setRowCount(0);
 
-    public void setPromo(String code, double disc) {
-        promoCode = code;
-        discount = disc;
-        refreshCart();
-    }
-
-   void refreshCart() {
-    DefaultTableModel model = (DefaultTableModel) jTable1.getModel(); // <-- جبت موديل الجدول
-    model.setRowCount(0); // <-- مسحت الصفوف القديمة قبل إعادة الرسم
-
-    double sum = 0;
-
-    for (int i = 0; i < items.size(); i++) {
-        double rowPrice = prices.get(i) * quantities.get(i); // <-- سعر القطعة × الكمية
-        totals.set(i, rowPrice);
-        sum += rowPrice;
-
-        model.addRow(new Object[]{ // <-- إضافة الصف في الجدول
+    int i = 0;
+    while (i < Main.items.size()) {
+        double rowPrice = Main.prices.get(i) * Main.quantities.get(i);
+        model.addRow(new Object[]{
             i + 1,
-            items.get(i),
-            quantities.get(i),
-            detailsList.get(i),
+            Main.items.get(i),
+            Main.quantities.get(i),
+            Main.items.get(i),
             rowPrice
         });
+        i = i + 1;
     }
-
-    double off = sum * discount;
-    double finalTotal = sum - off;
-
-    // <-- بناء نص الملخص وتحديث totalArea بدل cart
-    String txt = "Orders: " + items.size() + "\n";
-    txt += "Subtotal: $" + sum + "\n";
-    if (!promoCode.equals("")) {
-        txt += "Promo (" + promoCode + "): -$" + off + "\n";
-    }
-    txt += "Final Total: $" + finalTotal;
+   String txt = "Orders: " + Main.items.size() + "\n";
+    txt += "Subtotal: $" + Main.subtotal + "\n";
+       txt+= "Final Total: $" + Main.subtotal;
 
     if (jTextArea1 != null) {
         jTextArea1.setText(txt);
@@ -123,8 +84,11 @@ public class cart extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("cart");
+        setMaximumSize(new java.awt.Dimension(1050, 700));
+        setPreferredSize(new java.awt.Dimension(1050, 700));
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 204));
+        jPanel1.setPreferredSize(new java.awt.Dimension(1050, 700));
 
         jTextArea1.setEditable(false);
         jTextArea1.setBackground(new java.awt.Color(255, 255, 255));
@@ -245,36 +209,32 @@ public class cart extends javax.swing.JFrame {
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(36, 36, 36)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 320, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(38, 38, 38)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(chngequantity1, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(60, 60, 60)
+                        .addGap(69, 69, 69)
                         .addComponent(remove, javax.swing.GroupLayout.PREFERRED_SIZE, 179, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(55, 55, 55)
                         .addComponent(clear, javax.swing.GroupLayout.PREFERRED_SIZE, 157, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 423, Short.MAX_VALUE)
-                        .addComponent(confirm, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(35, 35, 35))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 1182, Short.MAX_VALUE)
-                            .addComponent(jTextArea1))
-                        .addGap(0, 0, Short.MAX_VALUE))))
+                        .addGap(212, 212, 212)
+                        .addComponent(confirm, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                        .addComponent(jTextArea1, javax.swing.GroupLayout.Alignment.LEADING)
+                        .addComponent(jLabel1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 320, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jScrollPane2, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 980, Short.MAX_VALUE)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(39, 39, 39)
+                .addGap(23, 23, 23)
                 .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 543, Short.MAX_VALUE)
-                .addGap(40, 40, 40)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 309, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 36, Short.MAX_VALUE)
                 .addComponent(jTextArea1, javax.swing.GroupLayout.PREFERRED_SIZE, 152, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(35, 35, 35)
+                .addGap(30, 30, 30)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(chngequantity1, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(remove, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -289,12 +249,12 @@ public class cart extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 1051, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, Short.MAX_VALUE))
         );
 
@@ -304,36 +264,33 @@ public class cart extends javax.swing.JFrame {
     private void clearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_clearActionPerformed
        int choice = JOptionPane.showConfirmDialog(this,"are you sure to clear data","clear data", JOptionPane.YES_NO_OPTION);
        if (JOptionPane.YES_OPTION==choice){
-        items.clear();
-        quantities.clear();
-        detailsList.clear();
-        prices.clear();
-        totals.clear();
-        comboName = "";
-        comboPrice = 0;
-        promoCode = "";
-        discount = 0;
-        refreshCart();
+        Main.items.clear();
+        Main.quantities.clear();
+        Main.details.clear();
+        Main.prices.clear();
+          Main.totals.clear();
+              refreshCart();
        }
-       
+      
     }//GEN-LAST:event_clearActionPerformed
 
     private void removeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_removeActionPerformed
     
-    int num = jTable1.getSelectedRow(); //  الصف المختار في الجدول
-    if (num == -1) { //  لو مش مختار صف
+    int num = jTable1.getSelectedRow();
+    if (num == -1) { 
         JOptionPane.showMessageDialog(this, "Please select a row first.");
         return;
     }
     int choice = JOptionPane.showConfirmDialog(this, "are you sure to remove this order", "remove order", JOptionPane.YES_NO_OPTION);
     if (JOptionPane.YES_OPTION == choice) {
-        items.remove(num);
-        quantities.remove(num);
-        detailsList.remove(num);
-        prices.remove(num);
-        totals.remove(num);
+        Main.items.remove(num);
+        Main.quantities.remove(num);
+        Main.details.remove(num);
+        Main.prices.remove(num);
+        Main.totals.remove(num);
         refreshCart();
     }
+    
     }//GEN-LAST:event_removeActionPerformed
 
     private void chngequantity1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chngequantity1ActionPerformed
@@ -342,20 +299,21 @@ public class cart extends javax.swing.JFrame {
         JOptionPane.showMessageDialog(this, "Please select a row first.");
         return;
     }
-    String quantity = JOptionPane.showInputDialog(this, "New quantity for " + items.get(index), quantities.get(index));
+    String quantity = JOptionPane.showInputDialog(this, "New quantity for " + Main.items.get(index), Main.quantities.get(index));
     if (quantity == null) {
         return;
     }
    int newqty = Integer.parseInt(quantity.trim());
-    quantities.set(index, newqty);
-    totals.set(index, prices.get(index) * newqty);
+    Main.quantities.set(index, newqty);
+    Main.totals.set(index, prices.get(index) * newqty);
+    Main.calculateTotals();
     refreshCart();
     }//GEN-LAST:event_chngequantity1ActionPerformed
 
     private void confirmActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_confirmActionPerformed
-      JOptionPane.showMessageDialog(this, "total orders: " + items.size() + "\n" + jTextArea1.getText(), "confirm", JOptionPane.INFORMATION_MESSAGE);
-   address d = new address();
-           d.setVisible(true);
+      JOptionPane.showMessageDialog(this, "total orders: " + Main.items.size() + "\n" + jTextArea1.getText(), "confirm", JOptionPane.INFORMATION_MESSAGE);
+   
+           Main.d.setVisible(true);
       this.setVisible(false);
     }//GEN-LAST:event_confirmActionPerformed
 
@@ -363,34 +321,8 @@ public class cart extends javax.swing.JFrame {
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(cart.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(cart.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(cart.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(cart.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                new cart().setVisible(true);
-            }
+             java.awt.EventQueue.invokeLater(() -> {
+            new cart().setVisible(true);
         });
     }
 

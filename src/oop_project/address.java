@@ -7,32 +7,26 @@
 package oop_project;
 
 import javax.swing.JOptionPane;
-import oop_project.saved_address;
-import static oop_project.saved_address.Saved_address;
-
 /**
  *
  * @author povely
  */
 public class address extends javax.swing.JFrame {
- address addr ;
+ public static address addressPage;
+    public static int editIndex = -1;
 
- private String fulladd; 
- String phoneno;
-     
-           address(String street,String building,String area,String city, String phone){
-               this.fulladd = city + ", " + area+ ", " + street+ ", " + building;
-                                  this.phoneno = phone;
-                                                }
-        String   getfulladd (){
-               return this.fulladd;
-           }
-            String   getphoneno (){
-               return this.phoneno;
-           }
-            void setfulladd(String fulladd){this.fulladd = fulladd;}
-            void setphoneno(String phoneno){this.phoneno = phoneno;}
-    public address() {
+    public void openForEdit(int idx) {
+        editIndex = idx;
+        city.setText(saved_address.cities.get(idx));
+        area.setText(saved_address.areas.get(idx));
+        street.setText(saved_address.streets.get(idx));
+        building.setText(saved_address.buildings.get(idx));
+        phone.setText(saved_address.phones.get(idx));
+    }
+       
+  
+            public address() {
+        addressPage=this;
         initComponents();
       
     }
@@ -276,39 +270,66 @@ public class address extends javax.swing.JFrame {
     }//GEN-LAST:event_phoneActionPerformed
 
     private void saveaddressActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_saveaddressActionPerformed
-  if (saveaddress.isSelected()) {
+          if (saveaddress.isSelected()) {
+            saved_address.cities.add(city.getText().trim());
+            saved_address.areas.add(area.getText().trim());
+            saved_address.streets.add(street.getText().trim());
+            saved_address.buildings.add(building.getText().trim());
+            saved_address.phones.add(phone.getText().trim());
 
-        address newAddr = new address(
-            street.getText().trim(),
-            building.getText().trim(),
-            area.getText().trim(),
-            city.getText().trim(),
-            phone.getText().trim()
-        );
-
-        saved_address.addresses.add(newAddr);
-
-        JOptionPane.showMessageDialog(this, "Saved!");
-    }
+            if (saved_address.Saved_address != null) {
+                saved_address.Saved_address.refreshTable();
+            }
+            JOptionPane.showMessageDialog(this, "Saved!");
+            }
     }//GEN-LAST:event_saveaddressActionPerformed
 
     private void backtocartActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backtocartActionPerformed
- cart.activeCart.setVisible(true);
- this.setVisible(false);
+    this.setVisible(false);
+     Main.Cart.setVisible(true);
+ 
     }//GEN-LAST:event_backtocartActionPerformed
 
     private void savedaddressActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_savedaddressActionPerformed
-  
-        if (Saved_address == null) {
-        saved_address.Saved_address = new saved_address();
-    }
-
-    saved_address.Saved_address.setVisible(true);
-    this.setVisible(false);
+        saved_address.Saved_address.setVisible(true);
+        this.setVisible(false);
+    
     }//GEN-LAST:event_savedaddressActionPerformed
 
     private void continActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_continActionPerformed
-     
+                                       
+        String ct = city.getText().trim();
+        String ar = area.getText().trim();
+        String st = street.getText().trim();
+        String bld = building.getText().trim();
+        String ph = phone.getText().trim();
+
+        if (editIndex != -1) {
+            saved_address.cities.set(editIndex, ct);
+            saved_address.areas.set(editIndex, ar);
+            saved_address.streets.set(editIndex, st);
+            saved_address.buildings.set(editIndex, bld);
+            saved_address.phones.set(editIndex, ph);
+
+            if (saved_address.currentIndex == editIndex) {
+                Main.deliveryAddress = ct + ", " + ar + ", " + st + ", " + bld;
+                Main.deliveryPhone = ph;
+            }
+            if (saved_address.Saved_address != null) {
+                saved_address.Saved_address.refreshTable();
+            }
+            editIndex = -1;
+        } else {
+            Main.deliveryAddress = ct + ", " + ar + ", " + st + ", " + bld;
+            Main.deliveryPhone = ph;
+        }
+
+        if (Delivery_Time_and_Notes.deliveryPage == null) {
+            Delivery_Time_and_Notes.deliveryPage = new Delivery_Time_and_Notes();
+        }
+        Delivery_Time_and_Notes.deliveryPage.setVisible(true);
+        this.setVisible(false);
+    
     }//GEN-LAST:event_continActionPerformed
 
     /**
@@ -339,10 +360,8 @@ public class address extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                new address().setVisible(true);
-            }
+        java.awt.EventQueue.invokeLater(() -> {
+            new address().setVisible(true);
         });
     }
 

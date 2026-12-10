@@ -14,31 +14,30 @@ import javax.swing.table.DefaultTableModel;
  * @author povely
  */
 public class saved_address extends javax.swing.JFrame {
-public static ArrayList<address> addresses = new ArrayList<>();
-static saved_address Saved_address = new saved_address();
-public static address currentAddress = null;
-  
-void refreshTable() {
-    DefaultTableModel addr = (DefaultTableModel) jTable1.getModel();
-    addr.setRowCount(0);
-    for (int i = 0; i < addresses.size(); i++) {
+public static ArrayList<String> cities = new ArrayList<>();
+    public static ArrayList<String> areas = new ArrayList<>();
+    public static ArrayList<String> streets = new ArrayList<>();
+    public static ArrayList<String> buildings = new ArrayList<>();
+    public static ArrayList<String> phones = new ArrayList<>();
 
-        address a = addresses.get(i);
+    public static int currentIndex = -1;
+    static saved_address Saved_address;
 
-     boolean current = false;
-        if (a == currentAddress) {
-            current = true;
-}
-        addr.addRow(new Object[]{i + 1,a.getfulladd(), a.getphoneno(),current});
+    void refreshTable() {
+        DefaultTableModel add = (DefaultTableModel) jTable1.getModel();
+        add.setRowCount(0);
+
+        for (int i = 0; i < cities.size(); i++) {
+            String full = cities.get(i) + ", " + areas.get(i) + ", " + streets.get(i) + ", " + buildings.get(i);
+            boolean isCurrent = (i == currentIndex);
+            add.addRow(new Object[]{i + 1, full, phones.get(i), isCurrent});
+        }
     }
-}
-    public saved_address() {
-        Saved_address =this;
-      initComponents();
-      refreshTable();
+   public saved_address() {
+        Saved_address = this;
+        initComponents();
+        refreshTable();
         this.setLocale(null);
-       
-        
     }
 
  
@@ -213,88 +212,86 @@ void refreshTable() {
 
     private void clearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_clearActionPerformed
    
-    int choice = JOptionPane.showConfirmDialog(
-        this,
-        "Are you sure you want to delete all addresses?",
-        "Confirm Clear",
-        JOptionPane.YES_NO_OPTION
-);
-
-if (choice == JOptionPane.YES_OPTION) {
-    addresses.clear();
-    currentAddress = null;
-    refreshTable();
-    JOptionPane.showMessageDialog(this,
-            "All addresses cleared!");
-}
+   int choice = JOptionPane.showConfirmDialog(this, "Are you sure you want to delete all addresses?", "Confirm Clear", JOptionPane.YES_NO_OPTION);
+        if (choice == JOptionPane.YES_OPTION) {
+            cities.clear();
+            areas.clear();
+            streets.clear();
+            buildings.clear();
+            phones.clear();
+            currentIndex = -1;
+            Main.deliveryAddress = "No address selected";
+            Main.deliveryPhone = "";
+            refreshTable();
+        }
     }//GEN-LAST:event_clearActionPerformed
-
-    private void useaddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_useaddActionPerformed
-int row = jTable1.getSelectedRow();
-
-if (row == -1) {
-    JOptionPane.showMessageDialog(this,
-            "Please select an address first!");
-    return;
-}
-
-row = jTable1.convertRowIndexToModel(row);
-
-currentAddress = addresses.get(row);
-
-refreshTable();
-
-JOptionPane.showMessageDialog(this,
-        "Current address selected!");    }//GEN-LAST:event_useaddActionPerformed
 
     private void editActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_editActionPerformed
 int row = jTable1.getSelectedRow();
-if (row == -1) {
-    JOptionPane.showMessageDialog(this, "Please select an address first!");
-    return;
-}
+        if (row == -1) {
+            JOptionPane.showMessageDialog(this, "Please select an address first!");
+            return;
+        }
 
-address a = addresses.get(jTable1.convertRowIndexToModel(row));
+        int i = jTable1.convertRowIndexToModel(row);
 
-String newAddress = JOptionPane.showInputDialog(this, "Enter new address:", a.getfulladd());
-if (newAddress == null) return;
-
-String newPhone = JOptionPane.showInputDialog(this, "Enter new phone:", a.getphoneno());
-if (newPhone == null) return;
-
-a.setfulladd(newAddress);
-a.setphoneno(newPhone);
-refreshTable();
-
-JOptionPane.showMessageDialog(this, "Address updated successfully!");
+        if (address.addressPage == null) {
+            address.addressPage = new address();
+        }
+        address.addressPage.openForEdit(i);
+        address.addressPage.setVisible(true);
+        this.setVisible(false);
     }//GEN-LAST:event_editActionPerformed
 
     private void removeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_removeActionPerformed
-      int row = jTable1.getSelectedRow();
+                                         
+        int row = jTable1.getSelectedRow();
+        if (row == -1) {
+            JOptionPane.showMessageDialog(this, "Please select an address first!");
+            return;
+        }
 
-if (row == -1) {
-    JOptionPane.showMessageDialog(this,"Please select an address first!");
-    return;
-}
+        int idx = jTable1.convertRowIndexToModel(row);
+        int choice = JOptionPane.showConfirmDialog(this, "Are you sure you want to remove this address?", "Confirm Remove", JOptionPane.YES_NO_OPTION);
+        if (choice == JOptionPane.YES_OPTION) {
+            cities.remove(idx);
+            areas.remove(idx);
+            streets.remove(idx);
+            buildings.remove(idx);
+            phones.remove(idx);
 
-row = jTable1.convertRowIndexToModel(row);
-
-int choice = JOptionPane.showConfirmDialog( this,"Are you sure you want to remove this address?", "Confirm Remove", JOptionPane.YES_NO_OPTION);
-if (choice == JOptionPane.YES_OPTION) {
-    if (addresses.get(row) == currentAddress) {
-        currentAddress = null;
-    }
-    addresses.remove(row);
-    refreshTable();
-    JOptionPane.showMessageDialog(this,
-            "Address removed successfully!");
-}
+            if (currentIndex == idx) {
+                currentIndex = -1;
+                Main.deliveryAddress = "No address selected";
+                Main.deliveryPhone = "";
+            } else if (currentIndex > idx) {
+                currentIndex--;
+            }
+            refreshTable();
+        }
+         
     }//GEN-LAST:event_removeActionPerformed
     private void back1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_back1ActionPerformed
         address a = new address();
         a.setVisible(true);
         this.setVisible(false);
     }//GEN-LAST:event_back1ActionPerformed
+
+    private void useaddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_useaddActionPerformed
+       int row = jTable1.getSelectedRow();
+        if (row == -1) {
+            JOptionPane.showMessageDialog(this, "Please select an address first!");
+            return;
+        }
+
+        currentIndex = jTable1.convertRowIndexToModel(row);
+        Main.deliveryAddress = cities.get(currentIndex) + ", " + areas.get(currentIndex) + ", " + streets.get(currentIndex) + ", " + buildings.get(currentIndex);
+        Main.deliveryPhone = phones.get(currentIndex);
+
+        refreshTable();
+        JOptionPane.showMessageDialog(this, "Current address selected!");
+    
+    }//GEN-LAST:event_useaddActionPerformed
 
     /**
      * @param args the command line arguments

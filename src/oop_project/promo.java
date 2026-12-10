@@ -14,9 +14,14 @@ import javax.swing.JOptionPane;
  */
 public class promo extends javax.swing.JFrame {
 
-  
+    /**
+     *
+     */
+    public static promo promoPage = new promo();
+
     public promo() {
         initComponents();
+        promoPage = this;
     }
 
     /** This method is called from within the constructor to
@@ -145,7 +150,7 @@ public class promo extends javax.swing.JFrame {
         JOptionPane.showMessageDialog(this, "Please enter a promo code first.","", JOptionPane.WARNING_MESSAGE);
         return;
     }
-    double discountRate = 0.0;
+    double discountRate=0;
     switch (code) {
         case "QSBNA":
             discountRate = 0.10;
@@ -161,16 +166,23 @@ public class promo extends javax.swing.JFrame {
             return;
     }
 
-    cart targetCart = (cart.activeCart != null) ? cart.activeCart : new cart();
-    targetCart.setPromo(code, discountRate);
-    JOptionPane.showMessageDialog(
-            this,
-            "Promo code " + code + " applied (" + (int) (discountRate * 100) + "% off)!",
-            "Promo Applied",
-            JOptionPane.INFORMATION_MESSAGE
-    );
+        Main.promoCode = code;
+        Main.discountRate = discountRate;
+        Main.calculateTotals();
 
-    targetCart.setVisible(true);
+        int percent = (int) (discountRate * 100);
+        JOptionPane.showMessageDialog(
+                this,
+                "Promo code " + code + " applied (" + percent + "% off)!",
+                "Promo Applied",
+                JOptionPane.INFORMATION_MESSAGE
+        );
+
+        
+      Main.billpage.setVisible(true);
+        this.setVisible(false);
+
+    Main.Cart.setVisible(true);
     this.dispose();
         
     }//GEN-LAST:event_applyActionPerformed
@@ -227,6 +239,10 @@ public class promo extends javax.swing.JFrame {
     private javax.swing.JTextArea jTextArea1;
     private javax.swing.JTextField promo_code;
     // End of variables declaration//GEN-END:variables
+
+    void setvisible(boolean b) {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    }
 
 }
 /*
