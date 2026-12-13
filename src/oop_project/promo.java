@@ -188,7 +188,8 @@ public class promo extends javax.swing.JFrame {
     }//GEN-LAST:event_applyActionPerformed
 
     private void homeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_homeActionPerformed
-  
+  Main.homePage.setVisible(true);
+  this.setVisible(false);
     }//GEN-LAST:event_homeActionPerformed
 
     private void promo_codeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_promo_codeActionPerformed

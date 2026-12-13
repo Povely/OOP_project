@@ -17,9 +17,9 @@ public final class Bill_Summary extends javax.swing.JFrame {
     /**
      * Creates new form Bill_Summary
      */
-    public Bill_Summary() {
+    public Bill_Summary() {  
         initComponents();
-      this.setLocation(null);
+   setLocationRelativeTo(null);
         refreshSummary();
     }
     
@@ -90,6 +90,11 @@ public final class Bill_Summary extends javax.swing.JFrame {
         payment.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         payment.setForeground(new java.awt.Color(255, 255, 255));
         payment.setText("Continue to Payment");
+        payment.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                paymentActionPerformed(evt);
+            }
+        });
 
         promo.setBackground(new java.awt.Color(243, 156, 18));
         promo.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
@@ -173,6 +178,11 @@ public final class Bill_Summary extends javax.swing.JFrame {
      Main.Cart.setVisible(true);
      this.setVisible(false);
     }//GEN-LAST:event_cartActionPerformed
+
+    private void paymentActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_paymentActionPerformed
+ Main.paymentMethodPage.setVisible(true);
+ this.setVisible(false);
+    }//GEN-LAST:event_paymentActionPerformed
 
     /**
      * @param args the command line arguments

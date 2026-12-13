@@ -16,7 +16,8 @@ public class mango extends javax.swing.JFrame {
      * Creates new form mango
      */
     public mango() {
-        initComponents();
+       initComponents();
+        setLocationRelativeTo(null);
         ImageIcon icon = (ImageIcon) jLabel2.getIcon();
 
 if (icon != null) {
@@ -42,10 +43,10 @@ if (icon != null) {
         jLabel3 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTextArea1 = new javax.swing.JTextArea();
-        jButton1_customize = new javax.swing.JButton();
-        jButton3_backtomenu = new javax.swing.JButton();
-        jButton2_addtofavorits = new javax.swing.JButton();
-        jButton1 = new javax.swing.JButton();
+        cutom = new javax.swing.JButton();
+        menu = new javax.swing.JButton();
+        fav = new javax.swing.JButton();
+        home = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(1050, 700));
@@ -66,41 +67,46 @@ if (icon != null) {
         jTextArea1.setEditable(false);
         jTextArea1.setBackground(new java.awt.Color(255, 255, 255));
         jTextArea1.setColumns(20);
-        jTextArea1.setFont(new java.awt.Font("Monospaced", 2, 18)); // NOI18N
+        jTextArea1.setFont(new java.awt.Font("Monospaced", 2, 24)); // NOI18N
         jTextArea1.setLineWrap(true);
         jTextArea1.setRows(5);
         jTextArea1.setText("🥭 Fresh Mango Juice  Enjoy the rich tropical taste of fresh mangoes! Made from ripe, juicy mangoes blended to perfection, bringing you a naturally sweet and refreshing drink. Smooth, delicious, and freshly prepared with love and care.  Fresh Mango Juice – Pure Tropical Freshness in Every Sip!");
         jTextArea1.setVerifyInputWhenFocusTarget(false);
         jScrollPane1.setViewportView(jTextArea1);
 
-        jButton1_customize.setBackground(new java.awt.Color(0, 153, 153));
-        jButton1_customize.setFont(new java.awt.Font("Dialog", 0, 18)); // NOI18N
-        jButton1_customize.setText("Customize");
-        jButton1_customize.addActionListener(new java.awt.event.ActionListener() {
+        cutom.setBackground(new java.awt.Color(0, 153, 153));
+        cutom.setFont(new java.awt.Font("Dialog", 0, 18)); // NOI18N
+        cutom.setText("Customize");
+        cutom.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton1_customizeActionPerformed(evt);
+                cutomActionPerformed(evt);
             }
         });
 
-        jButton3_backtomenu.setBackground(new java.awt.Color(0, 153, 153));
-        jButton3_backtomenu.setFont(new java.awt.Font("Dialog", 0, 18)); // NOI18N
-        jButton3_backtomenu.setText("Back to Menu");
-        jButton3_backtomenu.addActionListener(new java.awt.event.ActionListener() {
+        menu.setBackground(new java.awt.Color(0, 153, 153));
+        menu.setFont(new java.awt.Font("Dialog", 0, 18)); // NOI18N
+        menu.setText("Back to Menu");
+        menu.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton3_backtomenuActionPerformed(evt);
+                menuActionPerformed(evt);
             }
         });
 
-        jButton2_addtofavorits.setBackground(new java.awt.Color(0, 153, 153));
-        jButton2_addtofavorits.setFont(new java.awt.Font("Dialog", 0, 18)); // NOI18N
-        jButton2_addtofavorits.setText("Add to favorites");
-
-        jButton1.setBackground(new java.awt.Color(0, 153, 153));
-        jButton1.setFont(new java.awt.Font("Dialog", 0, 18)); // NOI18N
-        jButton1.setText("Home");
-        jButton1.addActionListener(new java.awt.event.ActionListener() {
+        fav.setBackground(new java.awt.Color(0, 153, 153));
+        fav.setFont(new java.awt.Font("Dialog", 0, 18)); // NOI18N
+        fav.setText("Add to favorites");
+        fav.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton1ActionPerformed(evt);
+                favActionPerformed(evt);
+            }
+        });
+
+        home.setBackground(new java.awt.Color(0, 153, 153));
+        home.setFont(new java.awt.Font("Dialog", 0, 18)); // NOI18N
+        home.setText("Home");
+        home.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                homeActionPerformed(evt);
             }
         });
 
@@ -111,14 +117,14 @@ if (icon != null) {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(52, 52, 52)
-                        .addComponent(jButton1_customize)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jButton2_addtofavorits)
-                        .addGap(12, 12, 12)
-                        .addComponent(jButton3_backtomenu)
-                        .addGap(18, 18, 18)
-                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(51, 51, 51)
+                        .addComponent(cutom, javax.swing.GroupLayout.PREFERRED_SIZE, 142, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(36, 36, 36)
+                        .addComponent(fav)
+                        .addGap(41, 41, 41)
+                        .addComponent(menu)
+                        .addGap(42, 42, 42)
+                        .addComponent(home, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(41, 41, 41)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -140,17 +146,17 @@ if (icon != null) {
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(32, 32, 32)
                         .addComponent(jLabel1)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 198, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 207, Short.MAX_VALUE)
                 .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 21, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 191, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(93, 93, 93)
+                .addGap(54, 54, 54)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton1)
-                    .addComponent(jButton3_backtomenu)
-                    .addComponent(jButton2_addtofavorits)
-                    .addComponent(jButton1_customize))
-                .addGap(38, 38, 38))
+                    .addComponent(fav, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cutom, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(menu, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(home, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(68, 68, 68))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -167,26 +173,30 @@ if (icon != null) {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton3_backtomenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3_backtomenuActionPerformed
+    private void menuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuActionPerformed
         // TODO add your handling code here:
         menu m = new menu();
         m.setVisible(true);
         this.dispose();
-    }//GEN-LAST:event_jButton3_backtomenuActionPerformed
+    }//GEN-LAST:event_menuActionPerformed
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void homeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_homeActionPerformed
         // TODO add your handling code here:
         home p = new home();
         p.setVisible(true);
         this.dispose();
-    }//GEN-LAST:event_jButton1ActionPerformed
+    }//GEN-LAST:event_homeActionPerformed
 
-    private void jButton1_customizeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1_customizeActionPerformed
-        // TODO add your handling code here:
-         customize c;
-        c = new customize ("Mango juice");
+    private void cutomActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cutomActionPerformed
+       
+       customize c = new customize ("Mango juice");
 c.setVisible(true);
-    }//GEN-LAST:event_jButton1_customizeActionPerformed
+this.dispose();
+    }//GEN-LAST:event_cutomActionPerformed
+
+    private void favActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_favActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_favActionPerformed
 
     /**
      * @param args the command line arguments
@@ -218,15 +228,15 @@ c.setVisible(true);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton1_customize;
-    private javax.swing.JButton jButton2_addtofavorits;
-    private javax.swing.JButton jButton3_backtomenu;
+    private javax.swing.JButton cutom;
+    private javax.swing.JButton fav;
+    private javax.swing.JButton home;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTextArea jTextArea1;
+    private javax.swing.JButton menu;
     // End of variables declaration//GEN-END:variables
 }

@@ -17,9 +17,8 @@ public class HelpAbout_screen extends javax.swing.JFrame {
      */
     public HelpAbout_screen() {
         initComponents();
-        setSize(450, 500);
-setLocationRelativeTo(null);
-setResizable(false);
+       setLocationRelativeTo(null);
+
        
 
 Help_text.setText(
@@ -121,7 +120,8 @@ Help_text.setCaretPosition(0);
     }// </editor-fold>//GEN-END:initComponents
 
     private void Home_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Home_buttonActionPerformed
-       JOptionPane.showMessageDialog(this, "Home screen coming soon");
+       Main.homePage.setVisible(true);
+       this.setVisible(false);
     }//GEN-LAST:event_Home_buttonActionPerformed
 
     /**
@@ -153,10 +153,8 @@ Help_text.setCaretPosition(0);
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                new HelpAbout_screen().setVisible(true);
-            }
+        java.awt.EventQueue.invokeLater(() -> {
+            new HelpAbout_screen().setVisible(true);
         });
     }
 

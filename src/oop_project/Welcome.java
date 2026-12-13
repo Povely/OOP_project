@@ -10,18 +10,17 @@ import javax.swing.JOptionPane;
  *
  * @author Lap Plus
  */
-public class Welcome extends javax.swing.JFrame {
+public final class Welcome extends javax.swing.JFrame {
+  
 
     /**
      * Creates new form Welcome_screen
      */
     public Welcome() {
-        initComponents();
-        setSize(450, 500);
-setLocationRelativeTo(null);
-setResizable(false);
      
-    }
+        initComponents();
+      setLocationRelativeTo(null);
+            }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -46,16 +45,18 @@ setResizable(false);
         main_pnl.setBackground(new java.awt.Color(255, 248, 229));
         main_pnl.setForeground(new java.awt.Color(255, 248, 229));
 
-        Title_lbl.setFont(new java.awt.Font("Dialog", 1, 24)); // NOI18N
+        Title_lbl.setFont(new java.awt.Font("Dialog", 1, 48)); // NOI18N
         Title_lbl.setForeground(new java.awt.Color(59, 125, 30));
-        Title_lbl.setText("Welcome to Fresh Juice Shop");
+        Title_lbl.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        Title_lbl.setText("Welcome to Qsab co.");
 
-        subtitle_lbl.setFont(new java.awt.Font("Dialog", 1, 14)); // NOI18N
+        subtitle_lbl.setFont(new java.awt.Font("Dialog", 1, 24)); // NOI18N
         subtitle_lbl.setForeground(new java.awt.Color(51, 51, 51));
-        subtitle_lbl.setText("Fresh Sugarcane and fruit juice,delivered to your door . ");
+        subtitle_lbl.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        subtitle_lbl.setText(" Always be can, Drink from sugercane");
 
         Login_button.setBackground(new java.awt.Color(106, 167, 58));
-        Login_button.setFont(new java.awt.Font("Dialog", 1, 14)); // NOI18N
+        Login_button.setFont(new java.awt.Font("Dialog", 1, 24)); // NOI18N
         Login_button.setForeground(new java.awt.Color(255, 255, 255));
         Login_button.setText("Log In");
         Login_button.addActionListener(new java.awt.event.ActionListener() {
@@ -65,15 +66,16 @@ setResizable(false);
         });
 
         CreatAcc_button.setBackground(new java.awt.Color(106, 167, 58));
-        CreatAcc_button.setFont(new java.awt.Font("Dialog", 1, 14)); // NOI18N
+        CreatAcc_button.setFont(new java.awt.Font("Dialog", 1, 24)); // NOI18N
         CreatAcc_button.setForeground(new java.awt.Color(255, 255, 255));
-        CreatAcc_button.setText("Creat Account");
+        CreatAcc_button.setText("Create Account");
         CreatAcc_button.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 CreatAcc_buttonActionPerformed(evt);
             }
         });
 
+        Guest_button.setFont(new java.awt.Font("sansserif", 0, 18)); // NOI18N
         Guest_button.setForeground(new java.awt.Color(31, 95, 139));
         Guest_button.setText("continue as Guest");
         Guest_button.setBorderPainted(false);
@@ -90,35 +92,41 @@ setResizable(false);
             main_pnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(main_pnlLayout.createSequentialGroup()
                 .addGroup(main_pnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(main_pnlLayout.createSequentialGroup()
-                        .addGap(44, 44, 44)
-                        .addComponent(Login_button, javax.swing.GroupLayout.PREFERRED_SIZE, 78, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(41, 41, 41)
-                        .addComponent(CreatAcc_button))
-                    .addGroup(main_pnlLayout.createSequentialGroup()
-                        .addGap(20, 20, 20)
+                    .addGroup(main_pnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                         .addGroup(main_pnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(subtitle_lbl, javax.swing.GroupLayout.PREFERRED_SIZE, 403, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(Title_lbl, javax.swing.GroupLayout.PREFERRED_SIZE, 437, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGroup(main_pnlLayout.createSequentialGroup()
+                                .addGap(262, 262, 262)
+                                .addComponent(subtitle_lbl, javax.swing.GroupLayout.PREFERRED_SIZE, 501, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(main_pnlLayout.createSequentialGroup()
+                                .addGap(126, 126, 126)
+                                .addComponent(Title_lbl, javax.swing.GroupLayout.PREFERRED_SIZE, 741, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGroup(javax.swing.GroupLayout.Alignment.LEADING, main_pnlLayout.createSequentialGroup()
+                            .addGap(235, 235, 235)
+                            .addComponent(Login_button, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGap(210, 210, 210)
+                            .addComponent(CreatAcc_button, javax.swing.GroupLayout.PREFERRED_SIZE, 227, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(main_pnlLayout.createSequentialGroup()
-                        .addGap(84, 84, 84)
+                        .addGap(405, 405, 405)
                         .addComponent(Guest_button)))
-                .addContainerGap(193, Short.MAX_VALUE))
+                .addContainerGap(183, Short.MAX_VALUE))
         );
         main_pnlLayout.setVerticalGroup(
             main_pnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(main_pnlLayout.createSequentialGroup()
-                .addGap(14, 14, 14)
-                .addComponent(Title_lbl, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(subtitle_lbl, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addGroup(main_pnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(Login_button)
-                    .addComponent(CreatAcc_button))
-                .addGap(18, 18, 18)
+                .addGroup(main_pnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(main_pnlLayout.createSequentialGroup()
+                        .addGap(256, 256, 256)
+                        .addGroup(main_pnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(Login_button)
+                            .addComponent(CreatAcc_button)))
+                    .addGroup(main_pnlLayout.createSequentialGroup()
+                        .addGap(83, 83, 83)
+                        .addComponent(Title_lbl)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(subtitle_lbl, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(Guest_button)
-                .addContainerGap(148, Short.MAX_VALUE))
+                .addContainerGap(344, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -136,17 +144,20 @@ setResizable(false);
     }// </editor-fold>//GEN-END:initComponents
 
     private void Login_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Login_buttonActionPerformed
-        new Login_screen().setVisible(true);
+     Main.isGuest=false;
+        Main.loginPage.setVisible(true);
         dispose();
     }//GEN-LAST:event_Login_buttonActionPerformed
 
     private void CreatAcc_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CreatAcc_buttonActionPerformed
-new CreateAccount_screen().setVisible(true);
+Main.createAccountPage.setVisible(true);
 dispose();
     }//GEN-LAST:event_CreatAcc_buttonActionPerformed
 
     private void Guest_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Guest_buttonActionPerformed
-JOptionPane.showMessageDialog(this, "Home screen coming soon");
+Main.isGuest=true;
+        Main.homePage.setVisible(true);
+dispose();
     }//GEN-LAST:event_Guest_buttonActionPerformed
 
     /**

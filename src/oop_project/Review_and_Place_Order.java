@@ -123,6 +123,8 @@ public static Review_and_Place_Order review;
             "Order Placed",
             javax.swing.JOptionPane.INFORMATION_MESSAGE
         );
+        Main.orderConfirmationPage.setVisible(true);
+        setVisible(false);
     
     }//GEN-LAST:event_placeActionPerformed
 

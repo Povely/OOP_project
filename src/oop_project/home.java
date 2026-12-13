@@ -5,6 +5,8 @@
  */
 package oop_project;
 
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author DrEmad
@@ -44,17 +46,18 @@ public class home extends javax.swing.JFrame {
 
         jPanel1_service.setBackground(new java.awt.Color(252, 252, 237));
 
-        jLabel1_home.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+        jLabel1_home.setFont(new java.awt.Font("Tahoma", 1, 36)); // NOI18N
         jLabel1_home.setText("Home");
         jLabel1_home.setToolTipText("");
 
-        jLabel1_Hello.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        jLabel1_Hello.setFont(new java.awt.Font("Tahoma", 1, 36)); // NOI18N
         jLabel1_Hello.setText("Hello,Our Fav Customer!");
 
-        jLabel1.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Tahoma", 1, 36)); // NOI18N
         jLabel1.setText("Our service");
 
         jButton1_juicemenue.setBackground(new java.awt.Color(0, 153, 153));
+        jButton1_juicemenue.setFont(new java.awt.Font("sansserif", 0, 18)); // NOI18N
         jButton1_juicemenue.setText("Juice Menu");
         jButton1_juicemenue.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -63,103 +66,191 @@ public class home extends javax.swing.JFrame {
         });
 
         jButton2_favorites.setBackground(new java.awt.Color(0, 135, 135));
+        jButton2_favorites.setFont(new java.awt.Font("sansserif", 0, 18)); // NOI18N
         jButton2_favorites.setText("Favorites");
+        jButton2_favorites.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton2_favoritesActionPerformed(evt);
+            }
+        });
 
         jButton1_mycart.setBackground(new java.awt.Color(0, 153, 153));
+        jButton1_mycart.setFont(new java.awt.Font("sansserif", 0, 18)); // NOI18N
         jButton1_mycart.setText("My cart");
+        jButton1_mycart.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton1_mycartActionPerformed(evt);
+            }
+        });
 
         jButton1_myprofile.setBackground(new java.awt.Color(0, 153, 153));
+        jButton1_myprofile.setFont(new java.awt.Font("sansserif", 0, 18)); // NOI18N
         jButton1_myprofile.setText("My profile");
+        jButton1_myprofile.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton1_myprofileActionPerformed(evt);
+            }
+        });
 
         jButton1_promotion.setBackground(new java.awt.Color(0, 153, 153));
+        jButton1_promotion.setFont(new java.awt.Font("sansserif", 0, 18)); // NOI18N
         jButton1_promotion.setText("Promotion");
+        jButton1_promotion.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton1_promotionActionPerformed(evt);
+            }
+        });
 
         jButton1_orderhistory.setBackground(new java.awt.Color(0, 153, 153));
+        jButton1_orderhistory.setFont(new java.awt.Font("sansserif", 0, 18)); // NOI18N
         jButton1_orderhistory.setText("Order history");
+        jButton1_orderhistory.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton1_orderhistoryActionPerformed(evt);
+            }
+        });
 
         jButton1_helpandabout.setBackground(new java.awt.Color(0, 153, 153));
+        jButton1_helpandabout.setFont(new java.awt.Font("sansserif", 0, 18)); // NOI18N
         jButton1_helpandabout.setText("Help and about");
+        jButton1_helpandabout.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton1_helpandaboutActionPerformed(evt);
+            }
+        });
 
         jButton1_settings.setBackground(new java.awt.Color(0, 153, 153));
+        jButton1_settings.setFont(new java.awt.Font("sansserif", 0, 18)); // NOI18N
         jButton1_settings.setText("Settings");
+        jButton1_settings.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton1_settingsActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel1_serviceLayout = new javax.swing.GroupLayout(jPanel1_service);
         jPanel1_service.setLayout(jPanel1_serviceLayout);
         jPanel1_serviceLayout.setHorizontalGroup(
             jPanel1_serviceLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1_serviceLayout.createSequentialGroup()
-                .addContainerGap()
                 .addGroup(jPanel1_serviceLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 148, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel1_home, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel1_Hello, javax.swing.GroupLayout.PREFERRED_SIZE, 158, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(jPanel1_serviceLayout.createSequentialGroup()
-                        .addGap(41, 41, 41)
+                        .addGap(16, 16, 16)
+                        .addGroup(jPanel1_serviceLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel1_home, javax.swing.GroupLayout.PREFERRED_SIZE, 168, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel1_Hello, javax.swing.GroupLayout.PREFERRED_SIZE, 461, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 252, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(jPanel1_serviceLayout.createSequentialGroup()
+                        .addGap(151, 151, 151)
                         .addGroup(jPanel1_serviceLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addGroup(jPanel1_serviceLayout.createSequentialGroup()
-                                .addComponent(jButton1_juicemenue, javax.swing.GroupLayout.PREFERRED_SIZE, 245, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(jButton2_favorites, javax.swing.GroupLayout.PREFERRED_SIZE, 245, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(jPanel1_serviceLayout.createSequentialGroup()
-                                .addGroup(jPanel1_serviceLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addGroup(jPanel1_serviceLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                        .addComponent(jButton1_mycart, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                        .addComponent(jButton1_myprofile, javax.swing.GroupLayout.DEFAULT_SIZE, 245, Short.MAX_VALUE))
-                                    .addComponent(jButton1_settings, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 245, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGap(28, 28, 28)
-                                .addGroup(jPanel1_serviceLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addComponent(jButton1_orderhistory, javax.swing.GroupLayout.PREFERRED_SIZE, 245, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jButton1_promotion, javax.swing.GroupLayout.PREFERRED_SIZE, 245, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jButton1_helpandabout, javax.swing.GroupLayout.PREFERRED_SIZE, 245, javax.swing.GroupLayout.PREFERRED_SIZE))))))
-                .addContainerGap(24, Short.MAX_VALUE))
+                            .addComponent(jButton1_juicemenue, javax.swing.GroupLayout.DEFAULT_SIZE, 293, Short.MAX_VALUE)
+                            .addComponent(jButton1_mycart, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jButton1_myprofile, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jButton1_settings, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                .addGap(100, 100, 100)
+                .addGroup(jPanel1_serviceLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jButton1_orderhistory, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jButton1_helpandabout, javax.swing.GroupLayout.DEFAULT_SIZE, 293, Short.MAX_VALUE)
+                    .addComponent(jButton1_promotion, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jButton2_favorites, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(0, 180, Short.MAX_VALUE))
         );
         jPanel1_serviceLayout.setVerticalGroup(
             jPanel1_serviceLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1_serviceLayout.createSequentialGroup()
-                .addGap(18, 18, 18)
+                .addGap(21, 21, 21)
                 .addComponent(jLabel1_home)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jLabel1_Hello, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(1, 1, 1)
-                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel1_Hello, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jLabel1)
+                .addGap(50, 50, 50)
+                .addGroup(jPanel1_serviceLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jButton1_juicemenue, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jButton1_promotion, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(39, 39, 39)
+                .addGroup(jPanel1_serviceLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jButton1_helpandabout, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jButton1_mycart, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(58, 58, 58)
+                .addGroup(jPanel1_serviceLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jButton1_myprofile, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jButton1_orderhistory, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(59, 59, 59)
                 .addGroup(jPanel1_serviceLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(jButton2_favorites, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jButton1_juicemenue, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addGap(18, 18, 18)
-                .addGroup(jPanel1_serviceLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton1_mycart, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton1_orderhistory, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
-                .addGroup(jPanel1_serviceLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jButton1_myprofile, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton1_promotion, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
-                .addGroup(jPanel1_serviceLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton1_helpandabout, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton1_settings, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 33, Short.MAX_VALUE))
+                    .addComponent(jButton1_settings, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(18, 141, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1_service, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(jPanel1_service, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1_service, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(jPanel1_service, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void uicemenueActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_uicemenueActionPerformed
+ ;
+    }//GEN-LAST:event_uicemenueActionPerformed
+
+    private void jButton1_mycartActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1_mycartActionPerformed
+       Main.Cart.setVisible(true);
+          this.setVisible(false);
+    }//GEN-LAST:event_jButton1_mycartActionPerformed
+
+    private void jButton2_favoritesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2_favoritesActionPerformed
+   Main.favoritesPage.setVisible(true);
+   this.setVisible(false);
+    }//GEN-LAST:event_jButton2_favoritesActionPerformed
+
+    private void jButton1_myprofileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1_myprofileActionPerformed
+if(Main.isGuest==true){
+    JOptionPane.showMessageDialog(this,"log in first","not signed",JOptionPane.WARNING_MESSAGE);
+    Main.welcome.setVisible(true);
+    this.setVisible(false);
+}else{
+        Main.profilePage.setVisible(true);
+this.setVisible(false);}
+    }//GEN-LAST:event_jButton1_myprofileActionPerformed
+
+    private void jButton1_settingsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1_settingsActionPerformed
+     Main.setting.setVisible(true);
+     this.setVisible(false);
+    }//GEN-LAST:event_jButton1_settingsActionPerformed
+
+    private void jButton1_helpandaboutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1_helpandaboutActionPerformed
+     Main.helpAboutPage.setVisible(true);
+     this.setVisible(false);
+    }//GEN-LAST:event_jButton1_helpandaboutActionPerformed
+
+    private void jButton1_promotionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1_promotionActionPerformed
+        Main.promopage.setVisible(true);
+          this.setVisible(false);
+    }//GEN-LAST:event_jButton1_promotionActionPerformed
+
+    private void jButton1_orderhistoryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1_orderhistoryActionPerformed
+     if(Main.isGuest==true){
+    JOptionPane.showMessageDialog(this,"log in first","not signed",JOptionPane.WARNING_MESSAGE);
+    Main.welcome.setVisible(true);
+    this.setVisible(false);
+}else{
+        Main.history.setVisible(true);
+         this.setVisible(false);
+     }
+    }//GEN-LAST:event_jButton1_orderhistoryActionPerformed
+
     private void jButton1_juicemenueActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1_juicemenueActionPerformed
-        // TODO add your handling code here:
-        menu m = new menu ();
-                m.setVisible(true);
-                this.dispose();
+          // TODO add your handling code here:
+     Main.menuPage.setVisible(true);
+       this.setVisible(false);
     }//GEN-LAST:event_jButton1_juicemenueActionPerformed
 
     /**

@@ -153,6 +153,8 @@ public static Payment_Method paymentPage;
             "Continue to Review",
             javax.swing.JOptionPane.INFORMATION_MESSAGE
         );
+        Main.reviewOrderPage.setVisible(true);
+        setVisible(false);
     }//GEN-LAST:event_reviewActionPerformed
 
     private void tobillActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tobillActionPerformed

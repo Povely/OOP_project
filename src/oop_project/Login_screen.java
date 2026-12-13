@@ -17,9 +17,9 @@ public class Login_screen extends javax.swing.JFrame {
      */
     public Login_screen() {
         initComponents();
-        setSize(450, 500);
-setLocationRelativeTo(null);
-setResizable(false);
+       
+ setLocationRelativeTo(null);
+
     }
 
     /**
@@ -46,14 +46,16 @@ setResizable(false);
         setTitle("Fresh Juice Shop");
 
         main_pnl.setBackground(new java.awt.Color(255, 248, 229));
+        main_pnl.setPreferredSize(new java.awt.Dimension(1050, 700));
 
-        login_lbl.setFont(new java.awt.Font("Dialog", 1, 24)); // NOI18N
+        login_lbl.setFont(new java.awt.Font("Dialog", 1, 36)); // NOI18N
         login_lbl.setForeground(new java.awt.Color(106, 167, 58));
         login_lbl.setText("Log In");
 
-        Emil_lbl.setFont(new java.awt.Font("Dialog", 1, 14)); // NOI18N
-        Emil_lbl.setText("Email");
+        Emil_lbl.setFont(new java.awt.Font("Dialog", 1, 24)); // NOI18N
+        Emil_lbl.setText("Email:");
 
+        Showpass_check.setFont(new java.awt.Font("sansserif", 0, 18)); // NOI18N
         Showpass_check.setText("Show Password");
         Showpass_check.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -80,6 +82,7 @@ setResizable(false);
         });
 
         Forgot_Button.setBackground(new java.awt.Color(255, 248, 229));
+        Forgot_Button.setFont(new java.awt.Font("Dialog", 0, 18)); // NOI18N
         Forgot_Button.setForeground(new java.awt.Color(31, 95, 139));
         Forgot_Button.setText("Forgot Password ?");
         Forgot_Button.setBorderPainted(false);
@@ -90,8 +93,8 @@ setResizable(false);
             }
         });
 
-        password_lbl.setFont(new java.awt.Font("Dialog", 1, 14)); // NOI18N
-        password_lbl.setText("Password");
+        password_lbl.setFont(new java.awt.Font("Dialog", 1, 24)); // NOI18N
+        password_lbl.setText("Password:");
 
         javax.swing.GroupLayout main_pnlLayout = new javax.swing.GroupLayout(main_pnl);
         main_pnl.setLayout(main_pnlLayout);
@@ -101,71 +104,70 @@ setResizable(false);
                 .addGroup(main_pnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(main_pnlLayout.createSequentialGroup()
                         .addGap(63, 63, 63)
-                        .addComponent(login_lbl))
-                    .addGroup(main_pnlLayout.createSequentialGroup()
-                        .addGap(57, 57, 57)
-                        .addComponent(Forgot_Button))
-                    .addGroup(main_pnlLayout.createSequentialGroup()
-                        .addGap(27, 27, 27)
                         .addGroup(main_pnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(login_lbl, javax.swing.GroupLayout.PREFERRED_SIZE, 281, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(main_pnlLayout.createSequentialGroup()
-                                .addGroup(main_pnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(main_pnlLayout.createSequentialGroup()
-                                        .addGap(12, 12, 12)
-                                        .addComponent(Emil_lbl))
-                                    .addComponent(password_lbl, javax.swing.GroupLayout.PREFERRED_SIZE, 78, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGroup(main_pnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                    .addComponent(password_lbl, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 163, Short.MAX_VALUE)
+                                    .addComponent(Emil_lbl, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addGroup(main_pnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                    .addComponent(Email_text)
-                                    .addComponent(password_text, javax.swing.GroupLayout.DEFAULT_SIZE, 328, Short.MAX_VALUE)))
-                            .addComponent(Showpass_check)
-                            .addGroup(main_pnlLayout.createSequentialGroup()
-                                .addComponent(login_button, javax.swing.GroupLayout.PREFERRED_SIZE, 82, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(41, 41, 41)
-                                .addComponent(Back_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)))))
-                .addContainerGap(211, Short.MAX_VALUE))
+                                    .addComponent(Email_text, javax.swing.GroupLayout.DEFAULT_SIZE, 344, Short.MAX_VALUE)
+                                    .addComponent(password_text)))
+                            .addComponent(Showpass_check, javax.swing.GroupLayout.PREFERRED_SIZE, 186, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(Forgot_Button)))
+                    .addGroup(main_pnlLayout.createSequentialGroup()
+                        .addGap(73, 73, 73)
+                        .addComponent(login_button, javax.swing.GroupLayout.PREFERRED_SIZE, 96, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(56, 56, 56)
+                        .addComponent(Back_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(468, Short.MAX_VALUE))
         );
         main_pnlLayout.setVerticalGroup(
             main_pnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(main_pnlLayout.createSequentialGroup()
                 .addGap(39, 39, 39)
-                .addComponent(login_lbl)
-                .addGap(22, 22, 22)
+                .addComponent(login_lbl, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(29, 29, 29)
                 .addGroup(main_pnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(Emil_lbl)
-                    .addComponent(Email_text, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                    .addComponent(Emil_lbl, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(Email_text, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(34, 34, 34)
                 .addGroup(main_pnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(password_text, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(password_lbl))
-                .addGap(18, 18, 18)
-                .addComponent(Showpass_check)
-                .addGap(18, 18, 18)
-                .addGroup(main_pnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(login_button)
-                    .addComponent(Back_Button))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                    .addComponent(password_lbl)
+                    .addComponent(password_text, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(56, 56, 56)
+                .addComponent(Showpass_check, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(Forgot_Button)
-                .addContainerGap(60, Short.MAX_VALUE))
+                .addGap(50, 50, 50)
+                .addGroup(main_pnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(login_button, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(Back_Button, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(222, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(main_pnl, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(main_pnl, javax.swing.GroupLayout.DEFAULT_SIZE, 1044, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(main_pnl, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(main_pnl, javax.swing.GroupLayout.DEFAULT_SIZE, 694, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void Forgot_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Forgot_ButtonActionPerformed
-       new ForgotPassword_screen().setVisible(true);
-dispose();
+   Main.forgotPasswordPage.setVisible(true);
+   this.setVisible(false);
     }//GEN-LAST:event_Forgot_ButtonActionPerformed
 
     private void Showpass_checkActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Showpass_checkActionPerformed
@@ -177,14 +179,32 @@ dispose();
     }//GEN-LAST:event_Showpass_checkActionPerformed
 
     private void login_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_login_buttonActionPerformed
-        String email = Email_text.getText();
-String password = new String(password_text.getPassword());
+ String email = Email_text.getText().trim();
+        String password = new String(password_text.getPassword());
 
-if (email.equals("demo@juice.com") && password.equals("demo1234")) {
-    JOptionPane.showMessageDialog(this, "Welcome!");
-} else {
-    JOptionPane.showMessageDialog(this, "Wrong email or password");
-}
+        Main.Admin();
+
+        int idx = -1;
+        for (int i = 0; i < Main.userEmails.size(); i++) {
+            if (Main.userEmails.get(i).equalsIgnoreCase(email)) {
+                idx = i;
+                         }
+        }
+
+        if (idx == -1 || !Main.userPasswords.get(idx).equals(password)) {
+            JOptionPane.showMessageDialog(this, "Wrong email or password");
+            return;
+        }
+
+  Main.currentUserEmail = Main.userEmails.get(idx);
+  Main.currentUserpass = Main.userPasswords.get(idx);
+        Main.isAdmin = Main.userEmails.get(idx).equals("admin@juice.com");
+              if (Main.isAdmin) {
+            Main.addEditJuice.setVisible(true);
+        } else {
+            Main.homePage.setVisible(true);
+        }
+        this.setVisible(false);
     }//GEN-LAST:event_login_buttonActionPerformed
 
     private void Back_ButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Back_ButtonActionPerformed

@@ -17,9 +17,7 @@ public final class settings_screen extends javax.swing.JFrame {
      */
     public settings_screen() {
         initComponents();
-        setSize(450, 500);
-setLocationRelativeTo(null);
-setResizable(false);
+      setLocationRelativeTo(null);
     }
 
     /**
@@ -217,9 +215,9 @@ String newPass = new String(new_pass_text.getPassword());
 
 if (current.equals("") || newPass.equals("")) {
     JOptionPane.showMessageDialog(this, "Please fill both fields");
-} else if (!current.equals("demo1234")) {
+} else if (!Main.currentUserpass.contains(current)) {
     JOptionPane.showMessageDialog(this, "Current password is wrong");
-} else {
+} else {Main.userPasswords.set(Main.userPasswords.indexOf(current), newPass);
     JOptionPane.showMessageDialog(this, "Password changed");
 }
     }//GEN-LAST:event_change_pass_buttonActionPerformed

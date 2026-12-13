@@ -17,9 +17,9 @@ public class ForgotPassword_screen extends javax.swing.JFrame {
      */
     public ForgotPassword_screen() {
         initComponents();
-        setSize(450, 500);
+        
 setLocationRelativeTo(null);
-setResizable(false);
+
         
     }
 
@@ -146,8 +146,8 @@ if (email.equals("")) {
     JOptionPane.showMessageDialog(this, "Please enter a valid email");
 } else {
     JOptionPane.showMessageDialog(this, "Reset link sent to " + email);
-    new Login_screen().setVisible(true);
-    dispose();
+    Main.loginPage.setVisible(true);
+this.setVisible(false);
 }
     }//GEN-LAST:event_SendReset_buttonActionPerformed
 

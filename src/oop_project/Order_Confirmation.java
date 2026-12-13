@@ -158,23 +158,17 @@ public class Order_Confirmation extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here:
-        javax.swing.JOptionPane.showMessageDialog(
-            this,
-            "Tracking order " + currentOrderId + " (will connect to tracking screen later).",
-            "Track Order",
-            javax.swing.JOptionPane.INFORMATION_MESSAGE
-        );
+     if (Main.ordertrackingpage==null){
+         Main.ordertrackingpage = new OrderTracking();
+     }
+        Main.ordertrackingpage.setVisible(true);
+        setVisible(false);
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        // TODO add your handling code here:
-        javax.swing.JOptionPane.showMessageDialog(
-            this,
-            "Returning to Home Dashboard (will connect to home screen later).",
-            "Back To Home",
-            javax.swing.JOptionPane.INFORMATION_MESSAGE
-        );
+      Main.homePage.setVisible(true);
+      this.setVisible(false);
+        
     }//GEN-LAST:event_jButton2ActionPerformed
 
     /**
@@ -206,10 +200,8 @@ public class Order_Confirmation extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                new Order_Confirmation().setVisible(true);
-            }
+        java.awt.EventQueue.invokeLater(() -> {
+            new Order_Confirmation().setVisible(true);
         });
     }
 

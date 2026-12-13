@@ -5,6 +5,9 @@
  */
 package oop_project;
 
+import javax.swing.JOptionPane;
+
+
 /**
  *
  * @author Lap Plus
@@ -17,19 +20,16 @@ public class Favorites_screen extends javax.swing.JFrame {
     public Favorites_screen() {
         initComponents();
 
-    setSize(450, 500);
     setLocationRelativeTo(null);
-    setResizable(false);
+     }
 
-    javax.swing.DefaultListModel<String> model =
-            new javax.swing.DefaultListModel<>();
-
-    model.addElement("Sugarcane Classic - $3.00");
-    model.addElement("Mango - $4.50");
-
-    favorites_list.setModel(model);
-}  
-        
+ public void refreshFavorites() {
+     javax.swing.DefaultListModel<String> model = new javax.swing.DefaultListModel<>();
+for (int i = 0; i < Main.favJuiceNames.size(); i++) {
+   model.addElement(Main.favJuiceNames.get(i) + " - $" + Main.favJuicePrices.get(i));
+}
+favorites_list.setModel(model);
+          }
     
 
     /**
@@ -56,7 +56,7 @@ public class Favorites_screen extends javax.swing.JFrame {
         main_panel.setBackground(new java.awt.Color(255, 249, 233));
 
         title_lbl.setBackground(new java.awt.Color(255, 249, 255));
-        title_lbl.setFont(new java.awt.Font("Dialog", 1, 24)); // NOI18N
+        title_lbl.setFont(new java.awt.Font("Dialog", 1, 36)); // NOI18N
         title_lbl.setForeground(new java.awt.Color(44, 129, 57));
         title_lbl.setText("Favorites and Quick Reorder");
 
@@ -100,14 +100,8 @@ public class Favorites_screen extends javax.swing.JFrame {
             }
         });
 
-        favorites_list.setBackground(new java.awt.Color(255, 255, 255));
         favorites_list.setFont(new java.awt.Font("Dialog", 1, 18)); // NOI18N
-        favorites_list.setForeground(new java.awt.Color(85, 85, 85));
-        favorites_list.setModel(new javax.swing.AbstractListModel<String>() {
-            String[] strings = { "Item 1", "Item 2", "Item 3", "Item 4", "Item 5" };
-            public int getSize() { return strings.length; }
-            public String getElementAt(int i) { return strings[i]; }
-        });
+        favorites_list.setForeground(new java.awt.Color(255, 255, 255));
         jScrollPane1.setViewportView(favorites_list);
 
         javax.swing.GroupLayout main_panelLayout = new javax.swing.GroupLayout(main_panel);
@@ -119,37 +113,35 @@ public class Favorites_screen extends javax.swing.JFrame {
                     .addGroup(main_panelLayout.createSequentialGroup()
                         .addGap(16, 16, 16)
                         .addGroup(main_panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(title_lbl)
+                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 850, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(title_lbl)))
+                    .addGroup(main_panelLayout.createSequentialGroup()
+                        .addGap(66, 66, 66)
+                        .addGroup(main_panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(home_button, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(main_panelLayout.createSequentialGroup()
-                                .addGap(118, 118, 118)
-                                .addComponent(add_button))
-                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 363, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addGroup(main_panelLayout.createSequentialGroup()
-                        .addGap(116, 116, 116)
-                        .addComponent(remove_button)
-                        .addGap(36, 36, 36)
-                        .addComponent(customize_button))
-                    .addGroup(main_panelLayout.createSequentialGroup()
-                        .addGap(189, 189, 189)
-                        .addComponent(home_button)))
-                .addContainerGap(171, Short.MAX_VALUE))
+                                .addComponent(remove_button, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(120, 120, 120)
+                                .addComponent(customize_button, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(132, 132, 132)
+                        .addComponent(add_button, javax.swing.GroupLayout.PREFERRED_SIZE, 191, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         main_panelLayout.setVerticalGroup(
             main_panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(main_panelLayout.createSequentialGroup()
                 .addGap(15, 15, 15)
                 .addComponent(title_lbl)
-                .addGap(31, 31, 31)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 144, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addComponent(add_button)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGap(26, 26, 26)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 271, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(46, 46, 46)
                 .addGroup(main_panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(remove_button)
-                    .addComponent(customize_button))
-                .addGap(18, 18, 18)
-                .addComponent(home_button)
-                .addContainerGap(70, Short.MAX_VALUE))
+                    .addComponent(remove_button, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(add_button, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(customize_button, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 78, Short.MAX_VALUE)
+                .addComponent(home_button, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(59, 59, 59))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -167,67 +159,40 @@ public class Favorites_screen extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void add_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_add_buttonActionPerformed
-        String item = favorites_list.getSelectedValue();
-
-if (item != null) {
-    javax.swing.JOptionPane.showMessageDialog(
-        this,
-        item + " Added to Cart (Medium)"
-    );
-} else {
-    javax.swing.JOptionPane.showMessageDialog(
-        this,
-        "Please select an item"
-    );
-}
+int index = favorites_list.getSelectedIndex();
+        if (index == -1) {
+            JOptionPane.showMessageDialog(this, "Select an item first");
+            return;
+        }
+Main.addOrder(Main.favJuiceNames.get(index), 1, Main.favJuiceDescriptions.get(index), Main.favJuicePrices.get(index));
+    JOptionPane.showMessageDialog(this,Main.favJuiceNames.get(index) + " added to cart");
+    
     }//GEN-LAST:event_add_buttonActionPerformed
 
     private void customize_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_customize_buttonActionPerformed
-       String item = favorites_list.getSelectedValue();
-
-if (item != null) {
-    String size = javax.swing.JOptionPane.showInputDialog(
-        this,
-        "Enter Size (Small / Medium / Large)"
-    );
-
-    if (size != null && !size.isEmpty()) {
-        javax.swing.JOptionPane.showMessageDialog(
-            this,
-            item + " - " + size
-        );
+       int index = favorites_list.getSelectedIndex();
+    if (index == -1) {
+        JOptionPane.showMessageDialog(this, "Select an item first");
+        return;
     }
-} else {
-    javax.swing.JOptionPane.showMessageDialog(
-        this,
-        "Please select an item"
-    );
-}
+ new customize( Main.favJuiceNames.get(index)).setVisible(true);    
     }//GEN-LAST:event_customize_buttonActionPerformed
 
     private void remove_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_remove_buttonActionPerformed
-      String item = favorites_list.getSelectedValue();
-
-if (item != null) {
-    int choice = javax.swing.JOptionPane.showConfirmDialog(
-        this,
-        "Remove " + item + "?"
-    );
-
-    if (choice == 0) {
-        ((javax.swing.DefaultListModel<String>)
-            favorites_list.getModel()).removeElement(item);
+int index = favorites_list.getSelectedIndex();
+    if (index == -1) {
+        JOptionPane.showMessageDialog(this, "Select an item first");
+        return;
     }
-} else {
-    javax.swing.JOptionPane.showMessageDialog(
-        this,
-        "Please select an item"
-    );
-}
+    Main.favJuiceNames.remove(index);
+     Main.favJuiceCategories.remove(index);
+      Main.favJuiceDescriptions.remove(index);
+       Main.favJuicePrices.remove(index);
+       refreshFavorites();
     }//GEN-LAST:event_remove_buttonActionPerformed
 
     private void home_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_home_buttonActionPerformed
-      new Welcome().setVisible(true);
+     Main.homePage.setVisible(true);
 this.dispose();
     }//GEN-LAST:event_home_buttonActionPerformed
 
@@ -259,10 +224,8 @@ this.dispose();
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                new Favorites_screen().setVisible(true);
-            }
+        java.awt.EventQueue.invokeLater(() -> {
+            new Favorites_screen().setVisible(true);
         });
     }
 

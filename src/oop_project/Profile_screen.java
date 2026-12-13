@@ -17,9 +17,23 @@ public class Profile_screen extends javax.swing.JFrame {
      */
     public Profile_screen() {
         initComponents();
-        setSize(450, 500);
+        
+      
 setLocationRelativeTo(null);
-setResizable(false);
+
+    }
+    public void loadProfileData() {
+        String email = Main.currentUserEmail;
+  
+           email_value_lbl.setText(email);
+
+        for (int i = 0; i < Main.userEmails.size(); i++) {
+            if (Main.userEmails.get(i).equalsIgnoreCase(email)) {
+                full_name_text.setText(Main.userNames.get(i));
+                phone_text.setText(Main.userPhones.get(i));
+                break;
+            }
+        }
     }
 
     /**
@@ -191,22 +205,34 @@ setResizable(false);
     }// </editor-fold>//GEN-END:initComponents
 
     private void save_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_save_buttonActionPerformed
-String name = full_name_text.getText();
-String phone = phone_text.getText();
+String name = full_name_text.getText().trim();
+        String phone = phone_text.getText().trim();
 
-if (name.equals("") || phone.equals("")) {
-    JOptionPane.showMessageDialog(this, "Name and phone cannot be empty");
-} else {
-    JOptionPane.showMessageDialog(this, "Changes saved");
+        if (name.equals("") || phone.equals("")) {
+            JOptionPane.showMessageDialog(this, "Name and phone cannot be empty");
+            return;
+        }
+
+        Main.deliveryPhone = phone;
+
+        for (int i = 0; i < Main.userEmails.size(); i++) {
+            if (Main.userEmails.get(i).equalsIgnoreCase(Main.currentUserEmail)) {
+                Main.userNames.set(i, name);
+                Main.userPhones.set(i, phone);
+                break;
+            }
+           JOptionPane.showMessageDialog(this, "Changes saved");
 }
     }//GEN-LAST:event_save_buttonActionPerformed
 
     private void Addresses_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Addresses_buttonActionPerformed
-        JOptionPane.showMessageDialog(this, "Addresses screen coming soon");
+     Main.savedAddressPage.setVisible(true);
+        this.setVisible(false);
     }//GEN-LAST:event_Addresses_buttonActionPerformed
 
     private void home_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_home_buttonActionPerformed
-       JOptionPane.showMessageDialog(this, "Home screen coming soon");
+      Main.homePage.setVisible(true);
+        this.setVisible(false);
     }//GEN-LAST:event_home_buttonActionPerformed
 
     /**

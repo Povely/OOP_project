@@ -122,15 +122,16 @@ if (icon3 != null) {
         );
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setResizable(false);
 
         jPanel1_service.setBackground(new java.awt.Color(252, 252, 237));
 
-        jLabel1_home.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+        jLabel1_home.setFont(new java.awt.Font("Tahoma", 1, 36)); // NOI18N
         jLabel1_home.setText("Menu");
         jLabel1_home.setToolTipText("");
 
-        jLabel1_Hello.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
-        jLabel1_Hello.setText("Serch:");
+        jLabel1_Hello.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        jLabel1_Hello.setText("Search:");
 
         jTextField1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -144,6 +145,7 @@ if (icon3 != null) {
         });
 
         jButton1_serch.setBackground(new java.awt.Color(0, 153, 153));
+        jButton1_serch.setFont(new java.awt.Font("sansserif", 1, 18)); // NOI18N
         jButton1_serch.setText("Search");
         jButton1_serch.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -157,7 +159,7 @@ if (icon3 != null) {
 
         jLabel5.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
 
-        JButton1_sugarcanjuice.setFont(new java.awt.Font("Tahoma", 1, 11)); // NOI18N
+        JButton1_sugarcanjuice.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
         JButton1_sugarcanjuice.setForeground(new java.awt.Color(0, 153, 0));
         JButton1_sugarcanjuice.setText("30$");
 
@@ -173,7 +175,7 @@ if (icon3 != null) {
             }
         });
 
-        jLabel1_sobia.setFont(new java.awt.Font("Tahoma", 1, 11)); // NOI18N
+        jLabel1_sobia.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
         jLabel1_sobia.setText("Sobia drink");
 
         javax.swing.GroupLayout jPanel1_sobiaLayout = new javax.swing.GroupLayout(jPanel1_sobia);
@@ -181,39 +183,33 @@ if (icon3 != null) {
         jPanel1_sobiaLayout.setHorizontalGroup(
             jPanel1_sobiaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1_sobiaLayout.createSequentialGroup()
-                .addGroup(jPanel1_sobiaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1_sobiaLayout.createSequentialGroup()
-                        .addGroup(jPanel1_sobiaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1_sobiaLayout.createSequentialGroup()
-                                .addContainerGap()
-                                .addComponent(jButton2_sobiadetails)
-                                .addGap(606, 606, 606))
-                            .addGroup(jPanel1_sobiaLayout.createSequentialGroup()
-                                .addGap(36, 36, 36)
-                                .addGroup(jPanel1_sobiaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabel1_sobia)
-                                    .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGap(611, 611, 611)))
-                        .addComponent(jLabel7_sugarcan))
-                    .addGroup(jPanel1_sobiaLayout.createSequentialGroup()
-                        .addGap(57, 57, 57)
-                        .addComponent(JButton1_sugarcanjuice)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(36, 36, 36)
+                .addComponent(jLabel1_sobia)
+                .addGap(43, 43, 43)
+                .addComponent(JButton1_sugarcanjuice, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(528, 528, 528)
+                .addComponent(jLabel7_sugarcan))
+            .addGroup(jPanel1_sobiaLayout.createSequentialGroup()
+                .addGap(76, 76, 76)
+                .addComponent(jButton2_sobiadetails, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addGroup(jPanel1_sobiaLayout.createSequentialGroup()
+                .addGap(87, 87, 87)
+                .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
         jPanel1_sobiaLayout.setVerticalGroup(
             jPanel1_sobiaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1_sobiaLayout.createSequentialGroup()
-                .addContainerGap(10, Short.MAX_VALUE)
+                .addGap(24, 24, 24)
                 .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 68, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel1_sobiaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(jPanel1_sobiaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel7_sugarcan)
-                    .addComponent(jLabel1_sobia))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(JButton1_sugarcanjuice)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jButton2_sobiadetails)
-                .addContainerGap())
+                    .addGroup(jPanel1_sobiaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(jLabel1_sobia)
+                        .addComponent(JButton1_sugarcanjuice, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jButton2_sobiadetails, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(14, 14, 14))
         );
 
         jPanel1_mango.setBackground(new java.awt.Color(255, 255, 255));
@@ -222,7 +218,7 @@ if (icon3 != null) {
 
         jLabel6.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
 
-        JButton1_sugarcanjuice1.setFont(new java.awt.Font("Tahoma", 1, 11)); // NOI18N
+        JButton1_sugarcanjuice1.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
         JButton1_sugarcanjuice1.setForeground(new java.awt.Color(0, 153, 0));
         JButton1_sugarcanjuice1.setText("60$");
 
@@ -238,7 +234,7 @@ if (icon3 != null) {
             }
         });
 
-        jLabel1_mango.setFont(new java.awt.Font("Tahoma", 1, 11)); // NOI18N
+        jLabel1_mango.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
         jLabel1_mango.setText("Mango juice");
 
         javax.swing.GroupLayout jPanel1_mangoLayout = new javax.swing.GroupLayout(jPanel1_mango);
@@ -246,36 +242,31 @@ if (icon3 != null) {
         jPanel1_mangoLayout.setHorizontalGroup(
             jPanel1_mangoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1_mangoLayout.createSequentialGroup()
-                .addGroup(jPanel1_mangoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1_mangoLayout.createSequentialGroup()
-                        .addGap(36, 36, 36)
-                        .addGroup(jPanel1_mangoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel1_mangoLayout.createSequentialGroup()
-                                .addGroup(jPanel1_mangoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabel1_mango)
-                                    .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGap(611, 611, 611)
-                                .addComponent(jLabel7_sugarcan1))
-                            .addComponent(jButton2_mangodetails)))
-                    .addGroup(jPanel1_mangoLayout.createSequentialGroup()
-                        .addGap(57, 57, 57)
-                        .addComponent(JButton1_sugarcanjuice1)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(60, 60, 60)
+                .addComponent(jButton2_mangodetails, javax.swing.GroupLayout.PREFERRED_SIZE, 131, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addGroup(jPanel1_mangoLayout.createSequentialGroup()
+                .addGap(36, 36, 36)
+                .addGroup(jPanel1_mangoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel1_mango))
+                .addGap(35, 35, 35)
+                .addComponent(JButton1_sugarcanjuice1)
+                .addGap(581, 581, 581)
+                .addComponent(jLabel7_sugarcan1))
         );
         jPanel1_mangoLayout.setVerticalGroup(
             jPanel1_mangoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1_mangoLayout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap()
                 .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 68, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 24, Short.MAX_VALUE)
                 .addGroup(jPanel1_mangoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel7_sugarcan1)
-                    .addComponent(jLabel1_mango, javax.swing.GroupLayout.PREFERRED_SIZE, 14, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(JButton1_sugarcanjuice1)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jButton2_mangodetails)
-                .addContainerGap())
+                    .addComponent(jLabel1_mango)
+                    .addComponent(JButton1_sugarcanjuice1))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jButton2_mangodetails, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(12, 12, 12))
         );
 
         jPanel1_sugarcane.setBackground(new java.awt.Color(255, 255, 255));
@@ -284,7 +275,7 @@ if (icon3 != null) {
 
         jLabel7.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
 
-        JButton1_sugarcanjuice2.setFont(new java.awt.Font("Tahoma", 1, 11)); // NOI18N
+        JButton1_sugarcanjuice2.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
         JButton1_sugarcanjuice2.setForeground(new java.awt.Color(0, 153, 0));
         JButton1_sugarcanjuice2.setText("20$");
 
@@ -300,7 +291,7 @@ if (icon3 != null) {
             }
         });
 
-        jLabel1_sugarcanjuice.setFont(new java.awt.Font("Tahoma", 1, 11)); // NOI18N
+        jLabel1_sugarcanjuice.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
         jLabel1_sugarcanjuice.setText("Sugarcane juice");
 
         javax.swing.GroupLayout jPanel1_sugarcaneLayout = new javax.swing.GroupLayout(jPanel1_sugarcane);
@@ -317,30 +308,29 @@ if (icon3 != null) {
                                 .addGap(611, 611, 611))
                             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1_sugarcaneLayout.createSequentialGroup()
                                 .addContainerGap()
-                                .addGroup(jPanel1_sugarcaneLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addComponent(jLabel1_sugarcanjuice)
-                                    .addComponent(jButton2_sugarcanedetails))
-                                .addGap(606, 606, 606)))
+                                .addComponent(jLabel1_sugarcanjuice)
+                                .addGap(41, 41, 41)
+                                .addComponent(JButton1_sugarcanjuice2)
+                                .addGap(544, 544, 544)))
                         .addComponent(jLabel7_sugarcan2))
                     .addGroup(jPanel1_sugarcaneLayout.createSequentialGroup()
-                        .addGap(57, 57, 57)
-                        .addComponent(JButton1_sugarcanjuice2)))
+                        .addGap(63, 63, 63)
+                        .addComponent(jButton2_sugarcanedetails, javax.swing.GroupLayout.PREFERRED_SIZE, 112, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel1_sugarcaneLayout.setVerticalGroup(
             jPanel1_sugarcaneLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1_sugarcaneLayout.createSequentialGroup()
-                .addContainerGap(10, Short.MAX_VALUE)
+                .addContainerGap(24, Short.MAX_VALUE)
                 .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 68, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1_sugarcaneLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel7_sugarcan2)
-                    .addComponent(jLabel1_sugarcanjuice))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(JButton1_sugarcanjuice2)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jButton2_sugarcanedetails)
-                .addContainerGap())
+                    .addComponent(jLabel1_sugarcanjuice)
+                    .addComponent(JButton1_sugarcanjuice2))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jButton2_sugarcanedetails, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(12, 12, 12))
         );
 
         jButton2.setBackground(new java.awt.Color(0, 153, 153));
@@ -355,52 +345,54 @@ if (icon3 != null) {
         jPanel1_service.setLayout(jPanel1_serviceLayout);
         jPanel1_serviceLayout.setHorizontalGroup(
             jPanel1_serviceLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1_serviceLayout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel1_serviceLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel1_home, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(jPanel1_serviceLayout.createSequentialGroup()
-                        .addGroup(jPanel1_serviceLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addGroup(jPanel1_serviceLayout.createSequentialGroup()
-                                .addComponent(jLabel1_Hello)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(jButton1_serch)
-                                .addGap(84, 84, 84))
-                            .addGroup(jPanel1_serviceLayout.createSequentialGroup()
-                                .addGap(12, 12, 12)
-                                .addComponent(jPanel1_sugarcane, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(jPanel1_mango, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addGap(18, 18, 18)
-                        .addComponent(jPanel1_sobia, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(15, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1_serviceLayout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jButton2)
-                .addGap(32, 32, 32))
+                .addGroup(jPanel1_serviceLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(jPanel1_serviceLayout.createSequentialGroup()
+                        .addGap(33, 33, 33)
+                        .addGroup(jPanel1_serviceLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel1_serviceLayout.createSequentialGroup()
+                                .addComponent(jPanel1_sugarcane, javax.swing.GroupLayout.PREFERRED_SIZE, 261, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(109, 109, 109)
+                                .addComponent(jPanel1_mango, javax.swing.GroupLayout.PREFERRED_SIZE, 248, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 109, Short.MAX_VALUE)
+                                .addComponent(jPanel1_sobia, javax.swing.GroupLayout.PREFERRED_SIZE, 249, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel1_serviceLayout.createSequentialGroup()
+                                .addGroup(jPanel1_serviceLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(jPanel1_serviceLayout.createSequentialGroup()
+                                        .addComponent(jLabel1_Hello)
+                                        .addGap(48, 48, 48)
+                                        .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 223, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(107, 107, 107)
+                                        .addComponent(jButton1_serch))
+                                    .addComponent(jLabel1_home, javax.swing.GroupLayout.PREFERRED_SIZE, 188, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                    .addGroup(jPanel1_serviceLayout.createSequentialGroup()
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(41, 41, 41))
         );
         jPanel1_serviceLayout.setVerticalGroup(
             jPanel1_serviceLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1_serviceLayout.createSequentialGroup()
-                .addGap(18, 18, 18)
-                .addGroup(jPanel1_serviceLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jPanel1_sugarcane, javax.swing.GroupLayout.PREFERRED_SIZE, 168, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(40, 40, 40)
+                .addComponent(jLabel1_home, javax.swing.GroupLayout.PREFERRED_SIZE, 61, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(58, 58, 58)
+                .addGroup(jPanel1_serviceLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel1_Hello, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jButton1_serch))
+                .addGap(54, 54, 54)
+                .addGroup(jPanel1_serviceLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1_serviceLayout.createSequentialGroup()
-                        .addComponent(jLabel1_home)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(jPanel1_serviceLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel1_Hello, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jButton1_serch))
-                        .addGap(29, 29, 29)
                         .addGroup(jPanel1_serviceLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jPanel1_mango, javax.swing.GroupLayout.PREFERRED_SIZE, 168, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jPanel1_sobia, javax.swing.GroupLayout.PREFERRED_SIZE, 168, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 23, Short.MAX_VALUE)
-                .addComponent(jButton2)
-                .addContainerGap())
+                            .addComponent(jPanel1_sobia, javax.swing.GroupLayout.PREFERRED_SIZE, 182, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jPanel1_mango, javax.swing.GroupLayout.PREFERRED_SIZE, 182, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 95, Short.MAX_VALUE)
+                        .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 63, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(53, 53, 53))
+                    .addGroup(jPanel1_serviceLayout.createSequentialGroup()
+                        .addComponent(jPanel1_sugarcane, javax.swing.GroupLayout.PREFERRED_SIZE, 182, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -469,9 +461,9 @@ this.dispose();
 
     private void jButton2_sobiadetailsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2_sobiadetailsActionPerformed
         // TODO add your handling code here:
-        sobia s = new sobia();
-s.setVisible(true);
-this.dispose();
+       Main.sobiaPage.setVisible(true);
+               
+this.setVisible(false);
     }//GEN-LAST:event_jButton2_sobiadetailsActionPerformed
 
     /**

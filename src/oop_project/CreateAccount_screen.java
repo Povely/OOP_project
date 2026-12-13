@@ -12,14 +12,14 @@ import javax.swing.JOptionPane;
  */
 public class CreateAccount_screen extends javax.swing.JFrame {
 
-    /**
+    /**a
      * Creates new form CreateAccount_screen
      */
     public CreateAccount_screen() {
         initComponents();
-        setSize(450, 500);
+     
 setLocationRelativeTo(null);
-setResizable(false);
+
         
     }
 
@@ -85,6 +85,11 @@ setResizable(false);
 
         pass_text.setBackground(new java.awt.Color(255, 255, 255));
         pass_text.setFont(new java.awt.Font("Dialog", 1, 12)); // NOI18N
+        pass_text.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                pass_textActionPerformed(evt);
+            }
+        });
 
         Confirm_lbl.setFont(new java.awt.Font("Dialog", 1, 14)); // NOI18N
         Confirm_lbl.setForeground(new java.awt.Color(51, 51, 51));
@@ -207,15 +212,16 @@ setResizable(false);
     }// </editor-fold>//GEN-END:initComponents
 
     private void CreateAccount_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CreateAccount_buttonActionPerformed
-       String name = FullName_text.getText();
-String email = Email_text.getText();
-String phone = phone_text.getText();
-String pass = new String(pass_text.getPassword());
-String confirm = new String(confirm_text.getPassword());
+     Main.userNames.add(FullName_text.getText());
+ Main.userEmails.add( Email_text.getText ());
+        String password = pass_text.getText();
+ Main.userPasswords.add(password);
+Main.userPhones.add(phone_text.getText());
+String confirm = (confirm_text.getText());
 
-if (name.equals("") || email.equals("") || phone.equals("") || pass.equals("")) {
+if ( FullName_text == null || Email_text==null || phone_text==null || pass_text==null) {
     JOptionPane.showMessageDialog(this, "Please fill all fields");
-} else if (!pass.equals(confirm)) {
+} else if (!confirm.equals(password)) {
     JOptionPane.showMessageDialog(this, "Passwords do not match");
 } else if (!term_check.isSelected()) {
     JOptionPane.showMessageDialog(this, "You must agree to the terms");
@@ -227,9 +233,13 @@ if (name.equals("") || email.equals("") || phone.equals("") || pass.equals("")) 
     }//GEN-LAST:event_CreateAccount_buttonActionPerformed
 
     private void Back_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Back_buttonActionPerformed
-        new Welcome().setVisible(true);
+         Main.welcome.setVisible(true);
 dispose();
     }//GEN-LAST:event_Back_buttonActionPerformed
+
+    private void pass_textActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_pass_textActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_pass_textActionPerformed
 
     /**
      * @param args the command line arguments
@@ -259,10 +269,8 @@ dispose();
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                new CreateAccount_screen().setVisible(true);
-            }
+        java.awt.EventQueue.invokeLater(() -> {
+            new CreateAccount_screen().setVisible(true);
         });
     }
 
