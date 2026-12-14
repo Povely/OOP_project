@@ -229,13 +229,13 @@ this.dispose();
      
     }//GEN-LAST:event_jButton1_customizeActionPerformed
 
-    private void jButton2_addtofavoritsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2_addtofavoritsActionPerformed
-Main.favJuiceNames.add("sobia");
-Main.favJuiceDescriptions.add("sobia");
-
-
-
-// TODO add your handling code here:
+    private void jButton2_addtofavoritsActionPerformed(java.awt.event.ActionEvent evt) {
+        // ===== كودك القديم =====
+        // Main.favJuiceNames.add("sobia");
+        // Main.favJuiceDescriptions.add("sobia");
+        // // TODO add your handling code here:
+        // ===== الكود الجديد =====
+        Main.addToFavorites(this, "sobia");
     }//GEN-LAST:event_jButton2_addtofavoritsActionPerformed
 
     /**
@@ -265,6 +265,20 @@ Main.favJuiceDescriptions.add("sobia");
         java.awt.EventQueue.invokeLater(() -> {
             new sobia().setVisible(true);
         });
+    }
+
+    @Override
+    public void setVisible(boolean visible) {
+        int i = Main.menuJuiceKeys.indexOf("sobia");
+        if (visible && i != -1) {
+            jLabel1.setText(Main.menuJuiceNames.get(i));
+            jTextArea1.setText(Main.menuJuiceDescriptions.get(i));
+            jTextArea1.setLineWrap(true);
+            jTextArea1.setWrapStyleWord(true);
+            jTextArea1.setEditable(false);
+            jTextArea1.setCaretPosition(0);
+        }
+        super.setVisible(visible);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

@@ -40,6 +40,10 @@ public class Receipt extends javax.swing.JFrame {
       jTextArea1.setText(buildReceiptText());
     }
 public static String buildReceiptText() {
+        return buildReceiptText(Main.lastOrderId + 1);
+    }
+
+    static String buildReceiptText(int orderId) {
         calculateTotals();
         String text = "=== JUICE SHOP RECEIPT ===\n";
         text += "Order ID: " + lastOrderId + "\n";
@@ -165,16 +169,22 @@ public static String buildReceiptText() {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void rateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rateActionPerformed
-      String rating = JOptionPane.showInputDialog(this, "Rate order " + Main.lastOrderId + " from 1 to 5:");
-        if (rating != null && !rating.trim().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Thanks for rating (" + rating.trim() + "/5)!");
-        }
+    private void rateActionPerformed(java.awt.event.ActionEvent evt) {
+        // ===== كودك القديم =====
+        // String rating = JOptionPane.showInputDialog(this, "Rate order " + Main.lastOrderId + " from 1 to 5:");
+        // if (rating != null && !rating.trim().isEmpty()) {
+        // JOptionPane.showMessageDialog(this, "Thanks for rating (" + rating.trim() + "/5)!");
+        // }
+        // ===== الكود الجديد =====
+        Main.trackedOrderId = shownOrder;
+        Main.go(this, Main.RatingFeedback);
     }//GEN-LAST:event_rateActionPerformed
 
-    private void backtohistoryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backtohistoryActionPerformed
-       this.setVisible(false);
-               
+    private void backtohistoryActionPerformed(java.awt.event.ActionEvent evt) {
+        // ===== كودك القديم =====
+        // this.setVisible(false);
+        // ===== الكود الجديد =====
+        Main.go(this, Main.history);
     }//GEN-LAST:event_backtohistoryActionPerformed
 
     /**
@@ -209,6 +219,13 @@ public static String buildReceiptText() {
         java.awt.EventQueue.invokeLater(() -> {
             new Receipt().setVisible(true);
         });
+    }
+
+    private int shownOrder = -1;
+
+    void showOrder(int idx) {
+        shownOrder = Main.orderIds.get(idx);
+        jTextArea1.setText(Main.orderReceipts.get(idx));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

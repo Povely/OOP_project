@@ -19,6 +19,8 @@ public class RatingFeedback extends javax.swing.JFrame {
      */
     public RatingFeedback() {
         initComponents();
+        jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[]{"Taste", "Delivery", "Service", "Price"}));
+
         setLocationRelativeTo(null);
     }
 
@@ -208,6 +210,7 @@ public class RatingFeedback extends javax.swing.JFrame {
             Main.homePage.setVisible(true);
         }
         setVisible(false);
+        DataStore.save();   // إضافة: حفظ
     }                                        
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {                                         

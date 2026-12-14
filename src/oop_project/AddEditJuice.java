@@ -12,6 +12,12 @@ public final class AddEditJuice extends javax.swing.JFrame {
 
     public AddEditJuice() {
         initComponents();
+        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[]{"Sugarcane", "Mango", "Sobia", "Other"}));
+        jLabel5.setText("Base Price (EGP)");
+        setDefaultCloseOperation(javax.swing.WindowConstants.HIDE_ON_CLOSE);
+        jTextArea1.setLineWrap(true);
+        jTextArea1.setWrapStyleWord(true);
+
     }
 
     @SuppressWarnings("unchecked")
@@ -184,30 +190,85 @@ public final class AddEditJuice extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {
+        // ===== كودك القديم =====
+        // String name = jTextField1.getText().trim();
+        // String category = jComboBox1.getSelectedItem() != null
+        // ? jComboBox1.getSelectedItem().toString()
+        // : "";
+        // double price = Double.parseDouble(jTextField2.getText().trim());
+        // String description = jTextArea1.getText().trim();
+        // boolean available = jCheckBox1.isSelected();
+        // Main.menuJuiceNames.add(name);
+        // Main.menuJuiceCategories.add(category);
+        // Main.menuJuicePrices.add(price);
+        // Main.menuJuiceDescriptions.add(description);
+        // Main.menuJuiceAvailable.add(available);
+        // javax.swing.JOptionPane.showMessageDialog(this, "Saved!");
+        // ===== الكود الجديد =====
         String name = jTextField1.getText().trim();
-        String category = jComboBox1.getSelectedItem() != null
-                ? jComboBox1.getSelectedItem().toString()
-                : "";
-        double price = Double.parseDouble(jTextField2.getText().trim());
+        if (name.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Please enter the juice name");
+            return;
+        }
+        for (int i = 0; i < Main.menuJuiceNames.size(); i++) {
+            if (i != editIndex && Main.menuJuiceNames.get(i).equalsIgnoreCase(name)) {
+                javax.swing.JOptionPane.showMessageDialog(this, "A juice with this name already exists");
+                return;
+            }
+        }
+        double price;
+        try {
+            price = Double.parseDouble(jTextField2.getText().trim());
+        } catch (NumberFormatException e) {
+            price = -1;
+        }
+        if (!(price > 0) || Double.isInfinite(price)) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Please enter a valid price");
+            return;
+        }
+        String category = String.valueOf(jComboBox1.getSelectedItem());
         String description = jTextArea1.getText().trim();
         boolean available = jCheckBox1.isSelected();
-
-        Main.menuJuiceNames.add(name);
-        Main.menuJuiceCategories.add(category);
-        Main.menuJuicePrices.add(price);
-        Main.menuJuiceDescriptions.add(description);
-        Main.menuJuiceAvailable.add(available);
-
+        if (editIndex == -1) {
+            Main.addJuice(null, name, category, price, description, available);
+        } else {
+            int fav = Main.favJuiceNames.indexOf(Main.menuJuiceNames.get(editIndex));
+            if (fav != -1) {
+                Main.favJuiceNames.set(fav, name);
+            }
+            Main.menuJuiceNames.set(editIndex, name);
+            Main.menuJuiceCategories.set(editIndex, category);
+            Main.menuJuicePrices.set(editIndex, price);
+            Main.menuJuiceDescriptions.set(editIndex, description);
+            Main.menuJuiceAvailable.set(editIndex, available);
+        }
+        DataStore.save();
         javax.swing.JOptionPane.showMessageDialog(this, "Saved!");
+        Main.go(this, Main.menuManagementPage);
     }//GEN-LAST:event_jButton2ActionPerformed
 
-    private void cancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cancelActionPerformed
-        this.setVisible(false);
+    private void cancelActionPerformed(java.awt.event.ActionEvent evt) {
+        // ===== كودك القديم =====
+        // this.setVisible(false);
+        // ===== الكود الجديد =====
+        Main.go(this, Main.menuManagementPage);
     }//GEN-LAST:event_cancelActionPerformed
 
     public static void main(String args[]) {
         java.awt.EventQueue.invokeLater(() -> new AddEditJuice().setVisible(true));
+    }
+
+    private int editIndex = -1;   // -1 يعني عصير جديد
+
+    void open(int index) {
+        editIndex = index;
+        boolean isNew = index == -1;
+        jTextField1.setText(isNew ? "" : Main.menuJuiceNames.get(index));
+        jComboBox1.setSelectedItem(isNew ? "Other" : Main.menuJuiceCategories.get(index));
+        jTextField2.setText(isNew ? "" : String.valueOf(Main.menuJuicePrices.get(index)));
+        jTextArea1.setText(isNew ? "" : Main.menuJuiceDescriptions.get(index));
+        jCheckBox1.setSelected(isNew || Main.menuJuiceAvailable.get(index));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

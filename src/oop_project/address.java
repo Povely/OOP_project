@@ -289,7 +289,41 @@ public class address extends javax.swing.JFrame {
     
     }//GEN-LAST:event_savedaddressActionPerformed
 
-    private void continActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_continActionPerformed
+    private void continActionPerformed(java.awt.event.ActionEvent evt) {
+        // ===== كودك القديم =====
+        // String ct = city.getText().trim();
+        // String ar = area.getText().trim();
+        // String st = street.getText().trim();
+        // String bld = building.getText().trim();
+        // String ph = phone.getText().trim();
+        // if (editIndex != -1) {
+        // saved_address.cities.set(editIndex, ct);
+        // saved_address.areas.set(editIndex, ar);
+        // saved_address.streets.set(editIndex, st);
+        // saved_address.buildings.set(editIndex, bld);
+        // saved_address.phones.set(editIndex, ph);
+        // if (saved_address.currentIndex == editIndex) {
+        // Main.deliveryAddress = ct + ", " + ar + ", " + st + ", " + bld;
+        // Main.deliveryPhone = ph;
+        // }
+        // if (saved_address.Saved_address != null) {
+        // saved_address.Saved_address.refreshTable();
+        // }
+        // editIndex = -1;
+        // } else {
+        // Main.deliveryAddress = ct + ", " + ar + ", " + st + ", " + bld;
+        // Main.deliveryPhone = ph;
+        // }
+        // if (Main.deliveryPage == null) {
+        // Main.deliveryPage = new Delivery_Time_and_Notes();
+        // }
+        // Main.deliveryPage.setVisible(true);
+        // this.setVisible(false);
+        // ===== الكود الجديد =====
+        if (city.getText().trim().isEmpty() || street.getText().trim().isEmpty() || phone.getText().trim().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "City, street and phone are required");
+            return;
+        }//GEN-FIRST:event_continActionPerformed
                                        
         String ct = city.getText().trim();
         String ar = area.getText().trim();

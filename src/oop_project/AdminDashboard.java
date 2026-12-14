@@ -15,28 +15,47 @@ public class AdminDashboard extends javax.swing.JFrame {
      */
     public AdminDashboard() {
         initComponents();
+        jTextField1.setEditable(false);
+        jTextField3.setEditable(false);
+        jTextField4.setEditable(false);
+        jTextArea1.setEditable(false);
+
         loadDashboardData();
     }
 
     public void loadDashboardData() {
-        if (Main.feedbackList.isEmpty()) {
-            Main.feedbackList.add("Order #1002 | 4 stars | Delivery | Fast delivery, a bit warm.");
-            Main.feedbackList.add("Order #1001 | 5 stars | Taste | Best sugarcane juice in town!");
+        // ===== كودك القديم =====
+        // if (Main.feedbackList.isEmpty()) {
+        // Main.feedbackList.add("Order #1002 | 4 stars | Delivery | Fast delivery, a bit warm.");
+        // Main.feedbackList.add("Order #1001 | 5 stars | Taste | Best sugarcane juice in town!");
+        // }
+        // int ordersCount = Main.items.size() > 0 ? Main.items.size() : 5;
+        // int pendingCount = ordersCount > 2 ? ordersCount - 2 : 2;
+        // double revenue = Main.grandTotal > 0.0 ? Main.grandTotal : 69.43;
+        // jTextField1.setText("Orders: " + ordersCount);
+        // jTextField4.setText("Revenue: $" + String.format("%.2f", revenue));
+        // jTextField3.setText("Pending: " + pendingCount);
+        // String allFeedback = "";
+        // for (int i = 0; i < Main.feedbackList.size(); i++) {
+        // allFeedback = allFeedback + Main.feedbackList.get(i) + "\n";
+        // }
+        // jTextArea1.setText(allFeedback);
+        // ===== الكود الجديد =====
+        int pending = 0;
+        double revenue = 0;
+        for (int i = 0; i < Main.orderIds.size(); i++) {
+            String status = Main.orderStatuses.get(i);
+            if (!status.equals("Cancelled")) {
+                revenue += Main.orderTotals.get(i);
+                if (!status.equals("Delivered")) {
+                    pending++;
+                }
+            }
         }
-
-        int ordersCount = Main.items.size() > 0 ? Main.items.size() : 5;
-        int pendingCount = ordersCount > 2 ? ordersCount - 2 : 2;
-        double revenue = Main.grandTotal > 0.0 ? Main.grandTotal : 69.43;
-
-        jTextField1.setText("Orders: " + ordersCount);
-        jTextField4.setText("Revenue: $" + String.format("%.2f", revenue));
-        jTextField3.setText("Pending: " + pendingCount);
-
-        String allFeedback = "";
-        for (int i = 0; i < Main.feedbackList.size(); i++) {
-            allFeedback = allFeedback + Main.feedbackList.get(i) + "\n";
-        }
-        jTextArea1.setText(allFeedback);
+        jTextField1.setText("Orders: " + Main.orderIds.size());
+        jTextField4.setText("Revenue: " + String.format("%.2f", revenue) + " EGP");
+        jTextField3.setText("Pending: " + pending);
+        jTextArea1.setText(Main.feedbackList.isEmpty() ? "No feedback yet" : String.join("\n", Main.feedbackList));
     }
 
     /**
@@ -202,25 +221,36 @@ public class AdminDashboard extends javax.swing.JFrame {
         pack();
     }// </editor-fold>                        
 
-    private void ordermangeActionPerformed(java.awt.event.ActionEvent evt) {                                           
-        // TODO add your handling code here:
+    private void ordermangeActionPerformed(java.awt.event.ActionEvent evt) {
+        // إضافة: الدالة كانت فاضية
+        ordermange.setSelected(false);
+        Main.go(this, Main.adminOrdersPage);
     }                                          
 
     private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {                                            
         // TODO add your handling code here:
     }                                           
 
-    private void menumangeActionPerformed(java.awt.event.ActionEvent evt) {                                          
-        // TODO add your handling code here:
+    private void menumangeActionPerformed(java.awt.event.ActionEvent evt) {
+        // إضافة: الدالة كانت فاضية
+        menumange.setSelected(false);
+        Main.go(this, Main.menuManagementPage);
     }                                         
 
-    private void helpActionPerformed(java.awt.event.ActionEvent evt) {                                     
-        // TODO add your handling code here:
+    private void helpActionPerformed(java.awt.event.ActionEvent evt) {
+        // إضافة: الدالة كانت فاضية
+        help.setSelected(false);
+        javax.swing.JOptionPane.showMessageDialog(this,
+                "Menu Management: add, edit and delete juices.\nOrder Management: change the status or cancel orders.");
     }                                    
 
-    private void logoutActionPerformed(java.awt.event.ActionEvent evt) {                                       
-        Main.welcome.setVisible(true);
-        this.dispose();
+    private void logoutActionPerformed(java.awt.event.ActionEvent evt) {
+        // ===== كودك القديم =====
+        // Main.welcome.setVisible(true);
+        // this.dispose();
+        // ===== الكود الجديد =====
+        logout.setSelected(false);
+        Main.logout(this);
     }                                      
 
     /**
@@ -231,6 +261,14 @@ public class AdminDashboard extends javax.swing.JFrame {
 
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new AdminDashboard().setVisible(true));
+    }
+
+    @Override
+    public void setVisible(boolean visible) {
+        if (visible) {
+            loadDashboardData();
+        }
+        super.setVisible(visible);
     }
 
     // Variables declaration - do not modify                     

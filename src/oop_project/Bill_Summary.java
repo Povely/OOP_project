@@ -218,6 +218,14 @@ public final class Bill_Summary extends javax.swing.JFrame {
         });
     }
 
+    @Override
+    public void setVisible(boolean visible) {
+        if (visible) {
+            refreshSummary();
+        }
+        super.setVisible(visible);
+    }
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton cart;
     private javax.swing.JButton jButton1;

@@ -23,6 +23,9 @@ public class OrderHistory extends javax.swing.JFrame {
 
     public OrderHistory() {
         initComponents();
+        jComboBox1.setModel(new DefaultComboBoxModel<>(new String[]{
+            "All", "Received", "Preparing", "Out for Delivery", "Delivered", "Cancelled"}));
+
         this.setLocationRelativeTo(null);
         setupTable();
        
@@ -222,13 +225,29 @@ public class OrderHistory extends javax.swing.JFrame {
     this.dispose();
     }//GEN-LAST:event_home_jButton4ActionPerformed
 private void setupTable() {
+        // ===== كودك القديم =====
+        // model = (DefaultTableModel) jTable1.getModel();
+        // model.addRow(new Object[]{"1001", "2026-12-01", "$12.50", "Delivered"});
+        // model.addRow(new Object[]{"1002", "2026-12-05", "$8.00", "Delivered"});
+        // model.addRow(new Object[]{"1003", "2026-12-11", "$15.75", "Preparing"});
+        // model.addRow(new Object[]{"1004", "2026-12-08", "$6.25", "Cancelled"});
+        // sorter = new TableRowSorter<>(model);
+        // jTable1.setRowSorter(sorter);
+        // jTable1.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        // jTable1.getSelectionModel().addListSelectionListener(e -> {
+        // if (!e.getValueIsAdjusting()) {
+        // int viewRow = jTable1.getSelectedRow();
+        // if (viewRow != -1) {
+        // int modelRow = jTable1.convertRowIndexToModel(viewRow);
+        // orderid_jTextField1.setText(model.getValueAt(modelRow, 0).toString());
+        // }
+        // }
+        // });
+        // ===== الكود الجديد =====
     model = (DefaultTableModel) jTable1.getModel();
 
-    model.addRow(new Object[]{"1001", "2026-12-01", "$12.50", "Delivered"});
-    model.addRow(new Object[]{"1002", "2026-12-05", "$8.00", "Delivered"});
-    model.addRow(new Object[]{"1003", "2026-12-11", "$15.75", "Preparing"});
-    model.addRow(new Object[]{"1004", "2026-12-08", "$6.25", "Cancelled"});
-
+    model.setRowCount(0);
+    jTable1.setDefaultEditor(Object.class, null);
     sorter = new TableRowSorter<>(model);
     jTable1.setRowSorter(sorter);
     jTable1.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
@@ -273,42 +292,59 @@ private int getSelectedModelRow() {
     JOptionPane.showMessageDialog(this, "Please enter an Order ID or select an order from the table.");
     return -1;
 }
-    private void reorder_jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_reorder_jButton3ActionPerformed
-        
-         int row = getSelectedModelRow();
-    if (row == -1) return;
-
-    String id = model.getValueAt(row, 0).toString();
-
-    int choice = JOptionPane.showConfirmDialog(this,
-            "Do you want to order the same items as Order #" + id + " again?",
-            "Reorder",
-            JOptionPane.YES_NO_OPTION);
-
-    if (choice == JOptionPane.YES_OPTION) {
-        JOptionPane.showMessageDialog(this, "The items were added to your cart.");
-                          Main.Cart.setVisible(true);
-         this.dispose();
-    }
+    private void reorder_jButton3ActionPerformed(java.awt.event.ActionEvent evt) {
+        // ===== كودك القديم =====
+        // int row = getSelectedModelRow();
+        // if (row == -1) return;
+        // String id = model.getValueAt(row, 0).toString();
+        // int choice = JOptionPane.showConfirmDialog(this,
+        // "Do you want to order the same items as Order #" + id + " again?",
+        // "Reorder",
+        // JOptionPane.YES_NO_OPTION);
+        // if (choice == JOptionPane.YES_OPTION) {
+        // JOptionPane.showMessageDialog(this, "The items were added to your cart.");
+        // Main.Cart.setVisible(true);
+        // this.dispose();
+        // }
+        // ===== الكود الجديد =====
+        int row = getSelectedModelRow();
+        if (row == -1) return;
+        String id = model.getValueAt(row, 0).toString();
+        int choice = JOptionPane.showConfirmDialog(this,
+                "Do you want to order the same items as Order #" + id + " again?",
+                "Reorder", JOptionPane.YES_NO_OPTION);
+        if (choice == JOptionPane.YES_OPTION) {
+            for (Main.OrderLine l : Main.orderLines.get(Main.orderIds.indexOf(Integer.parseInt(id)))) {
+                Main.addOrder(l.item, l.qty, l.detail, l.price);
+            }
+            JOptionPane.showMessageDialog(this, "The items were added to your cart.");
+            Main.go(this, Main.Cart);
+        }
     }//GEN-LAST:event_reorder_jButton3ActionPerformed
 
-    private void trackorder_jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_trackorder_jButton2ActionPerformed
-       
-     int row = getSelectedModelRow();
-    if (row == -1) return;
-
-    String status = model.getValueAt(row, 3).toString();
-    if (status.equals("Cancelled")) {
-        JOptionPane.showMessageDialog(this, "This order was cancelled, so it cannot be tracked.");
-        return;
-    }
-
-    int orderId = Integer.parseInt(model.getValueAt(row, 0).toString());
-
-    OrderTracking tracking = new OrderTracking();
-    tracking.setLocation(this.getLocation());
-    tracking.setVisible(true);
-    this.dispose();
+    private void trackorder_jButton2ActionPerformed(java.awt.event.ActionEvent evt) {
+        // ===== كودك القديم =====
+        // int row = getSelectedModelRow();
+        // if (row == -1) return;
+        // String status = model.getValueAt(row, 3).toString();
+        // if (status.equals("Cancelled")) {
+        // JOptionPane.showMessageDialog(this, "This order was cancelled, so it cannot be tracked.");
+        // return;
+        // }
+        // int orderId = Integer.parseInt(model.getValueAt(row, 0).toString());
+        // OrderTracking tracking = new OrderTracking();
+        // tracking.setLocation(this.getLocation());
+        // tracking.setVisible(true);
+        // this.dispose();
+        // ===== الكود الجديد =====
+        int row = getSelectedModelRow();
+        if (row == -1) return;
+        if (model.getValueAt(row, 3).toString().equals("Cancelled")) {
+            JOptionPane.showMessageDialog(this, "This order was cancelled, so it cannot be tracked.");
+            return;
+        }
+        Main.trackedOrderId = Integer.parseInt(model.getValueAt(row, 0).toString());
+        Main.go(this, Main.ordertrackingpage);
     }//GEN-LAST:event_trackorder_jButton2ActionPerformed
 
     private void jComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox1ActionPerformed
@@ -323,17 +359,21 @@ private int getSelectedModelRow() {
     }
     }//GEN-LAST:event_jComboBox1ActionPerformed
 
-    private void viewdetails_jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_viewdetails_jButton1ActionPerformed
-         int row = getSelectedModelRow();
-    if (row == -1) return;
-
-    String details = "Order ID: " + model.getValueAt(row, 0)
-            + "\nDate: " + model.getValueAt(row, 1)
-            + "\nTotal: " + model.getValueAt(row, 2)
-            + "\nStatus: " + model.getValueAt(row, 3)
-            + "\n\nItems:\n- (the items will appear here later)";
-
-    JOptionPane.showMessageDialog(this, details, "Order Details", JOptionPane.INFORMATION_MESSAGE);
+    private void viewdetails_jButton1ActionPerformed(java.awt.event.ActionEvent evt) {
+        // ===== كودك القديم =====
+        // int row = getSelectedModelRow();
+        // if (row == -1) return;
+        // String details = "Order ID: " + model.getValueAt(row, 0)
+        // + "\nDate: " + model.getValueAt(row, 1)
+        // + "\nTotal: " + model.getValueAt(row, 2)
+        // + "\nStatus: " + model.getValueAt(row, 3)
+        // + "\n\nItems:\n- (the items will appear here later)";
+        // JOptionPane.showMessageDialog(this, details, "Order Details", JOptionPane.INFORMATION_MESSAGE);
+        // ===== الكود الجديد =====
+        int row = getSelectedModelRow();
+        if (row == -1) return;
+        Main.receiptPage.showOrder(Main.orderIds.indexOf(Integer.parseInt(model.getValueAt(row, 0).toString())));
+        Main.go(this, Main.receiptPage);
     }//GEN-LAST:event_viewdetails_jButton1ActionPerformed
 
     private void orderid_jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_orderid_jTextField1ActionPerformed
@@ -372,6 +412,25 @@ private int getSelectedModelRow() {
         java.awt.EventQueue.invokeLater(() -> {
             new OrderHistory().setVisible(true);
         });
+    }
+
+    private void loadOrders() {
+        orderid_jTextField1.setText("");
+        model.setRowCount(0);
+        for (int i = 0; i < Main.orderIds.size(); i++) {
+            if (Main.orderEmails.get(i).equalsIgnoreCase(Main.currentUserEmail)) {
+                model.addRow(new Object[]{String.valueOf(Main.orderIds.get(i)), Main.orderDates.get(i),
+                    Main.orderTotals.get(i) + " EGP", Main.orderStatuses.get(i)});
+            }
+        }
+    }
+
+    @Override
+    public void setVisible(boolean visible) {
+        if (visible) {
+            loadOrders();
+        }
+        super.setVisible(visible);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

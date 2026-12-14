@@ -182,7 +182,7 @@ public class Login_screen extends javax.swing.JFrame {
  String email = Email_text.getText().trim();
         String password = new String(password_text.getPassword());
 
-        Main.Admin();
+        // القديم: Main.Admin();   (كان بيضيف أدمن جديد مع كل دخول)
 
         int idx = -1;
         for (int i = 0; i < Main.userEmails.size(); i++) {
@@ -198,9 +198,11 @@ public class Login_screen extends javax.swing.JFrame {
 
   Main.currentUserEmail = Main.userEmails.get(idx);
   Main.currentUserpass = Main.userPasswords.get(idx);
-        Main.isAdmin = Main.userEmails.get(idx).equals("admin@juice.com");
+        // القديم: Main.isAdmin = Main.userEmails.get(idx).equals("admin@juice.com");
+        Main.isAdmin = Main.userIsAdmin.get(idx);
               if (Main.isAdmin) {
-            Main.addEditJuice.setVisible(true);
+            // القديم: Main.addEditJuice.setVisible(true);
+            Main.dashboard.setVisible(true);
         } else {
             Main.homePage.setVisible(true);
         }
@@ -246,6 +248,15 @@ dispose();
                 new Login_screen().setVisible(true);
             }
         });
+    }
+
+    @Override
+    public void setVisible(boolean visible) {
+        if (visible) {
+            Email_text.setText("");
+            password_text.setText("");
+        }
+        super.setVisible(visible);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

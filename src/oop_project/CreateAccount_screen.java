@@ -211,25 +211,45 @@ setLocationRelativeTo(null);
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void CreateAccount_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CreateAccount_buttonActionPerformed
-     Main.userNames.add(FullName_text.getText());
- Main.userEmails.add( Email_text.getText ());
-        String password = pass_text.getText();
- Main.userPasswords.add(password);
-Main.userPhones.add(phone_text.getText());
-String confirm = (confirm_text.getText());
-
-if ( FullName_text == null || Email_text==null || phone_text==null || pass_text==null) {
-    JOptionPane.showMessageDialog(this, "Please fill all fields");
-} else if (!confirm.equals(password)) {
-    JOptionPane.showMessageDialog(this, "Passwords do not match");
-} else if (!term_check.isSelected()) {
-    JOptionPane.showMessageDialog(this, "You must agree to the terms");
-} else {
-    JOptionPane.showMessageDialog(this, "Account created!");
-    new Login_screen().setVisible(true);
-    dispose();
-}
+    private void CreateAccount_buttonActionPerformed(java.awt.event.ActionEvent evt) {
+        // ===== كودك القديم =====
+        // Main.userNames.add(FullName_text.getText());
+        // Main.userEmails.add( Email_text.getText ());
+        // String password = pass_text.getText();
+        // Main.userPasswords.add(password);
+        // Main.userPhones.add(phone_text.getText());
+        // String confirm = (confirm_text.getText());
+        // if ( FullName_text == null || Email_text==null || phone_text==null || pass_text==null) {
+        // JOptionPane.showMessageDialog(this, "Please fill all fields");
+        // } else if (!confirm.equals(password)) {
+        // JOptionPane.showMessageDialog(this, "Passwords do not match");
+        // } else if (!term_check.isSelected()) {
+        // JOptionPane.showMessageDialog(this, "You must agree to the terms");
+        // } else {
+        // JOptionPane.showMessageDialog(this, "Account created!");
+        // new Login_screen().setVisible(true);
+        // dispose();
+        // }
+        // ===== الكود الجديد =====
+        String name = FullName_text.getText().trim();
+        String email = Email_text.getText().trim();
+        String phone = phone_text.getText().trim();
+        String password = new String(pass_text.getText());
+        String confirm = new String(confirm_text.getText());
+        if (name.isEmpty() || email.isEmpty() || phone.isEmpty() || password.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Please fill all fields");
+        } else if (Main.findUser(email) != -1) {
+            JOptionPane.showMessageDialog(this, "This email is already registered");
+        } else if (!confirm.equals(password)) {
+            JOptionPane.showMessageDialog(this, "Passwords do not match");
+        } else if (!term_check.isSelected()) {
+            JOptionPane.showMessageDialog(this, "You must agree to the terms");
+        } else {
+            Main.addUser(name, email, phone, password, false);
+            DataStore.save();
+            JOptionPane.showMessageDialog(this, "Account created!");
+            Main.go(this, Main.loginPage);
+        }
     }//GEN-LAST:event_CreateAccount_buttonActionPerformed
 
     private void Back_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Back_buttonActionPerformed

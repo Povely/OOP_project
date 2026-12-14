@@ -3,85 +3,60 @@ import javax.swing.JOptionPane;
 import java.awt.Color;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-import javax.swing.Timer;   
+   
 
 
 public class OrderTracking extends javax.swing.JFrame{
 
-    private static final int STEP_SECONDS = 30;   
-private static final String[] STATUS = {"Received", "Preparing", "Out for Delivery", "Delivered"};
-private static final String[] ETA = {"about 40 min", "about 30 min", "about 10 min", "Arrived"};
+    private static final String[] STATUS = {"Received", "Preparing", "Out for Delivery", "Delivered"};
+    private static final String[] ETA = {"about 40 min", "about 30 min", "about 10 min", "Arrived"};
+    private JPanel[] stepPanels;
+    private JLabel[] stepLabels;
 
-private int orderId = 1003;       
-private int currentStep = 0;      
-private int secondsLeft = STEP_SECONDS;
-private Timer timer;
-private JPanel[] stepPanels;
-private JLabel[] stepLabels;
-
-  
     public OrderTracking() {
         initComponents();
-        this.orderId = orderId;
         this.setLocationRelativeTo(null);
-        
-        
-   
-
-    stepPanels = new JPanel[]{received_jPanel, preparing_jPanel,
-                              outfordelivery_jPanel, delivered_jPanel};
-    stepLabels = new JLabel[]{received_jLabel, preparing_jLabel,
-                              outfordelivery_jLabel, delivered_jLabel};
-
-    updateScreen();
-    startTimer();
-        
-       
+        stepPanels = new JPanel[]{received_jPanel, preparing_jPanel, outfordelivery_jPanel, delivered_jPanel};
+        stepLabels = new JLabel[]{received_jLabel, preparing_jLabel, outfordelivery_jLabel, delivered_jLabel};
+        updateScreen();
     }
-    private void startTimer() {
-    timer = new Timer(1000, e -> tick());
-    timer.start();
-}
 
-private void tick() {
-    secondsLeft--;
-    if (secondsLeft <= 0) {
-        currentStep++;
-        if (currentStep >= 3) {
-            currentStep = 3;
-            timer.stop();
+    // الحالة جاية من الأوردر نفسه (الأدمن هو اللي بيغيّرها)
+    private void updateScreen() {
+        // ===== كودك القديم =====
+        // orderid_jLabel.setText("Order #" + orderId);
+        // statuesoforder_jLabel3.setText("Status: " + STATUS[currentStep] + "  -  ETA " + ETA[currentStep]);
+        // if (currentStep < 3) {
+        // timer_jLabel4.setText("Next update in " + secondsLeft + " sec");
+        // } else {
+        // timer_jLabel4.setText("Your order has been delivered!");
+        // }
+        // for (int i = 0; i < 4; i++) {
+        // boolean done = (i <= currentStep);
+        // stepPanels[i].setBackground(done ? new Color(0x6B, 0xA5, 0x39) : new Color(0xBF, 0xBF, 0xBF));
+        // stepLabels[i].setForeground(done ? Color.WHITE : Color.DARK_GRAY);
+        // }
+        // ===== الكود الجديد =====
+        int idx = Main.orderIds.indexOf(Main.trackedOrderId);
+        int step = -1;
+        if (idx == -1) {
+            orderid_jLabel.setText("No order to track");
+            statuesoforder_jLabel3.setText("");
+            timer_jLabel4.setText("");
         } else {
-            secondsLeft = STEP_SECONDS;
+            String status = Main.orderStatuses.get(idx);
+            step = java.util.Arrays.asList(STATUS).indexOf(status);
+            orderid_jLabel.setText("Order #" + Main.trackedOrderId);
+            statuesoforder_jLabel3.setText("Status: " + status + (step >= 0 ? "  -  ETA " + ETA[step] : ""));
+            timer_jLabel4.setText("Press Refresh for the latest status");
+        }
+        for (int i = 0; i < 4; i++) {
+            boolean done = i <= step;
+            stepPanels[i].setBackground(done ? new Color(0x6B, 0xA5, 0x39) : new Color(0xBF, 0xBF, 0xBF));
+            stepLabels[i].setForeground(done ? Color.WHITE : Color.DARK_GRAY);
         }
     }
-    updateScreen();
-}
 
-private void updateScreen() {
-    orderid_jLabel.setText("Order #" + orderId);
-    statuesoforder_jLabel3.setText("Status: " + STATUS[currentStep] + "  -  ETA " + ETA[currentStep]);
-
-    if (currentStep < 3) {
-        timer_jLabel4.setText("Next update in " + secondsLeft + " sec");
-    } else {
-        timer_jLabel4.setText("Your order has been delivered!");
-    }
-
-    for (int i = 0; i < 4; i++) {
-        boolean done = (i <= currentStep);
-        stepPanels[i].setBackground(done ? new Color(0x6B, 0xA5, 0x39) : new Color(0xBF, 0xBF, 0xBF));
-        stepLabels[i].setForeground(done ? Color.WHITE : Color.DARK_GRAY);
-    }
-
-}
-
-@Override
-public void dispose() {
-    if (timer != null) timer.stop();
-    super.dispose();
-}
-
-     
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -338,14 +313,26 @@ public void dispose() {
           this.dispose();
     }//GEN-LAST:event_refersh_jButton1ActionPerformed
 
-    private void cancelorder_jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cancelorder_jButton2ActionPerformed
-     
-           int choice = JOptionPane.showConfirmDialog(this, "Are you sure you want to cancel your order?","Cancel Order",JOptionPane.YES_NO_OPTION,JOptionPane.WARNING_MESSAGE );
-
-    if (choice == JOptionPane.YES_OPTION) 
-    {JOptionPane.showMessageDialog( this,"Your order has been cancelled successfully!");
-    this.dispose();
-    }
+    private void cancelorder_jButton2ActionPerformed(java.awt.event.ActionEvent evt) {
+        // ===== كودك القديم =====
+        // int choice = JOptionPane.showConfirmDialog(this, "Are you sure you want to cancel your order?","Cancel Order",JOptionPane.YES_NO_OPTION,JOptionPane.WARNING_MESSAGE );
+        // if (choice == JOptionPane.YES_OPTION)
+        // {JOptionPane.showMessageDialog( this,"Your order has been cancelled successfully!");
+        // this.dispose();
+        // }
+        // ===== الكود الجديد =====
+        int idx = Main.orderIds.indexOf(Main.trackedOrderId);
+        if (idx == -1 || !Main.orderStatuses.get(idx).equals("Received")) {
+            JOptionPane.showMessageDialog(this, "You can only cancel an order while it is 'Received'");
+            return;
+        }
+        int choice = JOptionPane.showConfirmDialog(this, "Are you sure you want to cancel your order?",
+                "Cancel Order", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+        if (choice == JOptionPane.YES_OPTION) {
+            Main.cancelOrder(Main.trackedOrderId);
+            JOptionPane.showMessageDialog(this, "Your order has been cancelled successfully!");
+            updateScreen();
+        }
     }//GEN-LAST:event_cancelorder_jButton2ActionPerformed
 
     private void orderhistory_jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_orderhistory_jButton3ActionPerformed
@@ -402,6 +389,14 @@ public void dispose() {
                 new OrderTracking().setVisible(true);
             }
         });
+    }
+
+    @Override
+    public void setVisible(boolean visible) {
+        if (visible) {
+            updateScreen();
+        }
+        super.setVisible(visible);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

@@ -25,6 +25,11 @@ private DefaultTableModel model;
      */
     public AdminOrderMangement() {
  initComponents();
+        model = (DefaultTableModel) jTable1.getModel();
+        sorter = new TableRowSorter<>(model);
+        jTable1.setRowSorter(sorter);
+        jTable1.setDefaultEditor(Object.class, null);
+
         this.setLocationRelativeTo(null);
         setupCombos();
                refreshOrdersTable();
@@ -32,27 +37,37 @@ private DefaultTableModel model;
 
 
 public void refreshOrdersTable() {
-     DefaultTableModel model = (DefaultTableModel) jTable1.getModel();
-        if (Main.orderIds.isEmpty()) {
-            Main.addOrderRecord(1001, "Sara Ahmed", "2026-12-01", 12.50, "Delivered");
-            Main.addOrderRecord(1002, "Omar Ali", "2026-12-05", 8.00, "Preparing");
-        }
-
-        Main.pendingOrderIds.clear();
-        for (int i = 0; i < Main.orderIds.size(); i++) {
-            String status = Main.orderStatuses.get(i);
-            if (!status.equals("Delivered") && !status.equals("Cancelled")) {
-                Main.addPendingOrder(Main.orderIds.get(i));
-            }
-        }
-
+        // ===== كودك القديم =====
+        // DefaultTableModel model = (DefaultTableModel) jTable1.getModel();
+        // if (Main.orderIds.isEmpty()) {
+        // Main.addOrderRecord(1001, "Sara Ahmed", "2026-12-01", 12.50, "Delivered");
+        // Main.addOrderRecord(1002, "Omar Ali", "2026-12-05", 8.00, "Preparing");
+        // }
+        // Main.pendingOrderIds.clear();
+        // for (int i = 0; i < Main.orderIds.size(); i++) {
+        // String status = Main.orderStatuses.get(i);
+        // if (!status.equals("Delivered") && !status.equals("Cancelled")) {
+        // Main.addPendingOrder(Main.orderIds.get(i));
+        // }
+        // }
+        // model.setRowCount(0);
+        // for (int i = 0; i < Main.orderIds.size(); i++) {
+        // model.addRow(new Object[]{
+        // Main.orderIds.get(i),
+        // Main.orderCustomers.get(i),
+        // Main.orderDates.get(i),
+        // "$" + Main.orderTotals.get(i),
+        // Main.orderStatuses.get(i)
+        // });
+        // }
+        // ===== الكود الجديد =====
         model.setRowCount(0);
         for (int i = 0; i < Main.orderIds.size(); i++) {
             model.addRow(new Object[]{
                 Main.orderIds.get(i),
                 Main.orderCustomers.get(i),
                 Main.orderDates.get(i),
-                "$" + Main.orderTotals.get(i),
+                Main.orderTotals.get(i) + " EGP",
                 Main.orderStatuses.get(i)
             });
         }
@@ -281,12 +296,39 @@ private void setupCombos() {
             + "\nDate: " + model.getValueAt(row, 2)
             + "\nTotal: " + model.getValueAt(row, 3)
             + "\nStatus: " + model.getValueAt(row, 4)
-            + "\n\nItems:\n- (the items will appear here later)";
+            + // القديم: "\n\nItems:\n- (the items will appear here later)"
+        "\n\nItems:" + Main.describeOrder(Main.orderIds.indexOf(Integer.parseInt(model.getValueAt(row, 0).toString())));
 
     JOptionPane.showMessageDialog(this, details, "Order Details", JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_viewdetails_jButton2ActionPerformed
 
-    private void updatestatues_jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_updatestatues_jButton1ActionPerformed
+    private void updatestatues_jButton1ActionPerformed(java.awt.event.ActionEvent evt) {
+        // ===== كودك القديم =====
+        // int viewRow = jTable1.getSelectedRow();
+        // if (viewRow == -1) {
+        // JOptionPane.showMessageDialog(this, "Select an order first");
+        // return;
+        // }
+        // int modelRow = jTable1.convertRowIndexToModel(viewRow);
+        // String current = model.getValueAt(modelRow, 4).toString();
+        // if (current.equals("Cancelled") || current.equals("Delivered")) {
+        // JOptionPane.showMessageDialog(this, "Cannot change this order");
+        // return;
+        // }
+        // String newStatus = jComboBox2.getSelectedItem().toString();
+        // int orderId = Integer.parseInt(model.getValueAt(modelRow, 0).toString());
+        // for (int i = 0; i < Main.orderIds.size(); i++) {
+        // if (Main.orderIds.get(i) == orderId) {
+        // Main.orderStatuses.set(i, newStatus);
+        // }
+        // }
+        // if (newStatus.equals("Delivered")) {
+        // Main.pendingOrderIds.remove(Integer.valueOf(orderId));
+        // } else {
+        // Main.addPendingOrder(orderId);
+        // }
+        // refreshOrdersTable();
+        // ===== الكود الجديد =====//GEN-FIRST:event_updatestatues_jButton1ActionPerformed
       
   int viewRow = jTable1.getSelectedRow();
         if (viewRow == -1) {
@@ -315,6 +357,7 @@ private void setupCombos() {
         } else {
             Main.addPendingOrder(orderId);
         }
+        DataStore.save();
 
         refreshOrdersTable();
     }//GEN-LAST:event_updatestatues_jButton1ActionPerformed
@@ -367,6 +410,14 @@ private void setupCombos() {
                 new AdminOrderMangement().setVisible(true);
             }
         });
+    }
+
+    @Override
+    public void setVisible(boolean visible) {
+        if (visible) {
+            refreshOrdersTable();
+        }
+        super.setVisible(visible);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

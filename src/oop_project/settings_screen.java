@@ -209,36 +209,76 @@ public final class settings_screen extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_email_checkActionPerformed
 
-    private void change_pass_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_change_pass_buttonActionPerformed
-String current = new String(current_pass_text.getPassword());
-String newPass = new String(new_pass_text.getPassword());
-
-if (current.equals("") || newPass.equals("")) {
-    JOptionPane.showMessageDialog(this, "Please fill both fields");
-} else if (!Main.currentUserpass.contains(current)) {
-    JOptionPane.showMessageDialog(this, "Current password is wrong");
-} else {Main.userPasswords.set(Main.userPasswords.indexOf(current), newPass);
-    JOptionPane.showMessageDialog(this, "Password changed");
-}
+    private void change_pass_buttonActionPerformed(java.awt.event.ActionEvent evt) {
+        // ===== كودك القديم =====
+        // String current = new String(current_pass_text.getPassword());
+        // String newPass = new String(new_pass_text.getPassword());
+        // if (current.equals("") || newPass.equals("")) {
+        // JOptionPane.showMessageDialog(this, "Please fill both fields");
+        // } else if (!Main.currentUserpass.contains(current)) {
+        // JOptionPane.showMessageDialog(this, "Current password is wrong");
+        // } else {Main.userPasswords.set(Main.userPasswords.indexOf(current), newPass);
+        // JOptionPane.showMessageDialog(this, "Password changed");
+        // }
+        // ===== الكود الجديد =====
+        String current = new String(current_pass_text.getPassword());
+        String newPass = new String(new_pass_text.getPassword());
+        int i = Main.findUser(Main.currentUserEmail);
+        if (i == -1) {
+            JOptionPane.showMessageDialog(this, "Log in first");
+        } else if (current.equals("") || newPass.equals("")) {
+            JOptionPane.showMessageDialog(this, "Please fill both fields");
+        } else if (!Main.userPasswords.get(i).equals(current)) {
+            JOptionPane.showMessageDialog(this, "Current password is wrong");
+        } else {
+            Main.userPasswords.set(i, newPass);
+            DataStore.save();
+            Main.currentUserpass = newPass;
+            current_pass_text.setText("");
+            new_pass_text.setText("");
+            JOptionPane.showMessageDialog(this, "Password changed");
+        }
     }//GEN-LAST:event_change_pass_buttonActionPerformed
 
-    private void home_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_home_buttonActionPerformed
-JOptionPane.showMessageDialog(this, "Home screen coming soon");
+    private void home_buttonActionPerformed(java.awt.event.ActionEvent evt) {
+        // ===== كودك القديم =====
+        // JOptionPane.showMessageDialog(this, "Home screen coming soon");
+        // ===== الكود الجديد =====
+        Main.go(this, Main.homePage);
     }//GEN-LAST:event_home_buttonActionPerformed
 
-    private void logout_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_logout_buttonActionPerformed
-       new Welcome().setVisible(true);
-dispose();
+    private void logout_buttonActionPerformed(java.awt.event.ActionEvent evt) {
+        // ===== كودك القديم =====
+        // new Welcome().setVisible(true);
+        // dispose();
+        // ===== الكود الجديد =====
+        Main.logout(this);
     }//GEN-LAST:event_logout_buttonActionPerformed
 
-    private void delete_account_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_delete_account_buttonActionPerformed
-int answer = JOptionPane.showConfirmDialog(this, "Are you sure you want to delete your account?");
-
-if (answer == JOptionPane.YES_OPTION) {
-    JOptionPane.showMessageDialog(this, "Account deleted");
-    new Welcome().setVisible(true);
-    dispose();
-}
+    private void delete_account_buttonActionPerformed(java.awt.event.ActionEvent evt) {
+        // ===== كودك القديم =====
+        // int answer = JOptionPane.showConfirmDialog(this, "Are you sure you want to delete your account?");
+        // if (answer == JOptionPane.YES_OPTION) {
+        // JOptionPane.showMessageDialog(this, "Account deleted");
+        // new Welcome().setVisible(true);
+        // dispose();
+        // }
+        // ===== الكود الجديد =====
+        int i = Main.findUser(Main.currentUserEmail);
+        if (i == -1) {
+            JOptionPane.showMessageDialog(this, "Log in first");
+            return;
+        }
+        if (JOptionPane.showConfirmDialog(this, "Are you sure you want to delete your account?") == JOptionPane.YES_OPTION) {
+            Main.userNames.remove(i);
+            Main.userEmails.remove(i);
+            Main.userPhones.remove(i);
+            Main.userPasswords.remove(i);
+            Main.userIsAdmin.remove(i);
+            DataStore.save();
+            JOptionPane.showMessageDialog(this, "Account deleted");
+            Main.logout(this);
+        }
     }//GEN-LAST:event_delete_account_buttonActionPerformed
 
     /**

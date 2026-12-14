@@ -19,6 +19,8 @@ public class sugarcane extends javax.swing.JFrame {
      */
     public sugarcane() {
         initComponents();
+        jButton2_addtofavorits.addActionListener(e -> Main.addToFavorites(this, "sugarcane"));
+
         setLocationRelativeTo(null);
         ImageIcon icon = (ImageIcon) jLabel2.getIcon();
 
@@ -217,6 +219,20 @@ this.dispose();
         java.awt.EventQueue.invokeLater(() -> {
             new sugarcane().setVisible(true);
         });
+    }
+
+    @Override
+    public void setVisible(boolean visible) {
+        int i = Main.menuJuiceKeys.indexOf("sugarcane");
+        if (visible && i != -1) {
+            jLabel1.setText(Main.menuJuiceNames.get(i));
+            jTextArea1.setText(Main.menuJuiceDescriptions.get(i));
+            jTextArea1.setLineWrap(true);
+            jTextArea1.setWrapStyleWord(true);
+            jTextArea1.setEditable(false);
+            jTextArea1.setCaretPosition(0);
+        }
+        super.setVisible(visible);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

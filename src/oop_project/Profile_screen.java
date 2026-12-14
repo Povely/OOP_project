@@ -223,6 +223,7 @@ String name = full_name_text.getText().trim();
             }
            JOptionPane.showMessageDialog(this, "Changes saved");
 }
+        DataStore.save();   // إضافة: حفظ
     }//GEN-LAST:event_save_buttonActionPerformed
 
     private void Addresses_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Addresses_buttonActionPerformed
@@ -268,6 +269,14 @@ String name = full_name_text.getText().trim();
                 new Profile_screen().setVisible(true);
             }
         });
+    }
+
+    @Override
+    public void setVisible(boolean visible) {
+        if (visible) {
+            loadProfileData();
+        }
+        super.setVisible(visible);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

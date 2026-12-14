@@ -45,12 +45,14 @@ public final class cart extends javax.swing.JFrame {
         model.addRow(new Object[]{
             i + 1,
             Main.items.get(i),
-            Main.quantities.get(i),
-            Main.items.get(i),
+            // القديم: Main.quantities.get(i), Main.items.get(i),
+        Main.quantities.get(i),
+            Main.details.get(i),
             rowPrice
         });
        }
-   String txt = "Orders: " + Main.items.size() + "\n";
+   Main.calculateTotals();   // إضافة: علشان الإجمالي يتحدث بعد المسح
+        String txt = "Orders: " + Main.items.size() + "\n";
     txt += "Subtotal: $" + Main.subtotal + "\n";
        txt+= "Final Total: $" + Main.subtotal;
 
@@ -303,25 +305,53 @@ public final class cart extends javax.swing.JFrame {
     
     }//GEN-LAST:event_removeActionPerformed
 
-    private void chngequantity1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chngequantity1ActionPerformed
-    int index = jTable1.getSelectedRow(); // <-- الصف المختار في الجدول
-    if (index == -1) { // <-- لو مش مختار صف
-        JOptionPane.showMessageDialog(this, "Please select a row first.");
-        return;
-    }
-    String quantity = JOptionPane.showInputDialog(this, "New quantity for " + Main.items.get(index), Main.quantities.get(index));
-    if (quantity == null) {
-        return;
-    }
-   int newqty = Integer.parseInt(quantity.trim());
-    Main.quantities.set(index, newqty);
-    Main.totals.set(index, prices.get(index) * newqty);
-    Main.calculateTotals();
-    refreshCart();
+    private void chngequantity1ActionPerformed(java.awt.event.ActionEvent evt) {
+        // ===== كودك القديم =====
+        // int index = jTable1.getSelectedRow(); // <-- الصف المختار في الجدول
+        // if (index == -1) { // <-- لو مش مختار صف
+        // JOptionPane.showMessageDialog(this, "Please select a row first.");
+        // return;
+        // }
+        // String quantity = JOptionPane.showInputDialog(this, "New quantity for " + Main.items.get(index), Main.quantities.get(index));
+        // if (quantity == null) {
+        // return;
+        // }
+        // int newqty = Integer.parseInt(quantity.trim());
+        // Main.quantities.set(index, newqty);
+        // Main.totals.set(index, prices.get(index) * newqty);
+        // Main.calculateTotals();
+        // refreshCart();
+        // ===== الكود الجديد =====
+        int index = jTable1.getSelectedRow();
+        if (index == -1) {
+            JOptionPane.showMessageDialog(this, "Please select a row first.");
+            return;
+        }
+        String quantity = JOptionPane.showInputDialog(this, "New quantity for " + Main.items.get(index), Main.quantities.get(index));
+        if (quantity == null) {
+            return;
+        }
+        int newqty;
+        try {
+            newqty = Integer.parseInt(quantity.trim());
+        } catch (NumberFormatException e) {
+            newqty = 0;
+        }
+        if (newqty < 1) {
+            JOptionPane.showMessageDialog(this, "Enter a whole number, 1 or more");
+            return;
+        }
+        Main.quantities.set(index, newqty);
+        Main.totals.set(index, Main.prices.get(index) * newqty);
+        refreshCart();
     }//GEN-LAST:event_chngequantity1ActionPerformed
 
     private void confirmActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_confirmActionPerformed
-      JOptionPane.showMessageDialog(this, "total orders: " + Main.items.size() + "\n" + jTextArea1.getText(), "confirm", JOptionPane.INFORMATION_MESSAGE);
+      if (Main.items.isEmpty()) {   // إضافة
+            JOptionPane.showMessageDialog(this, "Your cart is empty");
+            return;
+        }
+        JOptionPane.showMessageDialog(this, "total orders: " + Main.items.size() + "\n" + jTextArea1.getText(), "confirm", JOptionPane.INFORMATION_MESSAGE);
    
            Main.addresspage.setVisible(true);
       this.setVisible(false);
@@ -339,6 +369,14 @@ public final class cart extends javax.swing.JFrame {
              java.awt.EventQueue.invokeLater(() -> {
        
         });
+    }
+
+    @Override
+    public void setVisible(boolean visible) {
+        if (visible) {
+            refreshCart();
+        }
+        super.setVisible(visible);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

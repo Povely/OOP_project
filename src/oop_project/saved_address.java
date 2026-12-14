@@ -271,13 +271,28 @@ int row = jTable1.getSelectedRow();
         }
          
     }//GEN-LAST:event_removeActionPerformed
-    private void back1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_back1ActionPerformed
-        address a = new address();
-        a.setVisible(true);
-        this.setVisible(false);
+    private void back1ActionPerformed(java.awt.event.ActionEvent evt) {
+        // ===== كودك القديم =====
+        // address a = new address();
+        // a.setVisible(true);
+        // this.setVisible(false);
+        // ===== الكود الجديد =====
+        Main.go(this, Main.addresspage);
     }//GEN-LAST:event_back1ActionPerformed
 
-    private void useaddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_useaddActionPerformed
+    private void useaddActionPerformed(java.awt.event.ActionEvent evt) {
+        // ===== كودك القديم =====
+        // int row = jTable1.getSelectedRow();
+        // if (row == -1) {
+        // JOptionPane.showMessageDialog(this, "Please select an address first!");
+        // return;
+        // }
+        // currentIndex = jTable1.convertRowIndexToModel(row);
+        // Main.deliveryAddress = cities.get(currentIndex) + ", " + areas.get(currentIndex) + ", " + streets.get(currentIndex) + ", " + buildings.get(currentIndex);
+        // Main.deliveryPhone = phones.get(currentIndex);
+        // refreshTable();
+        // JOptionPane.showMessageDialog(this, "Current address selected!");
+        // ===== الكود الجديد =====//GEN-FIRST:event_useaddActionPerformed
        int row = jTable1.getSelectedRow();
         if (row == -1) {
             JOptionPane.showMessageDialog(this, "Please select an address first!");
@@ -287,6 +302,8 @@ int row = jTable1.getSelectedRow();
         currentIndex = jTable1.convertRowIndexToModel(row);
         Main.deliveryAddress = cities.get(currentIndex) + ", " + areas.get(currentIndex) + ", " + streets.get(currentIndex) + ", " + buildings.get(currentIndex);
         Main.deliveryPhone = phones.get(currentIndex);
+    Main.addresspage.openForEdit(currentIndex);
+    address.editIndex = -1;
 
         refreshTable();
         JOptionPane.showMessageDialog(this, "Current address selected!");

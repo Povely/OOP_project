@@ -114,22 +114,35 @@ public static Review_and_Place_Order review;
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void placeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_placeActionPerformed
-      Main.calculateTotals();
-        
-        javax.swing.JOptionPane.showMessageDialog(
-            this,
-          "Order placed!\nPayment: " + Main.paymentMethod + "\nTotal: $" + Main.grandTotal,
-            "Order Placed",
-            javax.swing.JOptionPane.INFORMATION_MESSAGE
-        );
-        Main.orderConfirmationPage.setVisible(true);
-        setVisible(false);
-    
+    private void placeActionPerformed(java.awt.event.ActionEvent evt) {
+        // ===== كودك القديم =====
+        // Main.calculateTotals();
+        // javax.swing.JOptionPane.showMessageDialog(
+        // this,
+        // "Order placed!\nPayment: " + Main.paymentMethod + "\nTotal: $" + Main.grandTotal,
+        // "Order Placed",
+        // javax.swing.JOptionPane.INFORMATION_MESSAGE
+        // );
+        // Main.orderConfirmationPage.setVisible(true);
+        // setVisible(false);
+        // ===== الكود الجديد =====
+        if (Main.items.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Your cart is empty");
+            return;
+        }
+        Main.calculateTotals();
+        double total = Main.grandTotal;
+        int id = Main.placeOrder();
+        javax.swing.JOptionPane.showMessageDialog(this,
+                "Order placed!\nPayment: " + Main.paymentMethod + "\nTotal: " + total + " EGP",
+                "Order Placed", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+        Main.orderConfirmationPage.setOrderDetails(String.valueOf(id), "About 30 minutes.");
+        Main.go(this, Main.orderConfirmationPage);
     }//GEN-LAST:event_placeActionPerformed
 
-    private void backActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backActionPerformed
-       
+    private void backActionPerformed(java.awt.event.ActionEvent evt) {
+        // إضافة: الدالة كانت فاضية
+        Main.go(this, Main.paymentMethodPage);
     }//GEN-LAST:event_backActionPerformed
 
     /**
@@ -164,6 +177,14 @@ public static Review_and_Place_Order review;
         java.awt.EventQueue.invokeLater(() -> {
             new Review_and_Place_Order().setVisible(true);
         });
+    }
+
+    @Override
+    public void setVisible(boolean visible) {
+        if (visible) {
+            jTextArea1.setText(Receipt.buildReceiptText());
+        }
+        super.setVisible(visible);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

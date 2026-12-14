@@ -194,8 +194,9 @@ c.setVisible(true);
 this.dispose();
     }//GEN-LAST:event_cutomActionPerformed
 
-    private void favActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_favActionPerformed
-        // TODO add your handling code here:
+    private void favActionPerformed(java.awt.event.ActionEvent evt) {
+        // إضافة: الدالة كانت فاضية
+        Main.addToFavorites(this, "mango");
     }//GEN-LAST:event_favActionPerformed
 
     /**
@@ -225,6 +226,20 @@ this.dispose();
         java.awt.EventQueue.invokeLater(() -> {
             new mango().setVisible(true);
         });
+    }
+
+    @Override
+    public void setVisible(boolean visible) {
+        int i = Main.menuJuiceKeys.indexOf("mango");
+        if (visible && i != -1) {
+            jLabel1.setText(Main.menuJuiceNames.get(i));
+            jTextArea1.setText(Main.menuJuiceDescriptions.get(i));
+            jTextArea1.setLineWrap(true);
+            jTextArea1.setWrapStyleWord(true);
+            jTextArea1.setEditable(false);
+            jTextArea1.setCaretPosition(0);
+        }
+        super.setVisible(visible);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

@@ -36,7 +36,7 @@ if (icon3 != null) {
     Image img3 = icon3.getImage().getScaledInstance(75, 68, Image.SCALE_SMOOTH);
     jLabel7.setIcon(new ImageIcon(img3));
 }
-
+        addExtraButtons();
     }
 
     /**
@@ -409,21 +409,19 @@ if (icon3 != null) {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton1_serchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1_serchActionPerformed
-String search = jTextField1.getText().toLowerCase().trim();
-
-jPanel1_mango.setVisible("mango".contains(search));
-
-jPanel1_sobia.setVisible("sobia".contains(search));
-
-jPanel1_sugarcane.setVisible("sugarcane".contains(search));
-if (search.isEmpty()) {
-    jPanel1_mango.setVisible(true);
-    jPanel1_sobia.setVisible(true);
-    jPanel1_sugarcane.setVisible(true);
-}        
-       
-    
+    private void jButton1_serchActionPerformed(java.awt.event.ActionEvent evt) {
+        // ===== كودك القديم =====
+        // String search = jTextField1.getText().toLowerCase().trim();
+        // jPanel1_mango.setVisible("mango".contains(search));
+        // jPanel1_sobia.setVisible("sobia".contains(search));
+        // jPanel1_sugarcane.setVisible("sugarcane".contains(search));
+        // if (search.isEmpty()) {
+        // jPanel1_mango.setVisible(true);
+        // jPanel1_sobia.setVisible(true);
+        // jPanel1_sugarcane.setVisible(true);
+        // }
+        // ===== الكود الجديد =====
+        refreshMenu();
     }//GEN-LAST:event_jButton1_serchActionPerformed
 
     private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
@@ -493,6 +491,89 @@ this.setVisible(false);
         java.awt.EventQueue.invokeLater(() -> {
             new menu().setVisible(true);
         });
+    }
+
+    private final javax.swing.JPanel newCards = new javax.swing.JPanel();
+    private javax.swing.JScrollPane newCardsScroll;
+
+    // إضافة تحت المنيو من غير ما نغيّر التصميم الأصلي
+    private void addExtraButtons() {
+        java.awt.Container original = getContentPane();
+        javax.swing.JPanel root = new javax.swing.JPanel(new java.awt.BorderLayout());
+        javax.swing.JPanel bottom = new javax.swing.JPanel(new java.awt.BorderLayout());
+        javax.swing.JPanel bar = new javax.swing.JPanel();
+        javax.swing.JButton combos = new javax.swing.JButton("Combos");
+        combos.addActionListener(e -> Main.go(this, Main.Combo));
+        bar.add(combos);
+        newCards.setBackground(new java.awt.Color(252, 252, 237));
+        newCardsScroll = new javax.swing.JScrollPane(newCards);
+        newCardsScroll.setPreferredSize(new java.awt.Dimension(600, 180));
+        bottom.add(newCardsScroll, java.awt.BorderLayout.CENTER);
+        bottom.add(bar, java.awt.BorderLayout.SOUTH);
+        setContentPane(root);
+        root.add(original, java.awt.BorderLayout.CENTER);
+        root.add(bottom, java.awt.BorderLayout.SOUTH);
+        pack();
+    }
+
+    // كارت لكل عصير الأدمن ضافه، بنفس شكل الكروت الأصلية
+    private void showNewJuices() {
+        String search = jTextField1.getText().toLowerCase().trim();
+        newCards.removeAll();
+        for (int i = 0; i < Main.menuJuiceKeys.size(); i++) {
+            String key = Main.menuJuiceKeys.get(i);
+            String name = Main.menuJuiceNames.get(i);
+            if (!key.startsWith("custom") || !Main.menuJuiceAvailable.get(i) || !name.toLowerCase().contains(search)) {
+                continue;
+            }
+            javax.swing.JPanel card = new javax.swing.JPanel(new java.awt.BorderLayout());
+            card.setBackground(java.awt.Color.WHITE);
+            card.setBorder(javax.swing.BorderFactory.createLineBorder(java.awt.Color.BLACK));
+            card.setPreferredSize(new java.awt.Dimension(300, 140));
+            javax.swing.JLabel title = new javax.swing.JLabel(name, javax.swing.JLabel.CENTER);
+            title.setFont(new java.awt.Font("Tahoma", java.awt.Font.BOLD, 18));
+            javax.swing.JButton see = new javax.swing.JButton("See details");
+            see.setBackground(java.awt.Color.BLACK);
+            see.setForeground(java.awt.Color.WHITE);
+            see.addActionListener(e -> {
+                Main.juiceDetailsPage.open(key);
+                Main.go(this, Main.juiceDetailsPage);
+            });
+            card.add(title, java.awt.BorderLayout.CENTER);
+            card.add(see, java.awt.BorderLayout.SOUTH);
+            newCards.add(card);
+        }
+        newCardsScroll.setVisible(newCards.getComponentCount() > 0);
+        newCards.revalidate();
+        newCards.repaint();
+        pack();
+    }
+
+    private void showJuice(javax.swing.JPanel panel, javax.swing.JLabel label, String key) {
+        int i = Main.menuJuiceKeys.indexOf(key);
+        String search = jTextField1.getText().toLowerCase().trim();
+        boolean visible = i != -1 && Main.menuJuiceAvailable.get(i)
+                && (key.contains(search) || Main.menuJuiceNames.get(i).toLowerCase().contains(search));
+        if (i != -1) {
+            label.setText(Main.menuJuiceNames.get(i));
+        }
+        panel.setVisible(visible);
+    }
+
+    private void refreshMenu() {
+        showJuice(jPanel1_mango, jLabel1_mango, "mango");
+        showJuice(jPanel1_sobia, jLabel1_sobia, "sobia");
+        showJuice(jPanel1_sugarcane, jLabel1_sugarcanjuice, "sugarcane");
+        showNewJuices();
+    }
+
+    @Override
+    public void setVisible(boolean visible) {
+        if (visible) {
+            jTextField1.setText("");
+            refreshMenu();
+        }
+        super.setVisible(visible);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

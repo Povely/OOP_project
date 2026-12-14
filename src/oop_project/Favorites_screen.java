@@ -158,24 +158,46 @@ favorites_list.setModel(model);
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void add_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_add_buttonActionPerformed
-int index = favorites_list.getSelectedIndex();
+    private void add_buttonActionPerformed(java.awt.event.ActionEvent evt) {
+        // ===== كودك القديم =====
+        // int index = favorites_list.getSelectedIndex();
+        // if (index == -1) {
+        // JOptionPane.showMessageDialog(this, "Select an item first");
+        // return;
+        // }
+        // Main.addOrder(Main.favJuiceNames.get(index), 1, Main.favJuiceDescriptions.get(index), Main.favJuicePrices.get(index));
+        // JOptionPane.showMessageDialog(this,Main.favJuiceNames.get(index) + " added to cart");
+        // ===== الكود الجديد =====
+        int index = favorites_list.getSelectedIndex();
         if (index == -1) {
             JOptionPane.showMessageDialog(this, "Select an item first");
             return;
         }
-Main.addOrder(Main.favJuiceNames.get(index), 1, Main.favJuiceDescriptions.get(index), Main.favJuicePrices.get(index));
-    JOptionPane.showMessageDialog(this,Main.favJuiceNames.get(index) + " added to cart");
-    
+        int i = Main.menuJuiceNames.indexOf(Main.favJuiceNames.get(index));
+        if (i == -1 || !Main.menuJuiceAvailable.get(i)) {
+            JOptionPane.showMessageDialog(this, "This juice is not available right now");
+            return;
+        }
+        double price = Main.menuJuicePrices.get(i) + Main.sizeExtra(Main.menuJuiceKeys.get(i), 1);
+        Main.addOrder(Main.menuJuiceNames.get(i), 1, "Medium", price);
+        JOptionPane.showMessageDialog(this, Main.menuJuiceNames.get(i) + " added to cart");
     }//GEN-LAST:event_add_buttonActionPerformed
 
-    private void customize_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_customize_buttonActionPerformed
-       int index = favorites_list.getSelectedIndex();
-    if (index == -1) {
-        JOptionPane.showMessageDialog(this, "Select an item first");
-        return;
-    }
- new customize( Main.favJuiceNames.get(index)).setVisible(true);    
+    private void customize_buttonActionPerformed(java.awt.event.ActionEvent evt) {
+        // ===== كودك القديم =====
+        // int index = favorites_list.getSelectedIndex();
+        // if (index == -1) {
+        // JOptionPane.showMessageDialog(this, "Select an item first");
+        // return;
+        // }
+        // new customize( Main.favJuiceNames.get(index)).setVisible(true);
+        // ===== الكود الجديد =====
+        int index = favorites_list.getSelectedIndex();
+        if (index == -1) {
+            JOptionPane.showMessageDialog(this, "Select an item first");
+            return;
+        }
+        Main.openCustomize(this, Main.menuJuiceNames.indexOf(Main.favJuiceNames.get(index)));
     }//GEN-LAST:event_customize_buttonActionPerformed
 
     private void remove_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_remove_buttonActionPerformed
@@ -227,6 +249,14 @@ this.dispose();
         java.awt.EventQueue.invokeLater(() -> {
             new Favorites_screen().setVisible(true);
         });
+    }
+
+    @Override
+    public void setVisible(boolean visible) {
+        if (visible) {
+            refreshFavorites();
+        }
+        super.setVisible(visible);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
