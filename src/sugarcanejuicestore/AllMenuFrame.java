@@ -21,7 +21,7 @@ public class AllMenuFrame extends javax.swing.JFrame {
         String q = query.trim().toLowerCase();
         for (int i = 0; i < Main.menuProducts.size(); i++) {
             Product p = Main.menuProducts.get(i);
-            if (q.equals("") || p.getName().toLowerCase().indexOf(q) >= 0) {
+            if (q.equals("") || p.getName().toLowerCase().contains(q)) {
                 shownList.add(p);
             }
         }

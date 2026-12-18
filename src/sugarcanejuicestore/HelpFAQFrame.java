@@ -75,11 +75,8 @@ public class HelpFAQFrame extends javax.swing.JFrame {
 
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
         dispose();
-        if (Main.currentUser instanceof Customer) {
-            new CustomerHomeFrame().setVisible(true);
-        } else {
-            new WelcomeFrame().setVisible(true);
-        }
+                  new CustomerHomeFrame().setVisible(true);
+         
     }//GEN-LAST:event_btnBackActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

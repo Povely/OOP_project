@@ -86,7 +86,7 @@ public class User {
 
     public static boolean isValidPhone(String phone) {
         String p = phone.trim();
-        if (p.length() < 8 || p.length() > 15) {
+        if (p.length() < 11 || p.length() > 11) {
             return false;
         }
         for (int i = 0; i < p.length(); i++) {

@@ -6,9 +6,7 @@ public class CustomerProfileFrame extends javax.swing.JFrame {
         initComponents();
         if (Main.currentUser instanceof Customer) {
             Customer c = (Customer) Main.currentUser;
-            areaProfile.setText(
-                    "Role: " + c.getRole() + "\n\n"
-                    + "Username: " + c.getUsername() + "\n"
+            areaProfile.setText( "Username: " + c.getUsername() + "\n"
                     + "Phone: " + c.getPhone() + "\n"
                     + "Saved Address: " + c.getAddress() + "\n"
                     + "Total Orders Placed: " + c.getOrdersCount() + "\n"
@@ -37,6 +35,7 @@ public class CustomerProfileFrame extends javax.swing.JFrame {
 
         areaProfile.setEditable(false);
         areaProfile.setColumns(20);
+        areaProfile.setFont(new java.awt.Font("Monospaced", 0, 24)); // NOI18N
         areaProfile.setRows(5);
         scrollPane.setViewportView(areaProfile);
 

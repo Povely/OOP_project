@@ -7,6 +7,7 @@ public class AdminDeleteProductFrame extends javax.swing.JFrame {
 
     public AdminDeleteProductFrame() {
         initComponents();
+        refreshList();
     }
 
     private void refreshList() {
@@ -83,8 +84,8 @@ public class AdminDeleteProductFrame extends javax.swing.JFrame {
             southPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(southPanelLayout.createSequentialGroup()
                 .addGap(185, 185, 185)
-                .addComponent(btnDelete, javax.swing.GroupLayout.PREFERRED_SIZE, 128, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(170, 170, 170)
+                .addComponent(btnDelete, javax.swing.GroupLayout.DEFAULT_SIZE, 165, Short.MAX_VALUE)
+                .addGap(133, 133, 133)
                 .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );

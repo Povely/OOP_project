@@ -14,7 +14,6 @@ public class WelcomeFrame extends javax.swing.JFrame {
         btnLogin = new javax.swing.JButton();
         btnRegister = new javax.swing.JButton();
         btnAbout = new javax.swing.JButton();
-        btnHelp = new javax.swing.JButton();
         btnExit = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -22,7 +21,7 @@ public class WelcomeFrame extends javax.swing.JFrame {
 
         mainPanel.setBackground(new java.awt.Color(255, 246, 229));
         mainPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 30, 20, 30));
-        mainPanel.setLayout(new java.awt.GridLayout(5, 1, 0, 10));
+        mainPanel.setLayout(new java.awt.GridLayout(0, 1, 0, 20));
 
         btnLogin.setBackground(new java.awt.Color(184, 230, 224));
         btnLogin.setFont(new java.awt.Font("Dialog", 0, 18)); // NOI18N
@@ -53,16 +52,6 @@ public class WelcomeFrame extends javax.swing.JFrame {
             }
         });
         mainPanel.add(btnAbout);
-
-        btnHelp.setBackground(new java.awt.Color(72, 189, 176));
-        btnHelp.setFont(new java.awt.Font("Dialog", 0, 18)); // NOI18N
-        btnHelp.setText("Help & FAQ");
-        btnHelp.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnHelpActionPerformed(evt);
-            }
-        });
-        mainPanel.add(btnHelp);
 
         btnExit.setBackground(new java.awt.Color(38, 159, 154));
         btnExit.setFont(new java.awt.Font("Dialog", 0, 18)); // NOI18N
@@ -104,11 +93,6 @@ public class WelcomeFrame extends javax.swing.JFrame {
         new AboutStoreFrame().setVisible(true);
     }//GEN-LAST:event_btnAboutActionPerformed
 
-    private void btnHelpActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHelpActionPerformed
-        dispose();
-        new HelpFAQFrame().setVisible(true);
-    }//GEN-LAST:event_btnHelpActionPerformed
-
     private void btnExitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExitActionPerformed
         System.exit(0);
     }//GEN-LAST:event_btnExitActionPerformed
@@ -116,7 +100,6 @@ public class WelcomeFrame extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAbout;
     private javax.swing.JButton btnExit;
-    private javax.swing.JButton btnHelp;
     private javax.swing.JButton btnLogin;
     private javax.swing.JButton btnRegister;
     private javax.swing.JPanel mainPanel;

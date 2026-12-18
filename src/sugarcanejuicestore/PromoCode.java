@@ -33,7 +33,11 @@ public class PromoCode {
 
     @Override
     public String toString() {
-        String state = active ? "Active" : "Inactive";
+        String state ="";
+        if (active){
+            state = "Active"; }else
+        {state ="Inactive";
+        }
         return code + " (" + discountPercent + "% OFF) - [" + state + "]";
     }
        public static PromoCode findPromo(String code) {

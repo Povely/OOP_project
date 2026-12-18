@@ -28,7 +28,7 @@ public class ForgotPasswordFrame extends javax.swing.JFrame {
         mainPanel.setBackground(new java.awt.Color(255, 246, 229));
         mainPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 24, 20, 24));
         mainPanel.setPreferredSize(new java.awt.Dimension(1050, 600));
-        mainPanel.setLayout(new java.awt.GridLayout(0, 1));
+        mainPanel.setLayout(new java.awt.GridLayout(0, 1, 0, 10));
 
         lblUser.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
         lblUser.setText("Username:");

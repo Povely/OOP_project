@@ -292,9 +292,9 @@ public class CustomizeDrinkFrame extends javax.swing.JFrame {
 
         sliderSugar.setMajorTickSpacing(25);
         sliderSugar.setMinorTickSpacing(5);
-        sliderSugar.setOpaque(false);
         sliderSugar.setPaintLabels(true);
         sliderSugar.setPaintTicks(true);
+        sliderSugar.setOpaque(false);
         sliderSugar.addChangeListener(new javax.swing.event.ChangeListener() {
             public void stateChanged(javax.swing.event.ChangeEvent evt) {
                 sliderSugarStateChanged(evt);
@@ -335,27 +335,23 @@ public class CustomizeDrinkFrame extends javax.swing.JFrame {
                 .addComponent(lblQty)
                 .addGap(10, 10, 10)
                 .addComponent(txtQty, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnPreview)
-                .addContainerGap())
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         qtyRowLayout.setVerticalGroup(
             qtyRowLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(qtyRowLayout.createSequentialGroup()
                 .addGroup(qtyRowLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(qtyRowLayout.createSequentialGroup()
-                        .addGroup(qtyRowLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(qtyRowLayout.createSequentialGroup()
-                                .addGap(6, 6, 6)
-                                .addComponent(lblQty))
-                            .addGroup(qtyRowLayout.createSequentialGroup()
-                                .addGap(9, 9, 9)
-                                .addComponent(txtQty, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addGap(0, 0, Short.MAX_VALUE))
+                        .addGap(6, 6, 6)
+                        .addComponent(lblQty))
                     .addGroup(qtyRowLayout.createSequentialGroup()
-                        .addGap(7, 7, 7)
-                        .addComponent(btnPreview, javax.swing.GroupLayout.PREFERRED_SIZE, 32, Short.MAX_VALUE)))
-                .addContainerGap())
+                        .addGap(1, 1, 1)
+                        .addGroup(qtyRowLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(txtQty, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnPreview))))
+                .addContainerGap(14, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout optionsCardLayout = new javax.swing.GroupLayout(optionsCard);
@@ -489,7 +485,6 @@ public class CustomizeDrinkFrame extends javax.swing.JFrame {
     private void optionChangedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_optionChangedActionPerformed
         refreshLivePrice(false);
     }//GEN-LAST:event_optionChangedActionPerformed
-
     private void btnPreviewActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPreviewActionPerformed
         refreshLivePrice(true);
     }//GEN-LAST:event_btnPreviewActionPerformed

@@ -115,12 +115,11 @@ public class RegisterFrame extends javax.swing.JFrame {
         }
         else if (User.isUsernameTaken(u)) {
             JOptionPane.showMessageDialog(this,"Username is already taken. Choose another one.");
-             
-        } else if (p1.length() < 4) {
+                     } else if (p1.length() < 4) {
               JOptionPane.showMessageDialog(this,"Password must be at least 4 characters.");
         
        }else if (!User.isValidPhone(ph)) {
-              JOptionPane.showMessageDialog(this,"Phone number must contain digits only (8 to 15 digits).");
+              JOptionPane.showMessageDialog(this,"Phone number must contain digits only.");
        
         }else if (ad.length() < 5) {
               JOptionPane.showMessageDialog(this,"Please enter a valid delivery address.");
@@ -128,8 +127,7 @@ public class RegisterFrame extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this,
                     "Account created successfully for " + u + "!\nYou can now login.",
                     "Success", JOptionPane.INFORMATION_MESSAGE);
-            Customer newCustomer = new Customer(u, p1, ph, ad);
-        users.add(newCustomer);  
+                    users.add(new Customer(u, p1, ph, ad));  
         dispose();
             new LoginFrame().setVisible(true);
         }
@@ -139,7 +137,7 @@ public class RegisterFrame extends javax.swing.JFrame {
 
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
         dispose();
-        new LoginFrame().setVisible(true);
+        new WelcomeFrame().setVisible(true);
     }//GEN-LAST:event_btnBackActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

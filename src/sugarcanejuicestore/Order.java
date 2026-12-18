@@ -85,7 +85,7 @@ public class Order {
     }
 
     public double calculatePrice() {
-        return totalPrice+ Main.deliveryfees;
+        return totalPrice + Main.deliveryfees;
     }
 
     public String getSummary() {
@@ -96,6 +96,7 @@ public class Order {
     public String toString() {
         return getSummary();
     }
+    
     public static Order findOrderById(int orderId) {
         for (int i = 0; i < allOrders.size(); i++) {
             if (allOrders.get(i).getOrderId() == orderId) {
