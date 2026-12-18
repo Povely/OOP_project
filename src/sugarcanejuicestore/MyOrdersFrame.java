@@ -73,7 +73,6 @@ public class MyOrdersFrame extends javax.swing.JFrame {
         listOrders = new javax.swing.JList<>();
         detailsScrollPane = new javax.swing.JScrollPane();
         areaDetails = new javax.swing.JTextArea();
-        southPanel = new javax.swing.JPanel();
         btnTrack = new javax.swing.JButton();
         btnBack = new javax.swing.JButton();
 
@@ -84,12 +83,12 @@ public class MyOrdersFrame extends javax.swing.JFrame {
         headerPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(16, 24, 16, 24));
         headerPanel.setLayout(new java.awt.GridLayout(2, 1, 0, 2));
 
-        lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         lblTitle.setForeground(new java.awt.Color(255, 255, 255));
         lblTitle.setText("My Order History");
         headerPanel.add(lblTitle);
 
-        lblSubtitle.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        lblSubtitle.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         lblSubtitle.setForeground(new java.awt.Color(209, 237, 216));
         lblSubtitle.setText("View your order history and select an order to track its live status");
         headerPanel.add(lblSubtitle);
@@ -116,10 +115,8 @@ public class MyOrdersFrame extends javax.swing.JFrame {
         areaDetails.setWrapStyleWord(true);
         detailsScrollPane.setViewportView(areaDetails);
 
-        southPanel.setOpaque(false);
-
-        btnTrack.setBackground(new java.awt.Color(38, 159, 154));
-        btnTrack.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnTrack.setBackground(new java.awt.Color(0, 153, 153));
+        btnTrack.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnTrack.setForeground(new java.awt.Color(255, 255, 255));
         btnTrack.setText("Track Selected Order");
         btnTrack.addActionListener(new java.awt.event.ActionListener() {
@@ -129,7 +126,7 @@ public class MyOrdersFrame extends javax.swing.JFrame {
         });
 
         btnBack.setBackground(new java.awt.Color(72, 189, 176));
-        btnBack.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnBack.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnBack.setForeground(new java.awt.Color(255, 255, 255));
         btnBack.setText("Back to Home");
         btnBack.addActionListener(new java.awt.event.ActionListener() {
@@ -138,41 +135,21 @@ public class MyOrdersFrame extends javax.swing.JFrame {
             }
         });
 
-        javax.swing.GroupLayout southPanelLayout = new javax.swing.GroupLayout(southPanel);
-        southPanel.setLayout(southPanelLayout);
-        southPanelLayout.setHorizontalGroup(
-            southPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(southPanelLayout.createSequentialGroup()
-                .addGap(229, 229, 229)
-                .addComponent(btnTrack, javax.swing.GroupLayout.PREFERRED_SIZE, 177, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(115, 115, 115)
-                .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 133, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
-        );
-        southPanelLayout.setVerticalGroup(
-            southPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(southPanelLayout.createSequentialGroup()
-                .addGap(5, 5, 5)
-                .addGroup(southPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnTrack, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(5, 5, 5))
-        );
-
         javax.swing.GroupLayout mainPanelLayout = new javax.swing.GroupLayout(mainPanel);
         mainPanel.setLayout(mainPanelLayout);
         mainPanelLayout.setHorizontalGroup(
             mainPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(mainPanelLayout.createSequentialGroup()
-                .addGroup(mainPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(mainPanelLayout.createSequentialGroup()
-                        .addComponent(scrollPane, javax.swing.GroupLayout.PREFERRED_SIZE, 540, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(detailsScrollPane, javax.swing.GroupLayout.PREFERRED_SIZE, 448, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(mainPanelLayout.createSequentialGroup()
-                        .addGap(67, 67, 67)
-                        .addComponent(southPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addComponent(scrollPane, javax.swing.GroupLayout.PREFERRED_SIZE, 540, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(detailsScrollPane, javax.swing.GroupLayout.PREFERRED_SIZE, 448, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, Short.MAX_VALUE))
+            .addGroup(mainPanelLayout.createSequentialGroup()
+                .addGap(274, 274, 274)
+                .addComponent(btnTrack, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(112, 112, 112)
+                .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 133, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         mainPanelLayout.setVerticalGroup(
             mainPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -180,9 +157,10 @@ public class MyOrdersFrame extends javax.swing.JFrame {
                 .addGroup(mainPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(scrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 425, Short.MAX_VALUE)
                     .addComponent(detailsScrollPane))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(southPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 9, Short.MAX_VALUE)
+                .addGroup(mainPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(btnTrack, javax.swing.GroupLayout.DEFAULT_SIZE, 46, Short.MAX_VALUE)
+                    .addComponent(btnBack, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
         );
 
         getContentPane().add(mainPanel, java.awt.BorderLayout.CENTER);
@@ -226,6 +204,5 @@ public class MyOrdersFrame extends javax.swing.JFrame {
     private javax.swing.JList<String> listOrders;
     private javax.swing.JPanel mainPanel;
     private javax.swing.JScrollPane scrollPane;
-    private javax.swing.JPanel southPanel;
     // End of variables declaration//GEN-END:variables
 }

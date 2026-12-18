@@ -52,12 +52,12 @@ public class AdminAllOrdersFrame extends javax.swing.JFrame {
         headerPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(16, 24, 16, 24));
         headerPanel.setLayout(new java.awt.GridLayout(2, 1, 0, 2));
 
-        lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         lblTitle.setForeground(new java.awt.Color(255, 255, 255));
         lblTitle.setText("All Customer Orders");
         headerPanel.add(lblTitle);
 
-        lblSubtitle.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        lblSubtitle.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         lblSubtitle.setForeground(new java.awt.Color(209, 237, 216));
         lblSubtitle.setText("Filter by status or select an order to update");
         headerPanel.add(lblSubtitle);
@@ -70,13 +70,14 @@ public class AdminAllOrdersFrame extends javax.swing.JFrame {
         topCard.setBackground(new java.awt.Color(255, 255, 255));
         topCard.setBorder(javax.swing.BorderFactory.createCompoundBorder(new javax.swing.border.LineBorder(new java.awt.Color(214, 228, 214), 1, true), javax.swing.BorderFactory.createEmptyBorder(8, 14, 8, 14)));
 
-        lblFilter.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblFilter.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lblFilter.setText("Filter Status:");
 
+        cbFilter.setFont(new java.awt.Font("Dialog", 0, 14)); // NOI18N
         cbFilter.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All", "Pending", "Preparing", "Delivered" }));
 
         btnFilter.setBackground(new java.awt.Color(38, 159, 154));
-        btnFilter.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnFilter.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnFilter.setForeground(new java.awt.Color(255, 255, 255));
         btnFilter.setText("Apply Filter");
         btnFilter.addActionListener(new java.awt.event.ActionListener() {
@@ -92,25 +93,21 @@ public class AdminAllOrdersFrame extends javax.swing.JFrame {
             .addGroup(topCardLayout.createSequentialGroup()
                 .addGap(10, 10, 10)
                 .addComponent(lblFilter)
-                .addGap(10, 10, 10)
+                .addGap(18, 18, 18)
                 .addComponent(cbFilter, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(51, 51, 51)
+                .addGap(39, 39, 39)
                 .addComponent(btnFilter)
                 .addContainerGap())
         );
         topCardLayout.setVerticalGroup(
             topCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(topCardLayout.createSequentialGroup()
-                .addGroup(topCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(topCardLayout.createSequentialGroup()
-                        .addGap(8, 8, 8)
-                        .addComponent(lblFilter))
-                    .addGroup(topCardLayout.createSequentialGroup()
-                        .addGap(7, 7, 7)
-                        .addGroup(topCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(cbFilter, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(btnFilter, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, topCardLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(topCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnFilter, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(cbFilter, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblFilter))
+                .addContainerGap())
         );
 
         mainPanel.add(topCard, java.awt.BorderLayout.NORTH);
@@ -123,7 +120,7 @@ public class AdminAllOrdersFrame extends javax.swing.JFrame {
         southPanel.setOpaque(false);
 
         btnUpdate.setBackground(new java.awt.Color(114, 201, 196));
-        btnUpdate.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnUpdate.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnUpdate.setForeground(new java.awt.Color(255, 255, 255));
         btnUpdate.setText("Update Selected Status");
         btnUpdate.addActionListener(new java.awt.event.ActionListener() {
@@ -133,7 +130,7 @@ public class AdminAllOrdersFrame extends javax.swing.JFrame {
         });
 
         btnBack.setBackground(new java.awt.Color(38, 159, 154));
-        btnBack.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnBack.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnBack.setForeground(new java.awt.Color(255, 255, 255));
         btnBack.setText("Back to Dashboard");
         btnBack.addActionListener(new java.awt.event.ActionListener() {
@@ -147,19 +144,20 @@ public class AdminAllOrdersFrame extends javax.swing.JFrame {
         southPanelLayout.setHorizontalGroup(
             southPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(southPanelLayout.createSequentialGroup()
-                .addGap(335, 335, 335)
+                .addGap(250, 250, 250)
                 .addComponent(btnUpdate)
-                .addGap(18, 18, 18)
-                .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(335, 335, 335))
+                .addGap(89, 89, 89)
+                .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
         );
         southPanelLayout.setVerticalGroup(
             southPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(southPanelLayout.createSequentialGroup()
-                .addGap(5, 5, 5)
-                .addGroup(southPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(btnBack, javax.swing.GroupLayout.DEFAULT_SIZE, 39, Short.MAX_VALUE)
-                    .addComponent(btnUpdate, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                .addContainerGap()
+                .addGroup(southPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnUpdate)
+                    .addComponent(btnBack, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         mainPanel.add(southPanel, java.awt.BorderLayout.SOUTH);

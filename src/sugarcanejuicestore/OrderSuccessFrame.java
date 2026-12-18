@@ -51,12 +51,12 @@ public class OrderSuccessFrame extends javax.swing.JFrame {
         headerPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(16, 24, 16, 24));
         headerPanel.setLayout(new java.awt.GridLayout(2, 1, 0, 2));
 
-        lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         lblTitle.setForeground(new java.awt.Color(255, 255, 255));
         lblTitle.setText("Order Placed Successfully!");
         headerPanel.add(lblTitle);
 
-        lblSubtitle.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        lblSubtitle.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lblSubtitle.setForeground(new java.awt.Color(209, 237, 216));
         lblSubtitle.setText("Your fresh sugarcane juice is being prepared!");
         headerPanel.add(lblSubtitle);
@@ -76,7 +76,7 @@ public class OrderSuccessFrame extends javax.swing.JFrame {
         southPanel.setOpaque(false);
 
         btnTrack.setBackground(new java.awt.Color(38, 159, 154));
-        btnTrack.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnTrack.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnTrack.setForeground(new java.awt.Color(255, 255, 255));
         btnTrack.setText("Track This Order");
         btnTrack.addActionListener(new java.awt.event.ActionListener() {
@@ -86,7 +86,7 @@ public class OrderSuccessFrame extends javax.swing.JFrame {
         });
 
         btnHome.setBackground(new java.awt.Color(72, 189, 176));
-        btnHome.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnHome.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnHome.setForeground(new java.awt.Color(255, 255, 255));
         btnHome.setText("Back to Home");
         btnHome.addActionListener(new java.awt.event.ActionListener() {
@@ -100,18 +100,18 @@ public class OrderSuccessFrame extends javax.swing.JFrame {
         southPanelLayout.setHorizontalGroup(
             southPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(southPanelLayout.createSequentialGroup()
-                .addGap(271, 271, 271)
+                .addGap(50, 50, 50)
                 .addComponent(btnTrack)
                 .addGap(110, 110, 110)
                 .addComponent(btnHome, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         southPanelLayout.setVerticalGroup(
             southPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(southPanelLayout.createSequentialGroup()
                 .addGap(5, 5, 5)
                 .addGroup(southPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(btnHome, javax.swing.GroupLayout.DEFAULT_SIZE, 35, Short.MAX_VALUE)
+                    .addComponent(btnHome, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(btnTrack, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
         );
 
@@ -121,7 +121,7 @@ public class OrderSuccessFrame extends javax.swing.JFrame {
             mainPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(scrollPane, javax.swing.GroupLayout.PREFERRED_SIZE, 1002, javax.swing.GroupLayout.PREFERRED_SIZE)
             .addGroup(mainPanelLayout.createSequentialGroup()
-                .addGap(50, 50, 50)
+                .addGap(225, 225, 225)
                 .addComponent(southPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
         mainPanelLayout.setVerticalGroup(

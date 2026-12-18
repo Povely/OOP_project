@@ -164,7 +164,7 @@ public class CustomizeDrinkFrame extends javax.swing.JFrame {
         lblSize.setText("Size:");
 
         buttonGroupSize.add(rbSmall);
-        rbSmall.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        rbSmall.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         rbSmall.setSelected(true);
         rbSmall.setText("Small (+0)");
         rbSmall.setOpaque(false);
@@ -175,7 +175,7 @@ public class CustomizeDrinkFrame extends javax.swing.JFrame {
         });
 
         buttonGroupSize.add(rbMedium);
-        rbMedium.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        rbMedium.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         rbMedium.setText("Medium (+5)");
         rbMedium.setOpaque(false);
         rbMedium.addActionListener(new java.awt.event.ActionListener() {
@@ -185,7 +185,7 @@ public class CustomizeDrinkFrame extends javax.swing.JFrame {
         });
 
         buttonGroupSize.add(rbLarge);
-        rbLarge.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        rbLarge.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         rbLarge.setText("Large (+10)");
         rbLarge.setOpaque(false);
         rbLarge.addActionListener(new java.awt.event.ActionListener() {
@@ -223,7 +223,7 @@ public class CustomizeDrinkFrame extends javax.swing.JFrame {
 
         addonsPanel.setOpaque(false);
 
-        cbMint.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        cbMint.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         cbMint.setText("Fresh Mint (+3 EGP)");
         cbMint.setOpaque(false);
         cbMint.addActionListener(new java.awt.event.ActionListener() {
@@ -232,7 +232,7 @@ public class CustomizeDrinkFrame extends javax.swing.JFrame {
             }
         });
 
-        cbLemon.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        cbLemon.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         cbLemon.setText("Fresh Lemon (+2 EGP)");
         cbLemon.setOpaque(false);
         cbLemon.addActionListener(new java.awt.event.ActionListener() {
@@ -241,7 +241,7 @@ public class CustomizeDrinkFrame extends javax.swing.JFrame {
             }
         });
 
-        cbMilk.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        cbMilk.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         cbMilk.setText("Fresh Milk (+6 EGP)");
         cbMilk.setOpaque(false);
         cbMilk.addActionListener(new java.awt.event.ActionListener() {
@@ -250,7 +250,7 @@ public class CustomizeDrinkFrame extends javax.swing.JFrame {
             }
         });
 
-        cbIce.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        cbIce.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         cbIce.setText("Extra Ice (+1 EGP)");
         cbIce.setOpaque(false);
         cbIce.addActionListener(new java.awt.event.ActionListener() {
@@ -313,6 +313,7 @@ public class CustomizeDrinkFrame extends javax.swing.JFrame {
         lblQty.setText("Quantity:");
 
         txtQty.setColumns(6);
+        txtQty.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
         txtQty.setText("1");
 
         btnPreview.setBackground(new java.awt.Color(72, 189, 176));
@@ -334,7 +335,7 @@ public class CustomizeDrinkFrame extends javax.swing.JFrame {
                 .addComponent(lblQty)
                 .addGap(10, 10, 10)
                 .addComponent(txtQty, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 27, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(btnPreview)
                 .addContainerGap())
         );
@@ -353,7 +354,7 @@ public class CustomizeDrinkFrame extends javax.swing.JFrame {
                         .addGap(0, 0, Short.MAX_VALUE))
                     .addGroup(qtyRowLayout.createSequentialGroup()
                         .addGap(7, 7, 7)
-                        .addComponent(btnPreview, javax.swing.GroupLayout.DEFAULT_SIZE, 32, Short.MAX_VALUE)))
+                        .addComponent(btnPreview, javax.swing.GroupLayout.PREFERRED_SIZE, 32, Short.MAX_VALUE)))
                 .addContainerGap())
         );
 

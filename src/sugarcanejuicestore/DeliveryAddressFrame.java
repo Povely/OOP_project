@@ -10,10 +10,7 @@ public class DeliveryAddressFrame extends javax.swing.JFrame {
         initComponents();
     
     }
-
-    
-
-    private boolean parseAndDisplayTokens() {
+ private boolean DisplayTokens() {
         String raw = txtAddress.getText().trim();
         StringTokenizer st = new StringTokenizer(raw, ",");
         int count = st.countTokens();
@@ -25,7 +22,7 @@ public class DeliveryAddressFrame extends javax.swing.JFrame {
         }
         return count >= 2;
     }
-
+ 
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -51,12 +48,12 @@ public class DeliveryAddressFrame extends javax.swing.JFrame {
         headerPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(16, 24, 16, 24));
         headerPanel.setLayout(new java.awt.GridLayout(2, 1, 0, 2));
 
-        lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         lblTitle.setForeground(new java.awt.Color(255, 255, 255));
         lblTitle.setText("Delivery Address");
         headerPanel.add(lblTitle);
 
-        lblSubtitle.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        lblSubtitle.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lblSubtitle.setForeground(new java.awt.Color(209, 237, 216));
         lblSubtitle.setText("Format: City, District/Street, Building (separated by commas)");
         headerPanel.add(lblSubtitle);
@@ -72,7 +69,7 @@ public class DeliveryAddressFrame extends javax.swing.JFrame {
         lblAddr.setText("Full Address:");
 
         btnParse.setBackground(new java.awt.Color(38, 159, 154));
-        btnParse.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnParse.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnParse.setForeground(new java.awt.Color(255, 255, 255));
         btnParse.setText("Verify Parts");
         btnParse.addActionListener(new java.awt.event.ActionListener() {
@@ -86,8 +83,9 @@ public class DeliveryAddressFrame extends javax.swing.JFrame {
         topCardLayout.setHorizontalGroup(
             topCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(topCardLayout.createSequentialGroup()
+                .addContainerGap()
                 .addComponent(lblAddr)
-                .addGap(10, 10, 10)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(txtAddress, javax.swing.GroupLayout.PREFERRED_SIZE, 767, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnParse, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -95,12 +93,12 @@ public class DeliveryAddressFrame extends javax.swing.JFrame {
         );
         topCardLayout.setVerticalGroup(
             topCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(btnParse, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(topCardLayout.createSequentialGroup()
-                .addGroup(topCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblAddr, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtAddress, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(0, 0, Short.MAX_VALUE))
+                .addGroup(topCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtAddress, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnParse, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(lblAddr, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(0, 8, Short.MAX_VALUE))
         );
 
         areaTokens.setEditable(false);
@@ -112,7 +110,7 @@ public class DeliveryAddressFrame extends javax.swing.JFrame {
         southPanel.setOpaque(false);
 
         btnNext.setBackground(new java.awt.Color(114, 201, 196));
-        btnNext.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnNext.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnNext.setForeground(new java.awt.Color(255, 255, 255));
         btnNext.setText("Next: Payment Method");
         btnNext.addActionListener(new java.awt.event.ActionListener() {
@@ -122,7 +120,7 @@ public class DeliveryAddressFrame extends javax.swing.JFrame {
         });
 
         btnBack.setBackground(new java.awt.Color(72, 189, 176));
-        btnBack.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnBack.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnBack.setForeground(new java.awt.Color(255, 255, 255));
         btnBack.setText("Back to Cart");
         btnBack.addActionListener(new java.awt.event.ActionListener() {
@@ -137,9 +135,9 @@ public class DeliveryAddressFrame extends javax.swing.JFrame {
             southPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(southPanelLayout.createSequentialGroup()
                 .addGap(176, 176, 176)
-                .addComponent(btnNext, javax.swing.GroupLayout.PREFERRED_SIZE, 191, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnNext, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGap(159, 159, 159)
-                .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnBack, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
         );
         southPanelLayout.setVerticalGroup(
@@ -147,7 +145,7 @@ public class DeliveryAddressFrame extends javax.swing.JFrame {
             .addGroup(southPanelLayout.createSequentialGroup()
                 .addGap(5, 5, 5)
                 .addGroup(southPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(btnBack, javax.swing.GroupLayout.DEFAULT_SIZE, 40, Short.MAX_VALUE)
+                    .addComponent(btnBack, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(btnNext, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
         );
 
@@ -179,15 +177,15 @@ public class DeliveryAddressFrame extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(mainPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 1090, Short.MAX_VALUE)
+            .addComponent(mainPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 1091, Short.MAX_VALUE)
             .addComponent(headerPanel, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(headerPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, 0)
-                .addComponent(mainPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 531, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(mainPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 552, Short.MAX_VALUE))
         );
 
         pack();
@@ -195,11 +193,11 @@ public class DeliveryAddressFrame extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnParseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnParseActionPerformed
-        parseAndDisplayTokens();
+        DisplayTokens();
     }//GEN-LAST:event_btnParseActionPerformed
 
     private void btnNextActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNextActionPerformed
-        if (!parseAndDisplayTokens()) {
+        if (!DisplayTokens()) {
             JOptionPane.showMessageDialog(this,
                     "Please enter at least City and Street separated by a comma (,).",
                     "Address Format", JOptionPane.WARNING_MESSAGE);

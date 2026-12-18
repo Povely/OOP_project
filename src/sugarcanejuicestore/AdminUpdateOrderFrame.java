@@ -74,12 +74,12 @@ public class AdminUpdateOrderFrame extends javax.swing.JFrame {
         headerPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(16, 24, 16, 24));
         headerPanel.setLayout(new java.awt.GridLayout(2, 1, 0, 2));
 
-        lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         lblTitle.setForeground(new java.awt.Color(255, 255, 255));
         lblTitle.setText("Update Order Status");
         headerPanel.add(lblTitle);
 
-        lblSubtitle.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        lblSubtitle.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lblSubtitle.setForeground(new java.awt.Color(209, 237, 216));
         lblSubtitle.setText("Select an order and change its preparation/delivery status");
         headerPanel.add(lblSubtitle);
@@ -111,18 +111,18 @@ public class AdminUpdateOrderFrame extends javax.swing.JFrame {
         statusRow.setOpaque(false);
 
         buttonGroupStatus.add(rbPending);
-        rbPending.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        rbPending.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         rbPending.setSelected(true);
         rbPending.setText("Pending");
         rbPending.setOpaque(false);
 
         buttonGroupStatus.add(rbPreparing);
-        rbPreparing.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        rbPreparing.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         rbPreparing.setText("Preparing");
         rbPreparing.setOpaque(false);
 
         buttonGroupStatus.add(rbDelivered);
-        rbDelivered.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        rbDelivered.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         rbDelivered.setText("Delivered");
         rbDelivered.setOpaque(false);
 
@@ -172,7 +172,7 @@ public class AdminUpdateOrderFrame extends javax.swing.JFrame {
         southPanel.setOpaque(false);
 
         btnSave.setBackground(new java.awt.Color(114, 201, 196));
-        btnSave.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnSave.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnSave.setForeground(new java.awt.Color(255, 255, 255));
         btnSave.setText("Save New Status");
         btnSave.addActionListener(new java.awt.event.ActionListener() {
@@ -182,7 +182,7 @@ public class AdminUpdateOrderFrame extends javax.swing.JFrame {
         });
 
         btnBack.setBackground(new java.awt.Color(72, 189, 176));
-        btnBack.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnBack.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnBack.setForeground(new java.awt.Color(255, 255, 255));
         btnBack.setText("Back to Dashboard");
         btnBack.addActionListener(new java.awt.event.ActionListener() {
@@ -196,10 +196,10 @@ public class AdminUpdateOrderFrame extends javax.swing.JFrame {
         southPanelLayout.setHorizontalGroup(
             southPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(southPanelLayout.createSequentialGroup()
-                .addGap(174, 174, 174)
-                .addComponent(btnSave)
-                .addGap(195, 195, 195)
-                .addComponent(btnBack)
+                .addGap(160, 160, 160)
+                .addComponent(btnSave, javax.swing.GroupLayout.PREFERRED_SIZE, 179, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 169, Short.MAX_VALUE)
+                .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 211, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
         southPanelLayout.setVerticalGroup(
@@ -207,7 +207,7 @@ public class AdminUpdateOrderFrame extends javax.swing.JFrame {
             .addGroup(southPanelLayout.createSequentialGroup()
                 .addGap(5, 5, 5)
                 .addGroup(southPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(btnBack, javax.swing.GroupLayout.DEFAULT_SIZE, 39, Short.MAX_VALUE)
+                    .addComponent(btnBack, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(btnSave, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
         );
 
@@ -218,7 +218,7 @@ public class AdminUpdateOrderFrame extends javax.swing.JFrame {
             .addComponent(topCard, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
             .addComponent(scrollPane, javax.swing.GroupLayout.PREFERRED_SIZE, 1006, javax.swing.GroupLayout.PREFERRED_SIZE)
             .addGroup(mainPanelLayout.createSequentialGroup()
-                .addGap(100, 100, 100)
+                .addGap(73, 73, 73)
                 .addComponent(southPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
         mainPanelLayout.setVerticalGroup(

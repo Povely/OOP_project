@@ -26,6 +26,7 @@ public class AboutStoreFrame extends javax.swing.JFrame {
 
         txtInfo.setEditable(false);
         txtInfo.setColumns(20);
+        txtInfo.setFont(new java.awt.Font("Monospaced", 0, 18)); // NOI18N
         txtInfo.setLineWrap(true);
         txtInfo.setRows(5);
         txtInfo.setText("Welcome to Qasab Express!\n\nWe press fresh Upper Egypt sugarcane every single minute to guarantee pure natural taste.\n\nWhat we offer:\n - Classic Fresh Sugarcane Cups (Small, Medium, Large)\n - Creative Mixes (Milk, Fresh Mint, Lemon, Mango, Banana)\n - Sealed 1L & 2L Family Bottles for events and homes\n\nWorking Hours: Daily from 10:00 AM to 2:00 AM\nMain Branch: Nasr City, Cairo\nHotline: 19099");

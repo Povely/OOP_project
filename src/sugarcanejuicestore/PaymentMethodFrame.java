@@ -36,12 +36,12 @@ public class PaymentMethodFrame extends javax.swing.JFrame {
         headerPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(16, 24, 16, 24));
         headerPanel.setLayout(new java.awt.GridLayout(2, 1, 0, 2));
 
-        lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         lblTitle.setForeground(new java.awt.Color(255, 255, 255));
         lblTitle.setText("Choose Payment Method");
         headerPanel.add(lblTitle);
 
-        lblSubtitle.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        lblSubtitle.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         lblSubtitle.setForeground(new java.awt.Color(209, 237, 216));
         lblSubtitle.setText("Select how you would like to pay for your order");
         headerPanel.add(lblSubtitle);
@@ -60,25 +60,25 @@ public class PaymentMethodFrame extends javax.swing.JFrame {
         optionsGrid.setLayout(new java.awt.GridLayout(5, 1, 0, 8));
 
         buttonGroupPayment.add(rbCash);
-        rbCash.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        rbCash.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         rbCash.setSelected(true);
         rbCash.setText("Cash on Delivery");
         rbCash.setOpaque(false);
         optionsGrid.add(rbCash);
 
         buttonGroupPayment.add(rbCard);
-        rbCard.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        rbCard.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         rbCard.setText("Credit / Debit Card");
         rbCard.setOpaque(false);
         optionsGrid.add(rbCard);
 
         buttonGroupPayment.add(rbWallet);
-        rbWallet.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        rbWallet.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         rbWallet.setText("Mobile Wallet (Vodafone Cash / InstaPay)");
         rbWallet.setOpaque(false);
         optionsGrid.add(rbWallet);
 
-        lblRef.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblRef.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lblRef.setText("Card Last 4 Digits / Wallet Number (if not Cash):");
         optionsGrid.add(lblRef);
         optionsGrid.add(txtReference);
@@ -86,7 +86,7 @@ public class PaymentMethodFrame extends javax.swing.JFrame {
         southBtns.setOpaque(false);
 
         btnNext.setBackground(new java.awt.Color(38, 159, 154));
-        btnNext.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnNext.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnNext.setForeground(new java.awt.Color(255, 255, 255));
         btnNext.setText("Review Order");
         btnNext.addActionListener(new java.awt.event.ActionListener() {
@@ -96,7 +96,7 @@ public class PaymentMethodFrame extends javax.swing.JFrame {
         });
 
         btnBack.setBackground(new java.awt.Color(72, 189, 176));
-        btnBack.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnBack.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnBack.setForeground(new java.awt.Color(255, 255, 255));
         btnBack.setText("Back");
         btnBack.addActionListener(new java.awt.event.ActionListener() {
@@ -111,10 +111,10 @@ public class PaymentMethodFrame extends javax.swing.JFrame {
             southBtnsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(southBtnsLayout.createSequentialGroup()
                 .addGap(101, 101, 101)
-                .addComponent(btnNext, javax.swing.GroupLayout.PREFERRED_SIZE, 157, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnNext, javax.swing.GroupLayout.DEFAULT_SIZE, 222, Short.MAX_VALUE)
                 .addGap(110, 110, 110)
-                .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 82, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(117, Short.MAX_VALUE))
+                .addComponent(btnBack, javax.swing.GroupLayout.DEFAULT_SIZE, 148, Short.MAX_VALUE)
+                .addContainerGap(90, Short.MAX_VALUE))
         );
         southBtnsLayout.setVerticalGroup(
             southBtnsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -123,8 +123,8 @@ public class PaymentMethodFrame extends javax.swing.JFrame {
                 .addGroup(southBtnsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(southBtnsLayout.createSequentialGroup()
                         .addGap(2, 2, 2)
-                        .addComponent(btnBack, javax.swing.GroupLayout.DEFAULT_SIZE, 39, Short.MAX_VALUE))
-                    .addComponent(btnNext, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addComponent(btnBack))
+                    .addComponent(btnNext))
                 .addContainerGap())
         );
 
@@ -136,7 +136,7 @@ public class PaymentMethodFrame extends javax.swing.JFrame {
                 .addComponent(optionsGrid, javax.swing.GroupLayout.PREFERRED_SIZE, 928, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, Short.MAX_VALUE))
             .addGroup(cardPanelLayout.createSequentialGroup()
-                .addGap(171, 171, 171)
+                .addGap(88, 88, 88)
                 .addComponent(southBtns, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
@@ -144,7 +144,7 @@ public class PaymentMethodFrame extends javax.swing.JFrame {
             cardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(cardPanelLayout.createSequentialGroup()
                 .addComponent(optionsGrid, javax.swing.GroupLayout.PREFERRED_SIZE, 378, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(33, 33, 33)
                 .addComponent(southBtns, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );

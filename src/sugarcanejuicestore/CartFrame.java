@@ -1,8 +1,7 @@
 package sugarcanejuicestore;
 
-import java.awt.Color;
 import javax.swing.JOptionPane;
-import javax.swing.border.LineBorder;
+
 
 public class CartFrame extends javax.swing.JFrame {
 
@@ -16,7 +15,7 @@ public class CartFrame extends javax.swing.JFrame {
     private void refreshCart() {
         String[] arr = new String[Main.currentCart.size()];
         for (int i = 0; i < Main.currentCart.size(); i++) {
-            arr[i] = (i + 1) + ") " + Main.currentCart.get(i).toString();
+            arr[i] = (i + 1) + ") " + Main.currentCart.get(i).getSummary();
         }
         listCart.setListData(arr);
 
@@ -54,12 +53,12 @@ public class CartFrame extends javax.swing.JFrame {
         headerPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(16, 24, 16, 24));
         headerPanel.setLayout(new java.awt.GridLayout(2, 1, 0, 2));
 
-        lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         lblTitle.setForeground(new java.awt.Color(255, 255, 255));
         lblTitle.setText("Your Shopping Cart");
         headerPanel.add(lblTitle);
 
-        lblSubtitle.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        lblSubtitle.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lblSubtitle.setForeground(new java.awt.Color(209, 237, 216));
         lblSubtitle.setText("Review items, apply a promo code, or proceed to delivery");
         headerPanel.add(lblSubtitle);
@@ -67,21 +66,22 @@ public class CartFrame extends javax.swing.JFrame {
         mainPanel.setBackground(new java.awt.Color(255, 246, 229));
         mainPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(18, 22, 18, 22));
 
+        listCart.setFont(new java.awt.Font("Dialog", 0, 14)); // NOI18N
         listCart.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         scrollPane.setViewportView(listCart);
 
         southCard.setBackground(new java.awt.Color(255, 255, 255));
         southCard.setBorder(javax.swing.BorderFactory.createCompoundBorder(new javax.swing.border.LineBorder(new java.awt.Color(214, 228, 214), 1, true), javax.swing.BorderFactory.createEmptyBorder(12, 16, 12, 16)));
 
-        lblSummary.setFont(new java.awt.Font("Segoe UI", 1, 15)); // NOI18N
+        lblSummary.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lblSummary.setForeground(new java.awt.Color(27, 94, 58));
         lblSummary.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblSummary.setText("Subtotal: 0 EGP | Final Total: 0 EGP");
 
         btnsRow.setOpaque(false);
 
-        btnRemove.setBackground(new java.awt.Color(38, 159, 154));
-        btnRemove.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnRemove.setBackground(new java.awt.Color(0, 153, 153));
+        btnRemove.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnRemove.setForeground(new java.awt.Color(255, 255, 255));
         btnRemove.setText("Remove Selected");
         btnRemove.addActionListener(new java.awt.event.ActionListener() {
@@ -90,8 +90,8 @@ public class CartFrame extends javax.swing.JFrame {
             }
         });
 
-        btnClear.setBackground(new java.awt.Color(114, 201, 196));
-        btnClear.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnClear.setBackground(new java.awt.Color(0, 153, 153));
+        btnClear.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnClear.setForeground(new java.awt.Color(255, 255, 255));
         btnClear.setText("Clear Cart");
         btnClear.addActionListener(new java.awt.event.ActionListener() {
@@ -100,8 +100,8 @@ public class CartFrame extends javax.swing.JFrame {
             }
         });
 
-        btnPromo.setBackground(new java.awt.Color(72, 189, 176));
-        btnPromo.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnPromo.setBackground(new java.awt.Color(0, 153, 153));
+        btnPromo.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnPromo.setForeground(new java.awt.Color(255, 255, 255));
         btnPromo.setText("Promo Code");
         btnPromo.addActionListener(new java.awt.event.ActionListener() {
@@ -111,7 +111,7 @@ public class CartFrame extends javax.swing.JFrame {
         });
 
         btnCheckout.setBackground(new java.awt.Color(38, 159, 154));
-        btnCheckout.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnCheckout.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnCheckout.setForeground(new java.awt.Color(255, 255, 255));
         btnCheckout.setText("Checkout");
         btnCheckout.addActionListener(new java.awt.event.ActionListener() {
@@ -120,8 +120,9 @@ public class CartFrame extends javax.swing.JFrame {
             }
         });
 
-        btnShop.setBackground(new java.awt.Color(114, 201, 196));
-        btnShop.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnShop.setBackground(new java.awt.Color(0, 153, 153));
+        btnShop.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        btnShop.setForeground(new java.awt.Color(255, 255, 255));
         btnShop.setText("Add More Drinks");
         btnShop.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -129,8 +130,8 @@ public class CartFrame extends javax.swing.JFrame {
             }
         });
 
-        btnBack.setBackground(new java.awt.Color(72, 189, 176));
-        btnBack.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnBack.setBackground(new java.awt.Color(0, 153, 153));
+        btnBack.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnBack.setForeground(new java.awt.Color(255, 255, 255));
         btnBack.setText("Home");
         btnBack.addActionListener(new java.awt.event.ActionListener() {
@@ -163,7 +164,7 @@ public class CartFrame extends javax.swing.JFrame {
             .addGroup(btnsRowLayout.createSequentialGroup()
                 .addGap(2, 2, 2)
                 .addGroup(btnsRowLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(btnBack, javax.swing.GroupLayout.DEFAULT_SIZE, 38, Short.MAX_VALUE)
+                    .addComponent(btnBack, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(btnShop, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(btnPromo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(btnClear, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -196,8 +197,10 @@ public class CartFrame extends javax.swing.JFrame {
         mainPanel.setLayout(mainPanelLayout);
         mainPanelLayout.setHorizontalGroup(
             mainPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(scrollPane, javax.swing.GroupLayout.PREFERRED_SIZE, 1082, javax.swing.GroupLayout.PREFERRED_SIZE)
-            .addComponent(southCard, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addGroup(mainPanelLayout.createSequentialGroup()
+                .addComponent(southCard, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
+            .addComponent(scrollPane)
         );
         mainPanelLayout.setVerticalGroup(
             mainPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)

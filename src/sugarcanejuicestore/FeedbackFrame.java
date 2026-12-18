@@ -50,12 +50,12 @@ public class FeedbackFrame extends javax.swing.JFrame {
         headerPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(16, 24, 16, 24));
         headerPanel.setLayout(new java.awt.GridLayout(2, 1, 0, 2));
 
-        lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         lblTitle.setForeground(new java.awt.Color(255, 255, 255));
         lblTitle.setText("Rate Our Sugarcane Drinks");
         headerPanel.add(lblTitle);
 
-        lblSubtitle.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        lblSubtitle.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lblSubtitle.setForeground(new java.awt.Color(209, 237, 216));
         lblSubtitle.setText("Share your review so our team can serve you better");
         headerPanel.add(lblSubtitle);
@@ -71,12 +71,12 @@ public class FeedbackFrame extends javax.swing.JFrame {
         fieldsGrid.setOpaque(false);
         fieldsGrid.setLayout(new java.awt.GridLayout(3, 2, 12, 10));
 
-        lblDrink.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblDrink.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lblDrink.setText("Select Drink:");
         fieldsGrid.add(lblDrink);
         fieldsGrid.add(cbDrinks);
 
-        lblRate.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblRate.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lblRate.setText("Rating (1-5):");
         fieldsGrid.add(lblRate);
 
@@ -88,7 +88,7 @@ public class FeedbackFrame extends javax.swing.JFrame {
         sliderRate.setPaintTicks(true);
         fieldsGrid.add(sliderRate);
 
-        lblComment.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblComment.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lblComment.setText("Comment:");
         fieldsGrid.add(lblComment);
 
@@ -103,7 +103,7 @@ public class FeedbackFrame extends javax.swing.JFrame {
         btnRow.setOpaque(false);
 
         btnSubmit.setBackground(new java.awt.Color(38, 159, 154));
-        btnSubmit.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnSubmit.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnSubmit.setForeground(new java.awt.Color(255, 255, 255));
         btnSubmit.setText("Submit Feedback");
         btnSubmit.addActionListener(new java.awt.event.ActionListener() {
@@ -113,7 +113,7 @@ public class FeedbackFrame extends javax.swing.JFrame {
         });
 
         btnBack.setBackground(new java.awt.Color(72, 189, 176));
-        btnBack.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnBack.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnBack.setForeground(new java.awt.Color(255, 255, 255));
         btnBack.setText("Back to Home");
         btnBack.addActionListener(new java.awt.event.ActionListener() {
@@ -128,9 +128,9 @@ public class FeedbackFrame extends javax.swing.JFrame {
             btnRowLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(btnRowLayout.createSequentialGroup()
                 .addGap(98, 98, 98)
-                .addComponent(btnSubmit, javax.swing.GroupLayout.PREFERRED_SIZE, 159, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnSubmit, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGap(226, 226, 226)
-                .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 133, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnBack, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
         );
         btnRowLayout.setVerticalGroup(
@@ -138,7 +138,7 @@ public class FeedbackFrame extends javax.swing.JFrame {
             .addGroup(btnRowLayout.createSequentialGroup()
                 .addGap(2, 2, 2)
                 .addGroup(btnRowLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(btnBack, javax.swing.GroupLayout.DEFAULT_SIZE, 39, Short.MAX_VALUE)
+                    .addComponent(btnBack, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(btnSubmit, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
         );
 
@@ -181,7 +181,7 @@ public class FeedbackFrame extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addComponent(headerPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(mainPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 505, Short.MAX_VALUE))
+                .addComponent(mainPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 495, Short.MAX_VALUE))
         );
 
         pack();

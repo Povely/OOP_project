@@ -15,7 +15,6 @@ public class PromoCodeFrame extends javax.swing.JFrame {
 
         headerPanel = new javax.swing.JPanel();
         lblTitle = new javax.swing.JLabel();
-        lblSubtitle = new javax.swing.JLabel();
         mainPanel = new javax.swing.JPanel();
         cardPanel = new javax.swing.JPanel();
         inputRow = new javax.swing.JPanel();
@@ -32,17 +31,12 @@ public class PromoCodeFrame extends javax.swing.JFrame {
 
         headerPanel.setBackground(new java.awt.Color(27, 94, 58));
         headerPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(16, 24, 16, 24));
-        headerPanel.setLayout(new java.awt.GridLayout(2, 1, 0, 2));
+        headerPanel.setLayout(new java.awt.GridLayout(1, 1, 0, 2));
 
-        lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         lblTitle.setForeground(new java.awt.Color(255, 255, 255));
         lblTitle.setText("Promo Code & Discounts");
         headerPanel.add(lblTitle);
-
-        lblSubtitle.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
-        lblSubtitle.setForeground(new java.awt.Color(209, 237, 216));
-        lblSubtitle.setText("Try active codes like QASAB10 or FRESH20");
-        headerPanel.add(lblSubtitle);
 
         mainPanel.setBackground(new java.awt.Color(255, 246, 229));
         mainPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(24, 36, 24, 36));
@@ -68,7 +62,7 @@ public class PromoCodeFrame extends javax.swing.JFrame {
                 .addContainerGap()
                 .addComponent(lblCode, javax.swing.GroupLayout.PREFERRED_SIZE, 167, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(60, 60, 60)
-                .addComponent(txtCode, javax.swing.GroupLayout.PREFERRED_SIZE, 224, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txtCode, javax.swing.GroupLayout.PREFERRED_SIZE, 648, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
         inputRowLayout.setVerticalGroup(
@@ -83,7 +77,7 @@ public class PromoCodeFrame extends javax.swing.JFrame {
 
         cardPanel.add(inputRow);
 
-        lblActive.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblActive.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lblActive.setForeground(new java.awt.Color(27, 94, 58));
         lblActive.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblActive.setText("Current Discount: 0.0%");
@@ -92,7 +86,7 @@ public class PromoCodeFrame extends javax.swing.JFrame {
         btnsRow.setOpaque(false);
 
         btnApply.setBackground(new java.awt.Color(38, 159, 154));
-        btnApply.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnApply.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnApply.setForeground(new java.awt.Color(255, 255, 255));
         btnApply.setText("Apply Code");
         btnApply.addActionListener(new java.awt.event.ActionListener() {
@@ -102,7 +96,7 @@ public class PromoCodeFrame extends javax.swing.JFrame {
         });
 
         btnRemove.setBackground(new java.awt.Color(114, 201, 196));
-        btnRemove.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnRemove.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnRemove.setForeground(new java.awt.Color(255, 255, 255));
         btnRemove.setText("Remove Code");
         btnRemove.addActionListener(new java.awt.event.ActionListener() {
@@ -112,7 +106,7 @@ public class PromoCodeFrame extends javax.swing.JFrame {
         });
 
         btnBack.setBackground(new java.awt.Color(72, 189, 176));
-        btnBack.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnBack.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnBack.setForeground(new java.awt.Color(255, 255, 255));
         btnBack.setText("Back to Cart");
         btnBack.addActionListener(new java.awt.event.ActionListener() {
@@ -126,23 +120,23 @@ public class PromoCodeFrame extends javax.swing.JFrame {
         btnsRowLayout.setHorizontalGroup(
             btnsRowLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(btnsRowLayout.createSequentialGroup()
-                .addGap(219, 219, 219)
-                .addComponent(btnApply, javax.swing.GroupLayout.PREFERRED_SIZE, 117, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(107, 107, 107)
+                .addComponent(btnApply, javax.swing.GroupLayout.DEFAULT_SIZE, 191, Short.MAX_VALUE)
                 .addGap(55, 55, 55)
-                .addComponent(btnRemove, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnRemove, javax.swing.GroupLayout.DEFAULT_SIZE, 214, Short.MAX_VALUE)
                 .addGap(53, 53, 53)
-                .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+                .addComponent(btnBack, javax.swing.GroupLayout.DEFAULT_SIZE, 190, Short.MAX_VALUE)
+                .addGap(118, 118, 118))
         );
         btnsRowLayout.setVerticalGroup(
             btnsRowLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(btnsRowLayout.createSequentialGroup()
-                .addGap(5, 5, 5)
+                .addContainerGap()
                 .addGroup(btnsRowLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnRemove, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnApply, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(10, 10, 10))
+                    .addComponent(btnRemove, javax.swing.GroupLayout.DEFAULT_SIZE, 50, Short.MAX_VALUE)
+                    .addComponent(btnApply, javax.swing.GroupLayout.DEFAULT_SIZE, 50, Short.MAX_VALUE)
+                    .addComponent(btnBack, javax.swing.GroupLayout.DEFAULT_SIZE, 50, Short.MAX_VALUE))
+                .addGap(75, 75, 75))
         );
 
         cardPanel.add(btnsRow);
@@ -159,9 +153,10 @@ public class PromoCodeFrame extends javax.swing.JFrame {
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addComponent(headerPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, 0)
-                .addComponent(mainPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 512, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(headerPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 72, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(mainPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 520, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
         );
 
         pack();
@@ -208,7 +203,6 @@ public class PromoCodeFrame extends javax.swing.JFrame {
     private javax.swing.JPanel inputRow;
     private javax.swing.JLabel lblActive;
     private javax.swing.JLabel lblCode;
-    private javax.swing.JLabel lblSubtitle;
     private javax.swing.JLabel lblTitle;
     private javax.swing.JPanel mainPanel;
     private javax.swing.JTextField txtCode;

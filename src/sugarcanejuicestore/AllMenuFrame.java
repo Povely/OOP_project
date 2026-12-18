@@ -84,7 +84,7 @@ public class AllMenuFrame extends javax.swing.JFrame {
         headerPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(16, 24, 16, 24));
         headerPanel.setLayout(new java.awt.GridLayout(2, 1, 0, 2));
 
-        lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         lblTitle.setForeground(new java.awt.Color(255, 255, 255));
         lblTitle.setText("Sugarcane Menu");
         headerPanel.add(lblTitle);
@@ -104,7 +104,7 @@ public class AllMenuFrame extends javax.swing.JFrame {
         topSearch.setBorder(javax.swing.BorderFactory.createCompoundBorder(new javax.swing.border.LineBorder(new java.awt.Color(214, 228, 214), 1, true), javax.swing.BorderFactory.createEmptyBorder(8, 12, 8, 12)));
         topSearch.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 10, 5));
 
-        lblSearch.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblSearch.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lblSearch.setText("Search Drink:");
         topSearch.add(lblSearch);
 
@@ -112,7 +112,7 @@ public class AllMenuFrame extends javax.swing.JFrame {
         topSearch.add(txtSearch);
 
         btnSearch.setBackground(new java.awt.Color(72, 189, 176));
-        btnSearch.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnSearch.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnSearch.setForeground(new java.awt.Color(255, 255, 255));
         btnSearch.setText("Search");
         btnSearch.addActionListener(new java.awt.event.ActionListener() {
@@ -123,7 +123,7 @@ public class AllMenuFrame extends javax.swing.JFrame {
         topSearch.add(btnSearch);
 
         btnShowAll.setBackground(new java.awt.Color(38, 159, 154));
-        btnShowAll.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnShowAll.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnShowAll.setForeground(new java.awt.Color(255, 255, 255));
         btnShowAll.setText("Show All");
         btnShowAll.addActionListener(new java.awt.event.ActionListener() {
@@ -178,7 +178,7 @@ public class AllMenuFrame extends javax.swing.JFrame {
         southPanel.setOpaque(false);
 
         btnDetails.setBackground(new java.awt.Color(38, 159, 154));
-        btnDetails.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnDetails.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnDetails.setForeground(new java.awt.Color(255, 255, 255));
         btnDetails.setText("View Details");
         btnDetails.addActionListener(new java.awt.event.ActionListener() {
@@ -188,7 +188,7 @@ public class AllMenuFrame extends javax.swing.JFrame {
         });
 
         btnCustomize.setBackground(new java.awt.Color(114, 201, 196));
-        btnCustomize.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnCustomize.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnCustomize.setForeground(new java.awt.Color(255, 255, 255));
         btnCustomize.setText("Customize & Add");
         btnCustomize.addActionListener(new java.awt.event.ActionListener() {
@@ -198,7 +198,7 @@ public class AllMenuFrame extends javax.swing.JFrame {
         });
 
         btnBack.setBackground(new java.awt.Color(72, 189, 176));
-        btnBack.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnBack.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnBack.setForeground(new java.awt.Color(255, 255, 255));
         btnBack.setText("Back to Home");
         btnBack.addActionListener(new java.awt.event.ActionListener() {
@@ -213,11 +213,11 @@ public class AllMenuFrame extends javax.swing.JFrame {
             southPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(southPanelLayout.createSequentialGroup()
                 .addGap(147, 147, 147)
-                .addComponent(btnDetails)
+                .addComponent(btnDetails, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGap(87, 87, 87)
-                .addComponent(btnCustomize)
+                .addComponent(btnCustomize, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 86, Short.MAX_VALUE)
-                .addComponent(btnBack)
+                .addComponent(btnBack, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
         );
         southPanelLayout.setVerticalGroup(
@@ -228,7 +228,7 @@ public class AllMenuFrame extends javax.swing.JFrame {
                     .addComponent(btnDetails, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(btnCustomize, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(southPanelLayout.createSequentialGroup()
-                        .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnBack, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addGap(0, 0, Short.MAX_VALUE))))
         );
 
@@ -245,7 +245,7 @@ public class AllMenuFrame extends javax.swing.JFrame {
                         .addGap(18, 18, 18)
                         .addComponent(previewCard, javax.swing.GroupLayout.PREFERRED_SIZE, 248, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(mainPanelLayout.createSequentialGroup()
-                        .addGap(95, 95, 95)
+                        .addGap(93, 93, 93)
                         .addComponent(southPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap())
         );
@@ -257,11 +257,12 @@ public class AllMenuFrame extends javax.swing.JFrame {
                 .addGroup(mainPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(scrollPane)
                     .addComponent(previewCard, javax.swing.GroupLayout.DEFAULT_SIZE, 428, Short.MAX_VALUE))
-                .addGap(28, 28, 28)
-                .addComponent(southPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(22, 22, 22)
+                .addComponent(southPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
-        getContentPane().add(mainPanel, java.awt.BorderLayout.PAGE_END);
+        getContentPane().add(mainPanel, java.awt.BorderLayout.CENTER);
 
         pack();
         setLocationRelativeTo(null);

@@ -30,7 +30,8 @@ public class CustomerHomeFrame extends javax.swing.JFrame {
         mainPanel.setPreferredSize(new java.awt.Dimension(1050, 600));
         mainPanel.setLayout(new java.awt.GridLayout(3, 3, 10, 10));
 
-        btnAllMenu.setBackground(new java.awt.Color(38, 159, 154));
+        btnAllMenu.setBackground(new java.awt.Color(0, 204, 204));
+        btnAllMenu.setFont(new java.awt.Font("Dialog", 0, 18)); // NOI18N
         btnAllMenu.setText("Menu");
         btnAllMenu.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -39,7 +40,8 @@ public class CustomerHomeFrame extends javax.swing.JFrame {
         });
         mainPanel.add(btnAllMenu);
 
-        btnCart.setBackground(new java.awt.Color(114, 201, 196));
+        btnCart.setBackground(new java.awt.Color(0, 204, 204));
+        btnCart.setFont(new java.awt.Font("Dialog", 0, 18)); // NOI18N
         btnCart.setText("My Cart");
         btnCart.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -48,8 +50,9 @@ public class CustomerHomeFrame extends javax.swing.JFrame {
         });
         mainPanel.add(btnCart);
 
-        btnMyOrders.setBackground(new java.awt.Color(114, 201, 196));
-        btnMyOrders.setText("My Orders (Order History)");
+        btnMyOrders.setBackground(new java.awt.Color(0, 204, 204));
+        btnMyOrders.setFont(new java.awt.Font("Dialog", 0, 18)); // NOI18N
+        btnMyOrders.setText("My Orders ");
         btnMyOrders.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnMyOrdersActionPerformed(evt);
@@ -58,6 +61,7 @@ public class CustomerHomeFrame extends javax.swing.JFrame {
         mainPanel.add(btnMyOrders);
 
         btnTrack.setBackground(new java.awt.Color(114, 201, 196));
+        btnTrack.setFont(new java.awt.Font("Dialog", 0, 18)); // NOI18N
         btnTrack.setText("Track Order");
         btnTrack.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -67,6 +71,7 @@ public class CustomerHomeFrame extends javax.swing.JFrame {
         mainPanel.add(btnTrack);
 
         btnProfile.setBackground(new java.awt.Color(114, 201, 196));
+        btnProfile.setFont(new java.awt.Font("Dialog", 0, 18)); // NOI18N
         btnProfile.setText("My Profile");
         btnProfile.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -75,7 +80,8 @@ public class CustomerHomeFrame extends javax.swing.JFrame {
         });
         mainPanel.add(btnProfile);
 
-        btnFeedback.setBackground(new java.awt.Color(72, 189, 176));
+        btnFeedback.setBackground(new java.awt.Color(114, 201, 196));
+        btnFeedback.setFont(new java.awt.Font("Dialog", 0, 18)); // NOI18N
         btnFeedback.setText("Send Feedback");
         btnFeedback.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -85,6 +91,7 @@ public class CustomerHomeFrame extends javax.swing.JFrame {
         mainPanel.add(btnFeedback);
 
         btnAbout.setBackground(new java.awt.Color(72, 189, 176));
+        btnAbout.setFont(new java.awt.Font("Dialog", 0, 18)); // NOI18N
         btnAbout.setText("About Store");
         btnAbout.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -94,6 +101,7 @@ public class CustomerHomeFrame extends javax.swing.JFrame {
         mainPanel.add(btnAbout);
 
         btnHelp.setBackground(new java.awt.Color(72, 189, 176));
+        btnHelp.setFont(new java.awt.Font("Dialog", 0, 18)); // NOI18N
         btnHelp.setText("Help & FAQ");
         btnHelp.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -103,6 +111,7 @@ public class CustomerHomeFrame extends javax.swing.JFrame {
         mainPanel.add(btnHelp);
 
         btnLogout.setBackground(new java.awt.Color(72, 189, 176));
+        btnLogout.setFont(new java.awt.Font("Dialog", 0, 18)); // NOI18N
         btnLogout.setText("Logout");
         btnLogout.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {

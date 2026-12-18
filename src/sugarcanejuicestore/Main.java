@@ -27,8 +27,7 @@ public final class Main {
     public static double deliveryfees = 20.0;
     public static int nextProductId = 1;
     public static Random random = new Random();
-    private static boolean initialized = false;
-
+   
 
     public static void clearSessionCart() {
         currentCart.clear();
@@ -57,53 +56,30 @@ public final class Main {
     }
 
     public static void main(String[] args) {
-        initSampleData();
-        SwingUtilities.invokeLater(() -> {
-            new WelcomeFrame().setVisible(true);
-        });
-    }
-
-    static void initSampleData() {
-        if (initialized) {
-            return;
-        }
-        initialized = true;
-
+       
         users.add(new Admin("admin", "1234", "01000000000"));
-        users.add(new Customer("popa", "0000", "010", "Cairo, Nasr City, Building 12"));
+        users.add(new Customer("popa", "0000", "010", "hadyek"));
 
-        Customer c2 = new Customer("sara", "1234", "01122334455", "Giza, Dokki, Street 5");
-        c2.setOrdersCount(1);
-        users.add(c2);
-
-        menuProducts.add(new Product(nextProductId++, "Pure Sugarcane Juice", 15.0,
-                "Freshly pressed natural green sugarcane juice served chilled.",  "pure_sugarcane.jpg"));
-        menuProducts.add(new Product(nextProductId++, "Sugarcane Extra Frost", 18.0,
-                "Double-chilled sugarcane juice with crushed ice foam.", "extra_frost.jpg"));
-        menuProducts.add(new Product(nextProductId++, "Sugarcane with Ginger", 22.0,
-                "Fresh sugarcane blended with natural spicy ginger root.",  "ginger_cane.jpg"));
-        menuProducts.add(new Product(nextProductId++, "Sugarcane with Milk", 25.0,
-                "Traditional Egyptian Qasab bel Laban, creamy and refreshing.", "milk_cane.jpg"));
-        menuProducts.add(new Product(nextProductId++, "Sugarcane with Mint", 20.0,
-                "Pressed sugarcane infused with fresh garden mint leaves.",  "mint_cane.jpg"));
-        menuProducts.add(new Product(nextProductId++, "Sugarcane with Lemon", 20.0,
-                "Sweet sugarcane balanced with fresh squeezed lemon.",  "lemon_cane.jpg"));
-        menuProducts.add(new Product(nextProductId++, "Sugarcane with Mango", 30.0,
-                "Rich tropical mix of fresh mango puree and sugarcane.", "mango_cane.jpg"));
-        menuProducts.add(new Product(nextProductId++, "Sugarcane with Banana", 28.0,
-                "Smooth energy blend of banana and fresh sugarcane.", "banana_cane.jpg"));
-  menuProducts.add(new Product(nextProductId++, "Sugarcane 1L Bottle", 50.0,
-                "Sealed 1 Liter fresh sugarcane bottle for home or gatherings.", "bottle_1l.jpg"));
-        menuProducts.add(new Product(nextProductId++, "Sugarcane 2L Family Bottle", 90.0,
-                "Sealed 2 Liter family pack pressed right before delivery.", "bottle_2l.jpg"));
-               promoCodes.add(new PromoCode("QASAB10", 10.0, true));
+      
+        menuProducts.add(new Product(nextProductId++, "Pure Sugarcane Juice", 15.0,"Freshly pressed natural green sugarcane juice served chilled.",  "pure_sugarcane.jpg"));
+        menuProducts.add(new Product(nextProductId++, "Sugarcane Extra Frost", 18.0,"Double-chilled sugarcane juice with crushed ice foam.", "extra_frost.jpg"));
+        menuProducts.add(new Product(nextProductId++, "Sugarcane with Ginger", 22.0,"Fresh sugarcane blended with natural spicy ginger root.",  "ginger_cane.jpg"));
+        menuProducts.add(new Product(nextProductId++, "Sugarcane with Milk", 25.0,"Traditional Egyptian Qasab bel Laban, creamy and refreshing.", "milk_cane.jpg"));
+        menuProducts.add(new Product(nextProductId++, "Sugarcane with Mint", 20.0,"Pressed sugarcane infused with fresh garden mint leaves.",  "mint_cane.jpg"));
+        menuProducts.add(new Product(nextProductId++, "Sugarcane with Lemon", 20.0,"Sweet sugarcane balanced with fresh squeezed lemon.",  "lemon_cane.jpg"));
+        menuProducts.add(new Product(nextProductId++, "Sugarcane with Mango", 30.0,"Rich tropical mix of fresh mango puree and sugarcane.", "mango_cane.jpg"));
+        menuProducts.add(new Product(nextProductId++, "Sugarcane with Banana", 28.0,"Smooth energy blend of banana and fresh sugarcane.", "banana_cane.jpg"));
+        menuProducts.add(new Product(nextProductId++, "Sugarcane 1L Bottle", 50.0,"Sealed 1 Liter fresh sugarcane bottle for home or gatherings.", "bottle_1l.jpg"));
+        menuProducts.add(new Product(nextProductId++, "Sugarcane 2L Family Bottle", 90.0, "Sealed 2 Liter family pack pressed right before delivery.", "bottle_2l.jpg"));
+             
+        
+        promoCodes.add(new PromoCode("QASAB10", 10.0, true));
         promoCodes.add(new PromoCode("FRESH20", 20.0, true));
         promoCodes.add(new PromoCode("VIP15", 15.0, false));
 
-        Order o1 = new Order(1042, "ali", "2x Pure Sugarcane Juice (Large, Sugar 75%) = 50.0 EGP",
-                "Cairo, Nasr City, Building 12", "Cash on Delivery", 50.0, 0.0);
-        o1.setStatus("Delivered");
-        allOrders.add(o1);
+        allOrders.add( new Order(1042, "ali", "2x Pure Sugarcane Juice (Large, Sugar 75%) = 50.0 EGP",
+                "Cairo, Nasr City, Building 12", "Cash on Delivery", 50.0, 0.0) );
+               
 
         Order o2 = new Order(2315, "sara", "1x Sugarcane with Milk (Medium, Sugar 50%) = 30.0 EGP",
                 "Giza, Dokki, Street 5", "Mobile Wallet", 30.0, 10.0);
@@ -112,5 +88,11 @@ public final class Main {
 
         feedbacks.add(new FeedbackItem("ali", "Pure Sugarcane Juice", 5, "Very fresh and cold!"));
         feedbacks.add(new FeedbackItem("sara", "Sugarcane with Milk", 4, "Delicious taste and fast delivery."));
+        
+        SwingUtilities.invokeLater(() -> {
+            new WelcomeFrame().setVisible(true);
+        });
     }
-   }
+
+}
+   

@@ -47,7 +47,7 @@ public class AdminPromoFrame extends javax.swing.JFrame {
         headerPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(16, 24, 16, 24));
         headerPanel.setLayout(new java.awt.GridLayout(2, 1, 0, 2));
 
-        lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         lblTitle.setForeground(new java.awt.Color(255, 255, 255));
         lblTitle.setText("Manage Promo Codes");
         headerPanel.add(lblTitle);
@@ -61,6 +61,7 @@ public class AdminPromoFrame extends javax.swing.JFrame {
         mainPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(18, 22, 18, 22));
         mainPanel.setPreferredSize(new java.awt.Dimension(1050, 600));
 
+        listPromos.setFont(new java.awt.Font("Dialog", 0, 18)); // NOI18N
         listPromos.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         scrollPane.setViewportView(listPromos);
 
@@ -70,14 +71,14 @@ public class AdminPromoFrame extends javax.swing.JFrame {
         addRow.setOpaque(false);
         addRow.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 10, 3));
 
-        lblCode.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblCode.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lblCode.setText("Code:");
         addRow.add(lblCode);
 
         txtCode.setColumns(10);
         addRow.add(txtCode);
 
-        lblPercent.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblPercent.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lblPercent.setText("Discount %:");
         addRow.add(lblPercent);
 
@@ -85,7 +86,7 @@ public class AdminPromoFrame extends javax.swing.JFrame {
         addRow.add(txtPercent);
 
         btnAdd.setBackground(new java.awt.Color(38, 159, 154));
-        btnAdd.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnAdd.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnAdd.setForeground(new java.awt.Color(255, 255, 255));
         btnAdd.setText("Add Promo");
         btnAdd.addActionListener(new java.awt.event.ActionListener() {
@@ -98,7 +99,7 @@ public class AdminPromoFrame extends javax.swing.JFrame {
         btnRow.setOpaque(false);
 
         btnToggle.setBackground(new java.awt.Color(114, 201, 196));
-        btnToggle.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnToggle.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnToggle.setForeground(new java.awt.Color(255, 255, 255));
         btnToggle.setText("Toggle Active / Inactive");
         btnToggle.addActionListener(new java.awt.event.ActionListener() {
@@ -108,7 +109,7 @@ public class AdminPromoFrame extends javax.swing.JFrame {
         });
 
         btnBack.setBackground(new java.awt.Color(72, 189, 176));
-        btnBack.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnBack.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnBack.setForeground(new java.awt.Color(255, 255, 255));
         btnBack.setText("Back to Dashboard");
         btnBack.addActionListener(new java.awt.event.ActionListener() {
@@ -122,18 +123,18 @@ public class AdminPromoFrame extends javax.swing.JFrame {
         btnRowLayout.setHorizontalGroup(
             btnRowLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(btnRowLayout.createSequentialGroup()
-                .addGap(318, 318, 318)
+                .addGap(258, 258, 258)
                 .addComponent(btnToggle)
-                .addGap(12, 12, 12)
+                .addGap(72, 72, 72)
                 .addComponent(btnBack))
         );
         btnRowLayout.setVerticalGroup(
             btnRowLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(btnRowLayout.createSequentialGroup()
                 .addGap(3, 3, 3)
-                .addGroup(btnRowLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(btnToggle)
-                    .addComponent(btnBack)))
+                .addGroup(btnRowLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnBack)
+                    .addComponent(btnToggle)))
         );
 
         javax.swing.GroupLayout southCardLayout = new javax.swing.GroupLayout(southCard);
@@ -163,7 +164,8 @@ public class AdminPromoFrame extends javax.swing.JFrame {
             .addGroup(mainPanelLayout.createSequentialGroup()
                 .addComponent(scrollPane, javax.swing.GroupLayout.PREFERRED_SIZE, 366, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(14, 14, 14)
-                .addComponent(southCard, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(southCard, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(20, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -177,8 +179,8 @@ public class AdminPromoFrame extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(headerPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, 0)
-                .addComponent(mainPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 512, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(mainPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 560, Short.MAX_VALUE))
         );
 
         pack();

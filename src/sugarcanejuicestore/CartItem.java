@@ -82,7 +82,7 @@ public class CartItem {
     }
 
     public String getSummary() {
-        return quantity + "x " + product.getName() + " (" + size + ", Sugar " + sugarPercent + "%, Addons: " + addons + ") = " + calculatePrice() + " EGP";
+        return quantity + " x " + product.getName() + " ( " + size + ", Sugar " + sugarPercent + "%, Addons: " + addons + " ) = " + calculatePrice() + " EGP";
     }
 
  
@@ -101,4 +101,5 @@ public class CartItem {
     public static double getCartFinalTotal() {
           return getCartSubtotal() - getCartDiscountAmount() ;
     }
+    
 }
