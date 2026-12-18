@@ -1,5 +1,6 @@
 package sugarcanejuicestore;
 
+import javax.swing.JOptionPane;
 import static sugarcanejuicestore.Main.users;
 
 public class User {
@@ -96,32 +97,7 @@ public class User {
         return true;
     }
     
-    public static Customer registerCustomer(String username, String password, String phone, String address) throws Exception {
-        String u = username.trim();
-        String p = phone.trim();
-        String a = address.trim();
-
-      
-        if (u.equalsIgnoreCase("admin")) {
-            throw new Exception("Cannot register with reserved username 'admin'.");
-        }
-        if (User.isUsernameTaken(u)) {
-            throw new Exception("Username is already taken. Choose another one.");
-        }
-        if (password.length() < 4) {
-            throw new Exception("Password must be at least 4 characters.");
-        }
-        if (!User.isValidPhone(p)) {
-            throw new Exception("Phone number must contain digits only (8 to 15 digits).");
-        }
-        if (a.length() < 5) {
-            throw new Exception("Please enter a valid delivery address.");
-        }
-
-        Customer newCustomer = new Customer(u, password, p, a);
-        users.add(newCustomer);
-        return newCustomer;
-    }
+    
 }
 
 

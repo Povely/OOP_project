@@ -101,9 +101,9 @@ public class OrderSuccessFrame extends javax.swing.JFrame {
             southPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(southPanelLayout.createSequentialGroup()
                 .addGap(50, 50, 50)
-                .addComponent(btnTrack)
-                .addGap(110, 110, 110)
-                .addComponent(btnHome, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnTrack, javax.swing.GroupLayout.DEFAULT_SIZE, 189, Short.MAX_VALUE)
+                .addGap(86, 86, 86)
+                .addComponent(btnHome, javax.swing.GroupLayout.DEFAULT_SIZE, 190, Short.MAX_VALUE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         southPanelLayout.setVerticalGroup(

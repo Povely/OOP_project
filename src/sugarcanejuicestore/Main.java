@@ -77,11 +77,11 @@ public final class Main {
         promoCodes.add(new PromoCode("FRESH20", 20.0, true));
         promoCodes.add(new PromoCode("VIP15", 15.0, false));
 
-        allOrders.add( new Order(1042, "ali", "2x Pure Sugarcane Juice (Large, Sugar 75%) = 50.0 EGP",
+        allOrders.add( new Order(1042, "popa", "2x Pure Sugarcane Juice (Large, Sugar 75%) = 50.0 EGP",
                 "Cairo, Nasr City, Building 12", "Cash on Delivery", 50.0, 0.0) );
                
 
-        Order o2 = new Order(2315, "sara", "1x Sugarcane with Milk (Medium, Sugar 50%) = 30.0 EGP",
+        Order o2 = new Order(2315, "popa", "1x Sugarcane with Milk (Medium, Sugar 50%) = 30.0 EGP",
                 "Giza, Dokki, Street 5", "Mobile Wallet", 30.0, 10.0);
         o2.setStatus("Pending");
         allOrders.add(o2);

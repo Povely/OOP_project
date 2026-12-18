@@ -2,6 +2,7 @@ package sugarcanejuicestore;
 
 import java.awt.HeadlessException;
 import javax.swing.JOptionPane;
+import static sugarcanejuicestore.Main.users;
 
 public class RegisterFrame extends javax.swing.JFrame {
 
@@ -33,7 +34,7 @@ public class RegisterFrame extends javax.swing.JFrame {
         mainPanel.setBackground(new java.awt.Color(255, 246, 229));
         mainPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 24, 20, 24));
         mainPanel.setPreferredSize(new java.awt.Dimension(1050, 600));
-        mainPanel.setLayout(new java.awt.GridLayout(0, 1));
+        mainPanel.setLayout(new java.awt.GridLayout(0, 1, 0, 10));
 
         lblUser.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
         lblUser.setText("Username:");
@@ -92,7 +93,7 @@ public class RegisterFrame extends javax.swing.JFrame {
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(mainPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 673, Short.MAX_VALUE)
+            .addComponent(mainPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 678, Short.MAX_VALUE)
         );
 
         pack();
@@ -100,31 +101,40 @@ public class RegisterFrame extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnCreateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCreateActionPerformed
-        String u = txtUser.getText();
+             String u = txtUser.getText();
         String p1 = new String(txtPass.getPassword());
         String p2 = new String(txtConfirm.getPassword());
         String ph = txtPhone.getText();
         String ad = txtAddress.getText();
-
+             
         if (!p1.equals(p2)) {
             JOptionPane.showMessageDialog(this, "Passwords do not match!",
                     "Error", JOptionPane.ERROR_MESSAGE);
-            return;
+        } else  if (u.equalsIgnoreCase("admin")) {
+            JOptionPane.showMessageDialog(this,"Cannot register with reserved username 'admin'.");
         }
-
-        try {
-                     Main.users.add(new Customer(u, p1, ph, ad));
+        else if (User.isUsernameTaken(u)) {
+            JOptionPane.showMessageDialog(this,"Username is already taken. Choose another one.");
+             
+        } else if (p1.length() < 4) {
+              JOptionPane.showMessageDialog(this,"Password must be at least 4 characters.");
+        
+       }else if (!User.isValidPhone(ph)) {
+              JOptionPane.showMessageDialog(this,"Phone number must contain digits only (8 to 15 digits).");
+       
+        }else if (ad.length() < 5) {
+              JOptionPane.showMessageDialog(this,"Please enter a valid delivery address.");
+        }else{
             JOptionPane.showMessageDialog(this,
                     "Account created successfully for " + u + "!\nYou can now login.",
                     "Success", JOptionPane.INFORMATION_MESSAGE);
-            
-            dispose();
+            Customer newCustomer = new Customer(u, p1, ph, ad);
+        users.add(newCustomer);  
+        dispose();
             new LoginFrame().setVisible(true);
-        } catch (HeadlessException ex) {
-            JOptionPane.showMessageDialog(this, ex.getMessage(),
-                    "Registration Error", JOptionPane.ERROR_MESSAGE);
         }
-        
+           
+                   
     }//GEN-LAST:event_btnCreateActionPerformed
 
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
